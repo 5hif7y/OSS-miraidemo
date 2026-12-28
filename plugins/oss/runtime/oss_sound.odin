@@ -41,10 +41,11 @@ sound_wait_land :: proc(cells:i32,several:bool) -> int {
 }
 
 @(private)
-sound_events :: proc(p:^Puzzle,before:map[u32][3]i32,was_done:bool) {
+sound_events :: proc(p:^Puzzle,before:map[u32][3]i32,was_done:bool,dead_before:map[u32]bool=nil) {
     active_moved:=false
     block_pid:=u32(0)
     pushed_block,pushed_mirror:=false,false
+    pushed_other:=make(map[string]bool,context.temp_allocator)
     fell:=i32(0)
     walked:=0
     for pid,m in p.sim.movers {
@@ -56,9 +57,19 @@ sound_events :: proc(p:^Puzzle,before:map[u32][3]i32,was_done:bool) {
         if flat && m.class!="Guy" {
             switch m.class {
             case "Mirror": pushed_mirror=true
-            case "Monster","Gem","Promesst_Light","Rover","Baby_Dragon","Friendly_Dragon":
+            case "Monster": pushed_other["push_monster"]=true
+            case "Gem": pushed_other["push_gem"]=true
+            case "Promesst_Light": pushed_other["promesst_beam_move"]=true
+            case "Baby_Dragon","Friendly_Dragon": pushed_other["gargoyle_movedByOther"]=true
+            case "Rover":
             case: if !pushed_block {pushed_block=true;block_pid=pid}
             }
+        }
+        if flat && m.class=="Guy" && pid!=p.active {
+            if h,hok:=p.heroes[pid];hok {pushed_other[fmt.tprintf("char_%s_movedByOther",h)]=true}
+        }
+        if m.class=="Guy" && m.dead && dead_before!=nil && !dead_before[pid] {
+            if h,hok:=p.heroes[pid];hok {pushed_other[fmt.tprintf("char_%s_dead",h)]=true}
         }
         if m.class!="Guy" && m.pos.z<b.z {fell=max(fell,b.z-m.pos.z)}
     }
@@ -75,7 +86,8 @@ sound_events :: proc(p:^Puzzle,before:map[u32][3]i32,was_done:bool) {
     }
     if pushed_block {sound_queue(p,with_surface("push_block",surface_of(p,block_pid)),SOUND_WAIT_PUSH)}
     if pushed_mirror {sound_queue(p,"push_mirror",SOUND_WAIT_PUSH)}
-    if !active_moved && !pushed_block && !pushed_mirror {sound_queue(p,"char_anim_handslap")}
+    for e in pushed_other {sound_queue(p,e,strings.has_suffix(e,"_dead") ? 0 : SOUND_WAIT_PUSH)}
+    if !active_moved && !pushed_block && !pushed_mirror && len(pushed_other)==0 {sound_queue(p,"char_anim_handslap")}
     if fell>0 {sound_queue(p,"rock_hits_ground",sound_wait_land(fell,walked>1))}
     if p.done && !was_done {sound_queue(p,"levelSolved_generic")}
 }

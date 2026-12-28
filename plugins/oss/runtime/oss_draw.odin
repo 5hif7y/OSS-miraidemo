@@ -185,30 +185,53 @@ Visual :: struct {
     base:   core.Transform,
     offset: [3]f32,
     from, to, shown: [3]f32,
+    land: int,
 }
 
 ANIM_STEPS :: 10
 
 level_sync :: proc(p:^Puzzle,commands:core.Commands,transforms:^core.Table(core.Transform)) {
+    walked:=0
+    for pid,v in p.visuals {
+        if m,ok:=p.sim.movers[pid];ok && v.shown!={} {
+            t:=to_mirai([3]f32{f32(m.pos[0]),f32(m.pos[1]),f32(m.pos[2])}+v.offset)
+            if abs(t.x-v.shown.x)+abs(t.z-v.shown.z)>0.5 {walked+=1}
+        }
+    }
+    p.anim_end=ANIM_STEPS
     for pid,&v in p.visuals {
         c:[3]i32
         if m,ok:=p.sim.movers[pid];ok {c=m.pos} else if l,ok2:=p.sim.lilies[pid];ok2 {c=l.pos} else {continue}
         target:=to_mirai([3]f32{f32(c[0]),f32(c[1]),f32(c[2])}+v.offset)
         if v.shown=={} {v.shown=v.base.position}
         v.from,v.to=v.shown,target
-        if linalg.length(target-v.shown)>1.5 {v.from,v.shown=target,target}
+        v.land=0
+        flat:=linalg.length([2]f32{target.x-v.shown.x,target.z-v.shown.z})
+        drop:=v.shown.y-target.y
+        if flat>1.5 || drop< -1.5 {v.from,v.shown=target,target;continue}
+        if drop>0.5 {
+            v.land=max(sound_wait_land(i32(drop+0.5),walked>1),ANIM_STEPS+1)
+            p.anim_end=max(p.anim_end,v.land)
+        }
     }
     p.anim=0
     level_animate(p,commands,transforms)
 }
 
 level_animate :: proc(p:^Puzzle,commands:core.Commands,transforms:^core.Table(core.Transform)) {
-    if p.anim>ANIM_STEPS {return}
-    t:=f32(p.anim)/ANIM_STEPS
+    if p.anim>max(p.anim_end,ANIM_STEPS) {return}
+    t:=min(f32(p.anim)/ANIM_STEPS,1)
     t=t*t*(3-2*t)
     for _,&v in p.visuals {
         if v.from==v.to && v.shown==v.to {continue}
-        v.shown=v.from+(v.to-v.from)*t
+        if v.land>0 {
+            v.shown.x=v.from.x+(v.to.x-v.from.x)*t
+            v.shown.z=v.from.z+(v.to.z-v.from.z)*t
+            u:=clamp(f32(p.anim-ANIM_STEPS)/f32(v.land-ANIM_STEPS),0,1)
+            v.shown.y=v.from.y+(v.to.y-v.from.y)*u*u
+        } else {
+            v.shown=v.from+(v.to-v.from)*t
+        }
         tr:=v.base
         tr.position=v.shown
         if transforms!=nil {if row:=core.edit(transforms,v.entity);row!=nil {row^=tr;continue}}

@@ -75,6 +75,7 @@ Puzzle :: struct {
     next:   string,
     done:   bool,
     anim:   int,
+    anim_end: int,
     demo_tick: int,
     heroes: map[u32]string,
     sounds: [dynamic]Sound_Pending,
@@ -212,7 +213,7 @@ oss_action_defaults :: proc "contextless" () -> [Oss_Action]inp.Action_Bindings 
 oss_input :: proc(actions:inp.Input_Of(Oss_Action),cache:^OSS_Cache,commands:core.Commands,statuses:^core.Table(OSS_Status),transforms:^core.Table(core.Transform),demos:^core.Table(OSS_Demo,.Read)) {
     if cache==nil || len(cache.puzzles)==0 {return}
     p:=cache.puzzles[0]
-    if p.anim<=ANIM_STEPS {level_animate(p,commands,transforms);status_write(p,commands,statuses)}
+    if p.anim<=max(p.anim_end,ANIM_STEPS) {level_animate(p,commands,transforms);status_write(p,commands,statuses)}
     if demos!=nil && core.count(demos)>0 {
         dm:=core.at(demos,0)
         every:=max(int(dm.every),1)
@@ -258,13 +259,14 @@ oss_input :: proc(actions:inp.Input_Of(Oss_Action),cache:^OSS_Cache,commands:cor
 
 apply :: proc(p:^Puzzle,dir:[3]i32,commands:core.Commands,statuses:^core.Table(OSS_Status),transforms:^core.Table(core.Transform)) {
     before:=make(map[u32][3]i32,context.temp_allocator)
-    for pid,m in p.sim.movers {before[pid]=m.pos}
+    dead_before:=make(map[u32]bool,context.temp_allocator)
+    for pid,m in p.sim.movers {before[pid]=m.pos;if m.dead {dead_before[pid]=true}}
     was_done:=p.done
     switch dir {
     case {0,0,0}: if undo(p) {p.undos+=1;p.done=false;sound_queue(p,"key_undo_move")}
     case {0,0,1}: for undo(p) {};p.done=false;sound_queue(p,"key_restart_level")
     case SWITCH: if !p.done {step(p,dir);sound_switch(p)}
-    case: step(p,dir);sound_events(p,before,was_done)
+    case: step(p,dir);sound_events(p,before,was_done,dead_before)
     }
     level_sync(p,commands,transforms)
     status_write(p,commands,statuses)
