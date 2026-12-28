@@ -1,24 +1,14 @@
-// Formatos de texto del juego. Aqui, `.material` (informe 26 §26.2):
-//
-//   # material version 1
-//   type Standard
-//   flag Casts_Shadow
-//   color_map "white"
-//   color_modulate (0.934000 0.606707 0.219490)
-//
-// Regla: primera linea = comentario de version; despues, o linea vacia, o `clave valor...`.
 package port
 
 Text_Stats :: struct {
 	files:      int,
 	lines:      int,
 	comments:   int,
-	keys:       map[string]int, // clave -> apariciones
+	keys:       map[string]int,
 	bad_header: int,
 	bad_lines:  int,
 }
 
-// Valida estructura, no semantica: cuantas claves hay y si alguna linea no encaja.
 text_scan_material :: proc(d: []u8, st: ^Text_Stats) {
 	st.files += 1
 	first := true

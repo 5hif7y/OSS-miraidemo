@@ -1,11 +1,3 @@
-// Superficie que pisa el personaje, para elegir la variante de Wwise de sus sonidos (switch surfacematerial:
-// granite, gravel, hardwood, hollowwood, marble, metal, sand, snow, vegetation; OSS-audit informe 111).
-//
-// El juego la toma de tres sitios:
-// * Audio_Marker.footstep_material (+0x360): una caja (posicion +- props.box_extents, +0x374) con prioridad (+0x370);
-//   gana la de mas prioridad que contiene al personaje;
-// * Per_Screen_Audio.footstep_material (+0x350): la de su pantalla (Settings.squares_per_screen);
-// * Settings.default_footstep_material (+0x4f0): la del nivel.
 package oss
 
 import "core:fmt"
@@ -37,7 +29,6 @@ footsteps_free :: proc(f:^Level_Footsteps) {
     delete(f.screens)
 }
 
-// Lee las tres fuentes del .entities del nivel.
 footsteps_load :: proc(cache:^OSS_Cache,name:string,lm:^port.Level_Model) -> (f:Level_Footsteps) {
     for e in cache.pkg.entries {
         if !strings.has_suffix(e.name,fmt.tprintf("/%s.entities",name)) {continue}
@@ -70,7 +61,6 @@ footsteps_load :: proc(cache:^OSS_Cache,name:string,lm:^port.Level_Model) -> (f:
             for r in refs {
                 l:=r.leaf
                 if port.is_scalar(l.tag) && l.off>=0 && l.off+l.size<=len(buf) {copy(buf[l.off:l.off+l.size],d[r.vstart:r.vend])}
-                // cadena: u64 de longitud y los caracteres
                 if l.off==str_off && l.tag==port.T_STRING && r.vend-r.vstart>=8 {
                     n:=int(port.le32(d,r.vstart))
                     if r.vstart+8+n<=r.vend {mat=string(d[r.vstart+8:r.vstart+8+n])}
@@ -95,7 +85,6 @@ footsteps_load :: proc(cache:^OSS_Cache,name:string,lm:^port.Level_Model) -> (f:
     return
 }
 
-// Superficie en una casilla ("" si el nivel no dice ninguna).
 footstep_at :: proc(f:^Level_Footsteps,lm:^port.Level_Model,c:[3]i32) -> string {
     p:=[3]f32{f32(c.x),f32(c.y),f32(c.z)}
     best:=""
@@ -111,7 +100,6 @@ footstep_at :: proc(f:^Level_Footsteps,lm:^port.Level_Model,c:[3]i32) -> string 
     return f.default
 }
 
-// Superficies con variante propia en Wwise (las que importa tools/sonido/importar.py).
 FOOTSTEP_SURFACES :: [?]string{"granite","gravel","hardwood","hollowwood","marble","metal","sand","snow","vegetation"}
 
 footstep_known :: proc(s:string) -> bool {

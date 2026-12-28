@@ -43,7 +43,6 @@ and `R` restarts.
 - `assets/oss/`: scenes that load a level.
 - `docs/install.md`: how the game is located and why it is read in place.
 
-Most code comments are in Spanish.
 
 ## Status
 

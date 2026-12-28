@@ -1,16 +1,3 @@
-// Contenedor .entities ("enty" v7). Ver informes 22 y 23.
-//
-//   +0x00 "enty"   +0x04 u32 version (7)   +0x08 u32 0   +0x0C u16 0
-//   +0x0E u64 numero de clases (88)
-//   despues: por clase, {u64 len, chars, u64 key}
-//   despues: u32 numero de entidades
-//   despues: entidades (informe 60), contiguas hasta EOF:
-//            cabecera 10 B {u32 pid, u16 clase, u32 len} + len B de campos
-//            campo = u16 id + default + valor + 0xFD   (id = (bit << 12) | ordinal de hoja)
-//
-// Este lector hace el framing y lo comprueba (n = declarado, fin exacto en EOF). El tamano de
-// cada campo sale de la reflexion del .exe (tools/entities_reflect.py); el port aun no tiene la
-// tabla de tipos (PENDIENTES B5), asi que no recorre los campos.
 package port
 
 import "core:fmt"
@@ -19,13 +6,13 @@ import "core:mem"
 Entities_Header :: struct {
 	ok:        bool,
 	version:   u32,
-	classes:   []string, // vistas sobre el buffer
+	classes:   []string,
 	keys:      []u64,
 	entities:  u32,
-	records:   int, // offset donde empiezan los registros
-	first_tag: bool,  // historico (informe 23): 0xFD en ro+20 = fin del primer campo
-	framed:    int,   // entidades halladas encadenando 10 + len
-	frame_ok:  bool,  // el encadenado termina exacto en EOF
+	records:   int,
+	first_tag: bool,
+	framed:    int,
+	frame_ok:  bool,
 	classes_seen: [88]int,
 }
 

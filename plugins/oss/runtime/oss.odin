@@ -1,12 +1,3 @@
-// oss - los niveles de Order of the Sinking Star dentro de Mirai.
-//
-// La logica del puzle y los lectores de formatos vienen del port en Odin (OSS-audit/port, copiados sin
-// cambios en runtime/port), verificados contra el juego original con el arnes (informes 76-85):
-// terreno (Wall_Set) igual al original en 976/976 niveles, primer movimiento y paseos de 8 pasos.
-//
-// Una entidad con OSS_Level nombra un nivel de levels.package. El paso oss_levels lo lee y arma su modelo
-// (terreno, entidades y moviles); oss.command(...) aplica una orden de movimiento con las reglas del port.
-// El dibujo (mallas y texturas del juego como mallas de Mirai) va aparte (ver README del proyecto).
 package oss
 
 import "core:fmt"
@@ -20,44 +11,35 @@ import "mirai:host"
 import "mirai:std/base"
 import port "project:plugins/oss/runtime/port"
 
-// la disposicion de los campos de cada clase y sus valores por defecto (port/schema.odin): el .exe no se lee
 SCHEMA_TSV :: #load("port/esquema.tsv", string)
 
-// Un nivel del juego: su nombre dentro de levels.package, p. ej. 3d_intro_heroes.
 @(component)
 OSS_Level :: struct {
     name:[64]u8 `mirai:"text"`,
-    back:[64]u8 `mirai:"text"`, // nivel al que se vuelve al terminar un puzle (sus salidas no tienen destino)
+    back:[64]u8 `mirai:"text"`,
 }
 
-// Juego solo, para grabar (mirai record no recibe teclas): cada `every` pasos fijos da la siguiente orden de
-// `moves` (I J K L como las teclas, Z deshacer, R empezar de nuevo, C cambiar de personaje, . esperar).
 @(component,description="Da ordenes al puzle de Order of the Sinking Star sin teclado, para grabar: I J K L, Z, R, C (cambiar de personaje) y . (esperar).")
 OSS_Demo :: struct {
     moves: [64]u8 `mirai:"text"`,
     every: i32,
 }
 
-// Una camara que se coloca como la camara principal del nivel cargado (Camera_Control del juego).
 @(component,description="Coloca esta camara donde la camara principal del nivel de Order of the Sinking Star que se carga.")
 OSS_Camera :: struct {
-    follow: bool, // reservado
+    follow: bool,
 }
 
-// Lo que se ve del puzle desde fuera (escenarios, interfaz): el personaje activo, su casilla en ejes del
-// juego, las ordenes dadas y las deshechas.
 @(component)
 OSS_Status :: struct {
     active: u32,
     cell:   [3]i32,
     moves:  i32,
     undos:  i32,
-    done:   bool, // todos los personajes sobre una Door: el nivel termino (informe 92)
-    shown:  [3]f32, // donde se ve la malla del activo (ejes de Mirai), con la animacion del paso
+    done:   bool,
+    shown:  [3]f32,
 }
 
-// commands_add sólo AÑADE un componente que falta: no actualiza uno que ya está (por eso el estado y las
-// recolocaciones no se veian despues de la primera orden; informe 91). Se escribe por la tabla.
 @(private)
 status_write :: proc(p:^Puzzle,commands:core.Commands,statuses:^core.Table(OSS_Status)) {
     c,_:=position(p,p.active)
@@ -69,8 +51,6 @@ status_write :: proc(p:^Puzzle,commands:core.Commands,statuses:^core.Table(OSS_S
     core.commands_add(commands,p.entity,v)
 }
 
-// Donde esta instalado el juego (la carpeta con data/ y sinking_star.exe). Vacio: la carpeta
-// "Order of the Sinking Star" dentro del proyecto (un junction a la instalacion, fuera de git).
 @(storage,life="machine")
 OSS_Game :: struct {
     folder:[260]u8 `mirai:"text"`,
@@ -83,38 +63,38 @@ Puzzle :: struct {
     sim:    port.Sim,
     active: u32,
     chars:  [dynamic]u32,
-    children: [dynamic]core.Entity, // lo que dibuja level_draw
-    visuals:  map[u32]Visual,       // entidad de cada movil, para recolocarla
-    history:  [dynamic]Snapshot,    // deshacer propio del port: el estado antes de cada orden
-    moves_log: [dynamic]u8,         // las ordenes vigentes desde el inicio (para el juego guardado)
+    children: [dynamic]core.Entity,
+    visuals:  map[u32]Visual,
+    history:  [dynamic]Snapshot,
+    moves_log: [dynamic]u8,
     drawn:  bool,
     undos:  i32,
     failed: bool,
-    source: string, // el nombre que pide OSS_Level (name puede ser otro tras cruzar una Door)
-    back:   string, // OSS_Level.back
-    next:   string, // nivel al que pasar: target_level de la Door, o back
+    source: string,
+    back:   string,
+    next:   string,
     done:   bool,
-    anim:   int, // paso de la animacion en curso (level_animate)
-    demo_tick: int, // pasos fijos contados para OSS_Demo
-    heroes: map[u32]string,   // malla (= heroe) de cada Guy, para sus eventos de sonido
-    sounds: [dynamic]Sound_Pending, // eventos de sonido pendientes, cada uno con su espera (oss_sound.odin)
-    footsteps: Level_Footsteps, // superficie que se pisa, para la variante del sonido (oss_pisadas.odin)
+    anim:   int,
+    demo_tick: int,
+    heroes: map[u32]string,
+    sounds: [dynamic]Sound_Pending,
+    footsteps: Level_Footsteps,
 }
 
 @(storage,life="world_host")
 OSS_Cache :: struct {
     folder:   string,
-    data:     []u8,         // levels.package
+    data:     []u8,
     pkg:      port.Package,
     tt:       port.Type_Table,
     defaults: map[string]port.Class_Default,
     puzzles:  [dynamic]^Puzzle,
-    meshes:   map[string]base.Asset_Id, // mallas del juego ya generadas, por nombre
-    materials: map[string]Material_Def,  // .material del juego por nombre (oss_tex.odin)
+    meshes:   map[string]base.Asset_Id,
+    materials: map[string]Material_Def,
     mat_ids:  map[string]base.Asset_Id,
     tex_ids:  map[string]base.Asset_Id,
-    atlases:  map[string]Light_Atlas,   // atlas de luz horneada de cada nivel (oss_light.odin), por nombre
-    ground:   map[string]u32,           // ranuras con OSS_Ground de cada malla propia de colocacion (bits)
+    atlases:  map[string]Light_Atlas,
+    ground:   map[string]u32,
     mat_data: []u8,
     mat_loaded: bool,
 }
@@ -150,7 +130,7 @@ puzzle_free :: proc(p:^Puzzle) {
 
 Move_Request :: struct {
     level: core.Entity,
-    dir:   [3]i32, // (0,0,0): deshacer
+    dir:   [3]i32,
 }
 
 Snapshot :: struct {
@@ -172,7 +152,6 @@ snapshot_take :: proc(p:^Puzzle) -> (s:Snapshot) {
 @(private)
 snapshot_free :: proc(s:^Snapshot) {delete(s.movers);delete(s.lilies)}
 
-// Deshace la ultima orden (vuelve al estado anterior); false si no hay nada que deshacer.
 undo :: proc(p:^Puzzle) -> bool {
     if len(p.history)==0 {return false}
     s:=pop(&p.history)
@@ -182,37 +161,23 @@ undo :: proc(p:^Puzzle) -> bool {
     return true
 }
 
-// Orden de cambiar de personaje (CharacterSwitch): no es una direccion; en step, el historial y el juego guardado.
 SWITCH :: [3]i32{0,0,-1}
 
-// El personaje al que pasa el cambio (FUN_1400a6a30, game/character_switch.jai): el siguiente de la lista de
-// personajes (p.chars, la lista del original en manager+0x4230) tras el activo, dando la vuelta, saltando los que no
-// pueden recibir ordenes; si no hay otro, el mismo. El original pregunta a FUN_14028bff0 si se puede elegir; aqui se
-// saltan los que ya no estan, los muertos y los atascados en un teletransporte (informe 95 de OSS-audit).
-// Leido en el .exe (FUN_1400a6a30 -> FUN_14028bff0 -> FUN_140316240): recorre las casillas de manager+0x4228 desde la
-// activa + 1 dando la vuelta y se queda con la primera cuyo grupo (Guy.turn_order_id +0x360) tiene un Guy sin DEAD
-// (status_flags +0x5c bit 1); FUN_140316240 salta ademas los TRANSMUTING (0x20) con su fundido a 0 (el teletransporte)
-// y los ocultos (flags +0x28: 0x2000000 sin 0x4000000, o bit 29 sin 0x2000000). FALLING no cuenta: el que cae se puede
-// elegir (como aqui). FUN_14022c8c0 da el tipo por el nombre (castaway 1, druid 2, cleric 3, thief 4, warrior 5,
-// wizard 6, bard 7, moonman 8, trader 9, queen 10, warrior_alt 11, wizard_alt 12, cleric_alt 13, castaway_alt 14,
-// trader_alt 15, moonman_alt 16, thief_alt 17).
 char_next :: proc(p:^Puzzle) -> u32 {
     n:=len(p.chars)
     if n==0 {return p.active}
     at:=-1
     for c,i in p.chars {if c==p.active {at=i;break}}
     for k in 1..<n+1 {
-        c:=p.chars[(at+k+n)%n] // at = -1 (el activo no esta en la lista): empieza por el primero
+        c:=p.chars[(at+k+n)%n]
         if c==p.active {break}
         if m,ok:=p.sim.movers[c];ok && !m.dead && !m.stuck {return c}
     }
     return p.active
 }
 
-// Aplica una orden guardando antes el estado para deshacer: moverse en dir o, con SWITCH, cambiar de personaje (en
-// el port el cambio se deshace como una orden: el estado guardado lleva el activo).
 step :: proc(p:^Puzzle,dir:[3]i32) {
-    if p.done {return} // el juego no acepta mas ordenes tras terminar el nivel
+    if p.done {return}
     append(&p.history,snapshot_take(p))
     append(&p.moves_log,move_code(dir))
     if dir==SWITCH {
@@ -221,8 +186,6 @@ step :: proc(p:^Puzzle,dir:[3]i32) {
         return
     }
     p.active=port.sim_command(&p.sim,p.active,dir,true)
-    // fin del nivel (FUN_140342880): con un solo personaje sobre una Door con target_level se pasa a ese nivel;
-    // si no, al de vuelta (OSS_Level.back), si lo hay
     if done,target,_:=port.sim_level_exit(&p.sim);done {
         p.done=true
         delete(p.next)
@@ -230,8 +193,6 @@ step :: proc(p:^Puzzle,dir:[3]i32) {
     }
 }
 
-// Teclas: I J K L para moverse (las flechas son del movimiento de la plantilla), Z deshacer, R empezar de nuevo, C
-// cambiar de personaje (la tecla del juego, data/Gameplay.keymap: C y Gamepad_B CharacterSwitch).
 @(actions)
 Oss_Action :: enum u8 {Up,Down,Left,Right,Undo,Restart,Switch}
 
@@ -247,9 +208,6 @@ oss_action_defaults :: proc "contextless" () -> [Oss_Action]inp.Action_Bindings 
     }
 }
 
-// La entrada del jugador: cada tecla es una orden al nivel cargado (en ejes del juego: arriba es +y).
-// Lee las teclas de cualquier asiento (seat_pressed sobre cada Seat), en el paso fijo, como rf1-mirai lee las
-// suyas (inp.Input_Of con el cuerpo que maneja el asiento). Un asiento existe aunque no maneje un cuerpo.
 @(step="fixed",loops="game editor")
 oss_input :: proc(actions:inp.Input_Of(Oss_Action),cache:^OSS_Cache,commands:core.Commands,statuses:^core.Table(OSS_Status),transforms:^core.Table(core.Transform),demos:^core.Table(OSS_Demo,.Read)) {
     if cache==nil || len(cache.puzzles)==0 {return}
@@ -298,8 +256,6 @@ oss_input :: proc(actions:inp.Input_Of(Oss_Action),cache:^OSS_Cache,commands:cor
     }
 }
 
-// Una orden del jugador al puzle: moverse, deshacer ({0,0,0}), empezar de nuevo ({0,0,1}) o cambiar de personaje
-// (SWITCH).
 apply :: proc(p:^Puzzle,dir:[3]i32,commands:core.Commands,statuses:^core.Table(OSS_Status),transforms:^core.Table(core.Transform)) {
     before:=make(map[u32][3]i32,context.temp_allocator)
     for pid,m in p.sim.movers {before[pid]=m.pos}
@@ -317,12 +273,10 @@ apply :: proc(p:^Puzzle,dir:[3]i32,commands:core.Commands,statuses:^core.Table(O
 @(storage,queue)
 OSS_Move_Requests :: struct {queue:core.Queue(Move_Request)}
 
-// Pide un movimiento del personaje activo del nivel: dir es (1,0,0), (-1,0,0), (0,1,0) o (0,-1,0).
 command :: proc(requests:^OSS_Move_Requests,level:core.Entity,dir:[3]i32) {
     core.push(&requests.queue,Move_Request{level,dir})
 }
 
-// Abre el juego (paquete de niveles y tabla de tipos del .exe). Sin GPU: lo usan las pruebas.
 game_open :: proc(cache:^OSS_Cache,folder:string) -> bool {
     if cache.folder==folder && cache.data!=nil {return true}
     data,derr:=os.read_entire_file_from_path(fmt.tprintf("%s/data/levels.package",folder),context.allocator)
@@ -336,8 +290,6 @@ game_open :: proc(cache:^OSS_Cache,folder:string) -> bool {
     return true
 }
 
-// Arma el modelo de un nivel por su nombre. El activo es el primero de la lista de personajes que arma el
-// port (port.char_list: con la rejilla de ejecucion, la lista igual a la del original en 993 de 994 niveles y el activo en 994; informes 89 y 109).
 puzzle_load :: proc(cache:^OSS_Cache,name:string) -> ^Puzzle {
     for e in cache.pkg.entries {
         if !strings.has_suffix(e.name,fmt.tprintf("/%s.entities",name)) {continue}
@@ -351,13 +303,11 @@ puzzle_load :: proc(cache:^OSS_Cache,name:string) -> ^Puzzle {
         p.sim=port.sim_make(p.model)
         p.sim.fall_cells=11
         p.sim.fall_more=15
-        // Settings.falling_rate (OSS-audit informe 109): caidas mas lentas en algunos niveles (0,3-0,8)
         if m.falling_rate>0 && m.falling_rate!=1 {
             p.sim.fall_cells=port.fall_schedule(18,m.falling_rate,f32(port.FALL_READ))
             p.sim.fall_more=i32(math.floor(15*m.falling_rate+0.5))
         }
         p.sim.step_frames=90
-        // rejilla de ejecucion del original para el orden de personajes (oss_rejilla.odin; informe 109.4)
         port.char_list_sy=runtime_squares_y(name)
         chars:=port.char_list(&cache.tt,d,cache.defaults)
         port.char_list_sy=-1
@@ -370,7 +320,6 @@ puzzle_load :: proc(cache:^OSS_Cache,name:string) -> ^Puzzle {
     return nil
 }
 
-// Posicion de una entidad movil del puzle (Guy, Rock, Mirror, Gem, Promesst_Light).
 position :: proc(p:^Puzzle,pid:u32) -> (c:[3]i32,ok:bool) {
     m,has:=p.sim.movers[pid]
     if !has {return}
@@ -385,11 +334,10 @@ game_folder :: proc(game:core.Ref(OSS_Game),app:^host.App) -> string {
     root:=app!=nil?app.root:"."
     local:=fmt.tprintf("%s/%s",root,GAME_FOLDER_NAME)
     if install_valid(local) {return local}
-    if found:=install_find();found!="" {return found} // Steam or GOG (oss_install.odin)
+    if found:=install_find();found!="" {return found}
     return local
 }
 
-// Carga cada OSS_Level nuevo y aplica las ordenes de movimiento pendientes.
 @(step="fixed",loops="game editor")
 oss_levels :: proc(
     cache:^OSS_Cache,game:core.Ref(OSS_Game),app:^host.App,assets:^host.Assets,commands:core.Commands,
@@ -415,9 +363,9 @@ oss_levels :: proc(
         load:=name
         if held!=nil && held.source==name {
             if held.next=="" {continue}
-            load=strings.clone(held.next,context.temp_allocator) // se cruzo una salida: el mismo OSS_Level pasa al nivel siguiente
+            load=strings.clone(held.next,context.temp_allocator)
         }
-        if held!=nil { // cambio de nivel: se borra lo dibujado del anterior
+        if held!=nil {
             for c in held.children {core.commands_destroy(commands,c)}
             for p,i in cache.puzzles {if p==held {ordered_remove(&cache.puzzles,i);break}}
             puzzle_free(held)
@@ -454,7 +402,6 @@ oss_levels :: proc(
             if n==0 {core.report(problems,e,"oss_draw","el nivel %q no dio ninguna malla",name)}
         }
     }
-    // un juego guardado recien cargado: se rehace el nivel y se repiten sus ordenes
     if saves!=nil {
         for row:=core.count(saves)-1;row>=0;row-=1 {
             e:=core.entity_at(saves,row)

@@ -20,7 +20,6 @@ wide_to_text :: proc(w:[]u16) -> string {
     return string(buf[:m])
 }
 
-// A string value from the registry, or "".
 registry_text :: proc(r:Registry_Root,key,value:string) -> string {
     buf:[1024]u16
     size:=win.DWORD(size_of(buf))
@@ -29,8 +28,6 @@ registry_text :: proc(r:Registry_Root,key,value:string) -> string {
     return wide_to_text(buf[:])
 }
 
-// The folders of games installed by GOG Galaxy or the GOG installers (HKLM\SOFTWARE\WOW6432Node\GOG.com\Games\<id>,
-// value "path"); those named like the game first.
 gog_folders :: proc() -> []string {
     out:=make([dynamic]string,context.temp_allocator)
     games:=`SOFTWARE\WOW6432Node\GOG.com\Games`

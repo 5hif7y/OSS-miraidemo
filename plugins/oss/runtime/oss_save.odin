@@ -1,23 +1,18 @@
 package oss
 
-// Juego guardado (C6), como rf1-mirai (rf_save.odin): un slot del motor guarda entidades y componentes, no
-// storages, y el puzle vive en OSS_Cache. OSS_Save_Link.save_prepare escribe, justo antes de capturar, un
-// OSS_Level_Save en cada entidad OSS_Level: el nivel y la lista de ordenes dadas desde su inicio (lo que queda tras
-// los deshacer). Al cargar, oss_levels encuentra el OSS_Level_Save, arma el nivel desde su .entities y repite las
-// ordenes: la simulacion es determinista, asi que llega al mismo estado. Despues quita el componente.
 
 import "mirai:core"
 import "mirai:std/base"
 
 SAVE_VERSION :: u32(1)
-SAVE_MOVES :: 4096 // ordenes por nivel
+SAVE_MOVES :: 4096
 
 @(component,description="Las ordenes dadas en un nivel de Order of the Sinking Star, en un juego guardado.")
 OSS_Level_Save :: struct {
     version:u32 `mirai:"readonly"`,
     name:[64]u8 `mirai:"text,readonly"`,
     count:u32 `mirai:"readonly"`,
-    moves:[SAVE_MOVES]u8 `mirai:"hidden"`, // 0 +x, 1 -x, 2 +y, 3 -y, 4 cambio de personaje
+    moves:[SAVE_MOVES]u8 `mirai:"hidden"`,
 }
 
 @(storage)

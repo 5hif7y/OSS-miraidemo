@@ -11,7 +11,6 @@ import "core:slice"
 import port "project:plugins/oss/runtime/port"
 import mg "mirai:std/geom"
 
-// Necesita el juego: la variable OSS_GAME con su carpeta. Sin ella la prueba no hace nada.
 @(test)
 intro_primer_movimiento :: proc(t:^testing.T) {
     folder:=os.get_env("OSS_GAME",context.temp_allocator)
@@ -23,8 +22,6 @@ intro_primer_movimiento :: proc(t:^testing.T) {
     testing.expect(t,p!=nil,"carga 3d_intro_heroes")
     if p==nil {return}
     defer puzzle_free(p)
-    // el original (tabla de primer movimiento, informe 75): +x de (4,8,3) a (5,8,3); +y bloqueado
-    // la lista del port (port.char_list, informe 89) elige el mismo activo que el original
     testing.expect(t,len(p.chars)==2,"dos personajes")
     testing.expect_value(t,p.active,u32(95420430))
     port.sim_command(&p.sim,p.active,port.Cell{1,0,0},true)
@@ -35,7 +32,6 @@ intro_primer_movimiento :: proc(t:^testing.T) {
     testing.expect_value(t,c,[3]i32{5,8,3})
 }
 
-// Deshacer propio del port: una orden y su deshacer dejan el nivel como estaba.
 @(test)
 intro_deshacer :: proc(t:^testing.T) {
     folder:=os.get_env("OSS_GAME",context.temp_allocator)
@@ -56,7 +52,6 @@ intro_deshacer :: proc(t:^testing.T) {
     testing.expect(t,!undo(p),"no queda nada")
 }
 
-// Texturas de color de las mallas de 3d_intro_heroes: cuantas se resuelven y se decodifican.
 @(test)
 intro_texturas :: proc(t:^testing.T) {
     folder:=os.get_env("OSS_GAME",context.temp_allocator)
@@ -88,8 +83,6 @@ intro_texturas :: proc(t:^testing.T) {
     testing.expect(t,decoded>0,"alguna textura decodificada")
 }
 
-// Posiciones decodificadas contra el AABB de la cabecera (+16, 6 f32): las mallas cuyas posiciones salen del
-// AABB estan mal leidas.
 @(test)
 intro_aabb :: proc(t:^testing.T) {
     folder:=os.get_env("OSS_GAME",context.temp_allocator)
@@ -135,7 +128,6 @@ intro_sol :: proc(t:^testing.T) {
     testing.expect(t,g.found,"hay Sun")
 }
 
-// Las baldosas del suelo (TER_TILE_*) tienen que dar normales hacia arriba (+Y en Mirai).
 @(test)
 intro_normales :: proc(t:^testing.T) {
     folder:=os.get_env("OSS_GAME",context.temp_allocator)
@@ -160,8 +152,6 @@ intro_normales :: proc(t:^testing.T) {
     testing.expect(t,up>down,"las baldosas miran hacia arriba")
 }
 
-// Fin del nivel: en fix_exploit, -x +y -x deja a todos los personajes sobre una Door (como el paseo del
-// original, estado 3 en el tercer paso); despues no se acepta ninguna orden y el siguiente nivel es el de vuelta.
 @(test)
 fin_de_nivel :: proc(t:^testing.T) {
     folder:=os.get_env("OSS_GAME",context.temp_allocator)
@@ -185,11 +175,9 @@ fin_de_nivel :: proc(t:^testing.T) {
     testing.expect_value(t,len(p.history),n)
 }
 
-// Cobertura: cada nivel del paquete se carga, da mallas que se decodifican y acepta una orden en alguna de las
-// cuatro direcciones (algo se mueve). Escribe la lista de los que fallan en OSS_COBERTURA si esta puesta.
 @(test)
 cobertura :: proc(t:^testing.T) {
-    folder:=os.get_env("OSS_GAME",context.allocator) // no temp: se libera el temp en cada nivel
+    folder:=os.get_env("OSS_GAME",context.allocator)
     defer delete(folder)
     if folder=="" {return}
     cache:OSS_Cache
@@ -249,7 +237,6 @@ cobertura :: proc(t:^testing.T) {
     if f:=os.get_env("OSS_COBERTURA",context.allocator);f!="" {_=os.write_entire_file(f,transmute([]u8)strings.to_string(out))}
 }
 
-// Materiales de las mallas que rodean la isla en 3d_intro_heroes (esferas y montes): sus claves.
 @(test)
 intro_materiales_fondo :: proc(t:^testing.T) {
     folder:=os.get_env("OSS_GAME",context.temp_allocator)
@@ -286,8 +273,6 @@ intro_materiales_fondo :: proc(t:^testing.T) {
     }
 }
 
-// Camara principal de cada nivel en ejes de Mirai (posicion y un punto 20 m delante), para capturar una muestra
-// de niveles con mirai capture --position/--target. Escribe OSS_CAMARAS si esta puesta.
 @(test)
 camaras :: proc(t:^testing.T) {
     folder:=os.get_env("OSS_GAME",context.allocator)
@@ -317,7 +302,6 @@ camaras :: proc(t:^testing.T) {
     _=os.write_entire_file(out_path,transmute([]u8)strings.to_string(out))
 }
 
-// Unidades del sol (Illuminance_Units: 0 ENGINE_UNITS, 1 LUX) en niveles con brillo muy distinto.
 @(test)
 sol_unidades :: proc(t:^testing.T) {
     folder:=os.get_env("OSS_GAME",context.temp_allocator)
@@ -331,7 +315,6 @@ sol_unidades :: proc(t:^testing.T) {
     }
 }
 
-// Tintes de fix_exploit: malla, material y tinte de las entidades (el suelo sale rojo liso).
 @(test)
 tintes_fix_exploit :: proc(t:^testing.T) {
     folder:=os.get_env("OSS_GAME",context.temp_allocator)
@@ -354,9 +337,6 @@ tintes_fix_exploit :: proc(t:^testing.T) {
     }
 }
 
-// Mallas con huesos (thief): que espacio tienen las posiciones. Cuenta vertices dentro del AABB de la cabecera
-// tal cual, con la matriz de su hueso (M*p) y con su inversa. Los 4 bytes tras la posicion son indices de hueso
-// y los 4 siguientes pesos (hipotesis).
 @(test)
 huesos_thief :: proc(t:^testing.T) {
     folder:=os.get_env("OSS_GAME",context.temp_allocator)
@@ -371,7 +351,6 @@ huesos_thief :: proc(t:^testing.T) {
     f:=proc(b:[]u8,o:int) -> f32 {return transmute(f32)port.le32(b,o)}
     V:=int(port.le32(b,4)); G:=int(port.le32(b,52))
     lo:=[3]f32{f(b,16),f(b,20),f(b,24)}; hi:=[3]f32{f(b,28),f(b,32),f(b,36)}
-    // huesos al final
     o:=56+(20+24)*V
     for _ in 0..<3 {
         first:=0
@@ -409,8 +388,6 @@ huesos_thief :: proc(t:^testing.T) {
     }
 }
 
-// Mallas grandes de un nivel (OSS_LISTA=<nivel>): nombre, grupos de material, escala y tamano del AABB. Sirvio para
-// encontrar las bandas blancas de mirror_4 y fix_exploit (informe 97).
 @(test)
 lista_mallas :: proc(t:^testing.T) {
     folder:=os.get_env("OSS_GAME",context.temp_allocator)
@@ -443,7 +420,6 @@ lista_mallas :: proc(t:^testing.T) {
     }
 }
 
-// Grupos de material de una malla (OSS_MALLA=<nombre>): nombre y triangulos de cada uno (personajes partidos).
 @(test)
 grupos_malla :: proc(t:^testing.T) {
     folder:=os.get_env("OSS_GAME",context.temp_allocator)
@@ -456,8 +432,6 @@ grupos_malla :: proc(t:^testing.T) {
     for g,i in groups {fmt.printfln("GRUPO\t%s\t%d\t%s\t%d",name,i,g,tri[i])}
 }
 
-// Colocaciones grandes (OSS_LISTA_GRANDES=<nivel>): cada instancia con su escala y su posicion, de mayor a menor
-// tamano (las franjas de mirror_4).
 @(test)
 lista_grandes :: proc(t:^testing.T) {
     folder:=os.get_env("OSS_GAME",context.temp_allocator)
@@ -484,8 +458,6 @@ lista_grandes :: proc(t:^testing.T) {
     }
 }
 
-// Indices fuera de rango (OSS_INDICES=<nivel>): mallas cuyo LOD0 apunta a vertices que no existen. Un indice
-// asi lleva el triangulo a un punto basura: las franjas que convergen en mirror_4 (informe 97).
 @(test)
 indices_fuera :: proc(t:^testing.T) {
     folder:=os.get_env("OSS_GAME",context.temp_allocator)
@@ -510,7 +482,6 @@ indices_fuera :: proc(t:^testing.T) {
     fmt.printfln("INDICES\tmallas con indices fuera: %d de %d",bad,total)
 }
 
-// Camara del nivel (OSS_CAMARA=<nivel>): todos los campos leidos de su Camera_Control.
 @(test)
 camara_nivel :: proc(t:^testing.T) {
     folder:=os.get_env("OSS_GAME",context.temp_allocator)
@@ -538,7 +509,6 @@ camara_nivel :: proc(t:^testing.T) {
     }
 }
 
-// Campos de texto de los Wall_Set de un nivel (OSS_PAREDES=<nivel>): de donde sale la baldosa del suelo.
 @(test)
 paredes_campos :: proc(t:^testing.T) {
     folder:=os.get_env("OSS_GAME",context.temp_allocator)
@@ -574,8 +544,6 @@ paredes_campos :: proc(t:^testing.T) {
     }
 }
 
-// Eventos de sonido de una orden (oss_sound.odin): andar da el paso del heroe; quedarse bloqueado, el golpe.
-// 3d_intro_heroes: +x mueve al activo de (4,8,3) a (5,8,3); despues +y esta bloqueado (informe 75).
 @(test)
 sonido_eventos :: proc(t:^testing.T) {
     folder:=os.get_env("OSS_GAME",context.temp_allocator)
@@ -586,7 +554,7 @@ sonido_eventos :: proc(t:^testing.T) {
     p:=puzzle_load(&cache,"3d_intro_heroes")
     if p==nil {testing.fail(t);return}
     defer puzzle_free(p)
-    p.heroes[p.active]=strings.clone("wizard") // level_draw lo pone desde la malla; aqui no hay GPU
+    p.heroes[p.active]=strings.clone("wizard")
     orden :: proc(p:^Puzzle,d:[3]i32) -> string {
         before:=make(map[u32][3]i32,context.temp_allocator)
         for pid,m in p.sim.movers {before[pid]=m.pos}
@@ -595,7 +563,6 @@ sonido_eventos :: proc(t:^testing.T) {
         sound_events(p,before,false)
         return sounds_text(p)
     }
-    // el paso lleva la superficie que pisa (oss_pisadas.odin): 3d_intro_heroes no tiene cajas donde anda
     paso:=orden(p,{1,0,0})
     fmt.printfln("paso: %s (superficie por defecto %q)",paso,p.footsteps.default)
     testing.expect(t,strings.has_prefix(paso,"char_wizard_move"),paso)
@@ -606,10 +573,6 @@ sonido_eventos :: proc(t:^testing.T) {
     testing.expect_value(t,orden(p,{0,1,0}),"char_anim_handslap")
 }
 
-// Cambio de personaje (tecla C, FUN_1400a6a30): pasa al siguiente de p.chars dando la vuelta, suena
-// char_<heroe>_activate del nuevo activo, se deshace como una orden y se repite al cargar un juego guardado (codigo 4).
-// bard_must_stack4_fix tiene dos personajes (bard y moonman). Tambien: el empuje y el golpe de la roca esperan a su
-// momento y no suenan con el paso.
 @(test)
 cambio_personaje :: proc(t:^testing.T) {
     folder:=os.get_env("OSS_GAME",context.temp_allocator)
@@ -636,21 +599,19 @@ cambio_personaje :: proc(t:^testing.T) {
         if d==SWITCH {step(p,d);sound_switch(p)} else {step(p,d);sound_events(p,before,false)}
         return sounds_text(p)
     }
-    // el empuje de la orden 1 (L L): el paso ya, el empuje a los 17 pasos fijos y la roca, que cae una casilla, a 35
     testing.expect_value(t,orden(p,{1,0,0}),"char_bard_move__granite")
     testing.expect_value(t,orden(p,{1,0,0}),"char_bard_move__granite,push_block__granite+17,rock_hits_ground+35")
     pos:=p.sim.movers[first].pos
     s1:=orden(p,SWITCH)
     testing.expect_value(t,p.active,second)
     testing.expect_value(t,s1,fmt.tprintf("char_%s_activate",p.heroes[second]))
-    testing.expect_value(t,p.sim.movers[first].pos,pos) // cambiar no mueve a nadie
+    testing.expect_value(t,p.sim.movers[first].pos,pos)
     _=orden(p,SWITCH)
-    testing.expect_value(t,p.active,first) // da la vuelta
+    testing.expect_value(t,p.active,first)
     _=orden(p,SWITCH)
     testing.expect_value(t,p.active,second)
     testing.expect(t,undo(p))
     testing.expect_value(t,p.active,first)
-    // juego guardado: el codigo 4 repite el cambio
     _=orden(p,SWITCH)
     testing.expect_value(t,move_code(SWITCH),u8(4))
     testing.expect_value(t,move_dir(4),SWITCH)
@@ -661,8 +622,6 @@ cambio_personaje :: proc(t:^testing.T) {
     for pid,m in p.sim.movers {testing.expect_value(t,q.sim.movers[pid].pos,m.pos)}
 }
 
-// Iluminacion horneada (oss_light.odin): cuantos objetos del nivel tienen lightmap y que color medio sale.
-// OSS_LUZ=<nivel>
 @(test)
 luz_horneada :: proc(t:^testing.T) {
     folder:=os.get_env("OSS_GAME",context.temp_allocator)
@@ -675,7 +634,6 @@ luz_horneada :: proc(t:^testing.T) {
     ok:=level_light_load(folder,lv,&light)
     defer level_light_free(&light)
     fmt.printfln("LUZ\t%s\tcarga=%v\tregistros=%d\tescala=%v",lv,ok,len(light.records),light.scale)
-    // atlas por pixel: rectangulos sin solaparse dentro del atlas y luminancia media de L0 tal cual
     if ok && len(light.records)>0 {
         packed:=light_pack(&light)
         testing.expect(t,packed)
@@ -691,7 +649,6 @@ luz_horneada :: proc(t:^testing.T) {
         px:=light_atlas_pixels(&light)
         defer delete(px)
         hs:=([^]f16)(raw_data(px))[:light.atlas_w*light.atlas_h*4]
-        // OSS_LUZ_VOLCADO=<ruta>: el atlas L0 en crudo (RGBA16F, filas desde arriba) para mirarlo fuera
         if dump:=os.get_env("OSS_LUZ_VOLCADO",context.temp_allocator);dump!="" {_=os.write_entire_file(dump,px)}
         sum:f64;n:=0
         for _,rc in light.rects {
@@ -702,8 +659,6 @@ luz_horneada :: proc(t:^testing.T) {
         }
         fmt.printfln("ATLAS\t%s\t%dx%d\tocupado=%.2f\tmediana_L0=%v\tmedia_L0=%v",lv,light.atlas_w,light.atlas_h,
             f64(n)/f64(light.atlas_w*light.atlas_h),light.median,n>0 ? sum/f64(n) : 0)
-        // L1: direccion media (2*v - 1) de cada rebanada en los texeles de los registros con L1; en ejes del juego
-        // (Z arriba) la luz llega sobre todo de arriba: z media > 0
         p1:=light_atlas_l1_pixels(&light)
         defer delete(p1)
         W:=light.atlas_w
@@ -739,8 +694,6 @@ luz_horneada :: proc(t:^testing.T) {
     fmt.printfln("LUZ\t%s\tcolocaciones=%d\tcon_lightmap=%d\tcolor_medio=%v",lv,total,lit,sum)
 }
 
-// Suelos de dos capas (blended2) de fix_exploit: material, texturas A/B, rango de la pintura R de la malla y si la
-// colocacion tiene pintura propia en .all_paint_data (id = pid).
 @(test)
 capas_fix_exploit :: proc(t:^testing.T) {
     folder:=os.get_env("OSS_GAME",context.temp_allocator)
@@ -782,7 +735,6 @@ capas_fix_exploit :: proc(t:^testing.T) {
     fmt.printfln("blended2: %d colocaciones, %d con pintura propia, %d colocaciones en total",nb,np,len(places))
 }
 
-// Sombreadores de los materiales de fix_exploit, por numero de colocaciones; claves de un material de cada uno.
 @(test)
 sombreadores_fix_exploit :: proc(t:^testing.T) {
     folder:=os.get_env("OSS_GAME",context.temp_allocator)
@@ -819,8 +771,6 @@ sombreadores_fix_exploit :: proc(t:^testing.T) {
     }
 }
 
-// Suelos ground_general de fix_exploit: color de la malla (RGBA, rango) frente a la pintura propia de la colocacion
-// (.all_paint_data: set por pid, rgba8 por vertice), y caja de las posiciones del nivel.
 @(test)
 suelo_fix_exploit :: proc(t:^testing.T) {
     folder:=os.get_env("OSS_GAME",context.temp_allocator)
@@ -866,7 +816,6 @@ suelo_fix_exploit :: proc(t:^testing.T) {
     }
 }
 
-// Mallas de fix_exploit por sombreador del primer grupo, con su tinte de entidad (el suelo rosa).
 @(test)
 tintes_por_sombreador :: proc(t:^testing.T) {
     folder:=os.get_env("OSS_GAME",context.temp_allocator)
@@ -889,7 +838,6 @@ tintes_por_sombreador :: proc(t:^testing.T) {
     for k,n in seen {if strings.has_prefix(k,"basic") || strings.has_prefix(k,"ground") {fmt.printfln("%3d %s",n,k)}}
 }
 
-// Texturas de OSS_Ground para Island_Rock~fix_exploit: se decodifican?
 @(test)
 texturas_suelo :: proc(t:^testing.T) {
     folder:=os.get_env("OSS_GAME",context.temp_allocator)
@@ -907,7 +855,6 @@ texturas_suelo :: proc(t:^testing.T) {
     }
 }
 
-// Vuelca texturas como PPM (OSS_PPM=carpeta) para mirarlas: los mapas de tinte de las islas de fix_exploit.
 @(test)
 volcar_tintes :: proc(t:^testing.T) {
     folder:=os.get_env("OSS_GAME",context.temp_allocator)
@@ -926,7 +873,6 @@ volcar_tintes :: proc(t:^testing.T) {
     }
 }
 
-// Superficies de pisada (oss_pisadas.odin): 3d_intro_vanilla tiene vegetation por defecto y cajas de granite.
 @(test)
 pisadas :: proc(t:^testing.T) {
     folder:=os.get_env("OSS_GAME",context.temp_allocator)
@@ -950,8 +896,6 @@ pisadas :: proc(t:^testing.T) {
     }
 }
 
-// Orden de personajes con la rejilla de ejecucion (oss_rejilla.odin; OSS-audit informe 109.4): en gem_transport_2 y
-// baby_steps_line el fichero declara 2x2 y el original ordena con la rejilla real; la lista sale como la del original.
 @(test)
 orden_rejilla_ejecucion :: proc(t:^testing.T) {
     folder:=os.get_env("OSS_GAME",context.temp_allocator)
@@ -970,9 +914,6 @@ orden_rejilla_ejecucion :: proc(t:^testing.T) {
     }
 }
 
-// Guion de sonido: aplica una lista de ordenes a un nivel con la misma logica que apply (oss.odin) y escribe, por
-// orden, el activo, su casilla, la superficie que pisa y los eventos de sonido que pone en cola. Es lo que la
-// grabacion (sonido_grabacion) debe oir. OSS_SONIDO_GUION=<nivel>:<ordenes> (I J K L, Z deshacer, R empezar, C cambiar de personaje).
 @(test)
 sonido_guion :: proc(t:^testing.T) {
     folder:=os.get_env("OSS_GAME",context.temp_allocator)
@@ -987,7 +928,6 @@ sonido_guion :: proc(t:^testing.T) {
     p:=puzzle_load(&cache,lv)
     if p==nil {testing.fail(t);return}
     defer puzzle_free(p)
-    // heroe de cada Guy por su malla, como level_draw (sin GPU no se dibuja)
     places:=level_placements(&cache,lv)
     defer delete(places)
     for pl in places {
@@ -1026,20 +966,12 @@ sonido_guion :: proc(t:^testing.T) {
     }
 }
 
-// Que evento suena en una grabacion (mirai record con audio): busca cada .wav de assets/oss/sonido dentro del
-// audio.wav por correlacion normalizada (a 8 kHz, mono) y resta el mejor ajuste hasta que no queda ninguno por
-// encima del umbral (matching pursuit). Escribe una linea por sonido hallado: segundo de inicio, evento y
-// correlacion. OSS_SONIDO_WAV=<audio.wav> [OSS_SONIDO_FILTRO=<prefijo,prefijo>]
-// [OSS_SONIDO_UMBRAL=0.6] [OSS_SONIDO_CABEZA=0.3]. mirai record mezcla el audio por fotograma: el inicio sale
-// redondeado a 1/fps.
 @(test)
 sonido_grabacion :: proc(t:^testing.T) {
     wav_path:=os.get_env("OSS_SONIDO_WAV",context.allocator)
     defer delete(wav_path)
     if wav_path=="" {return}
-    DEC :: 6 // 48 kHz -> 8 kHz
-    // canal: -1 la media de los canales, 0 el izquierdo, 1 el derecho (las fuentes estereo se buscan de las tres formas:
-    // el motor puede no mezclarlas como la media)
+    DEC :: 6
     wav_read :: proc(path:string,canal:=-1) -> (mono:[dynamic]f32,ok:bool,chans:int) {
         d,err:=os.read_entire_file_from_path(path,context.allocator)
         if err!=nil {return}
@@ -1104,14 +1036,12 @@ sonido_grabacion :: proc(t:^testing.T) {
     defer delete(rec)
     if !rok {testing.fail(t);return}
     filtro:=os.get_env("OSS_SONIDO_FILTRO",context.temp_allocator)
-    // solo el principio de cada sonido (segundos): un sonido largo se solapa con el siguiente y la grabacion tiene
-    // huecos de silencio sueltos; con la cabeza basta para saber cual es
     cabeza:=0.3
     if c:=os.get_env("OSS_SONIDO_CABEZA",context.temp_allocator);c!="" {cabeza=strconv.atof(c)}
     Cand :: struct {name:string,x:[dynamic]f32,norm:f64}
     cands:=make([dynamic]Cand)
     defer {for c in cands {delete(c.name);delete(c.x)};delete(cands)}
-    dir:=fmt.tprintf("%s/../../../assets/oss/sonido",#directory) // la prueba no corre en la carpeta del proyecto
+    dir:=fmt.tprintf("%s/../../../assets/oss/sonido",#directory)
     fh,ferr:=os.open(dir)
     if ferr!=nil {testing.fail(t);return}
     infos,_:=os.read_dir(fh,-1,context.temp_allocator)
@@ -1144,7 +1074,6 @@ sonido_grabacion :: proc(t:^testing.T) {
     UMBRAL:=0.6
     if u:=os.get_env("OSS_SONIDO_UMBRAL",context.allocator);u!="" {UMBRAL=strconv.atof(u);delete(u)}
     for iter in 0..<60 {
-        // espectro del residuo y energia acumulada para normalizar por ventana
         for i in 0..<N {re_r[i]=i<len(res) ? res[i] : 0;im_r[i]=0}
         fft(re_r,im_r,false)
         for v,i in res {cum[i+1]=cum[i]+v*v}
@@ -1155,7 +1084,7 @@ sonido_grabacion :: proc(t:^testing.T) {
         for c,ci in cands {
             for i in 0..<N {re_c[i]=i<len(c.x) ? f64(c.x[i]) : 0;im_c[i]=0}
             fft(re_c,im_c,false)
-            for i in 0..<N { // R * conj(C)
+            for i in 0..<N {
                 a,b,cc,dd:=re_r[i],im_r[i],re_c[i],im_c[i]
                 re_c[i],im_c[i]=a*cc+b*dd,b*cc-a*dd
             }
@@ -1170,13 +1099,11 @@ sonido_grabacion :: proc(t:^testing.T) {
             if scores[ci]>best_s {best_s,best_l,best_c=scores[ci],lags[ci],ci}
         }
         if best_c<0 || best_s<UMBRAL {break}
-        // otros candidatos casi iguales en el mismo sitio (variantes que suenan igual)
         empates:=strings.builder_make(context.temp_allocator)
         for c,ci in cands {
             if ci!=best_c && scores[ci]>best_s-0.02 && abs(lags[ci]-best_l)<80 {fmt.sbprintf(&empates," =%s(%.3f)",c.name,scores[ci])}
         }
         c:=cands[best_c]
-        // resta el ajuste por minimos cuadrados
         dot:f64
         for v,i in c.x {if best_l+i<len(res) {dot+=res[best_l+i]*f64(v)}}
         g:=dot/(c.norm*c.norm)
@@ -1187,7 +1114,6 @@ sonido_grabacion :: proc(t:^testing.T) {
     }
 }
 
-// Campos de la primera entidad de una clase en un nivel (OSS_CAMPOS=nivel:Clase): nombre, desplazamiento y valor.
 @(test)
 campos_clase :: proc(t:^testing.T) {
     folder:=os.get_env("OSS_GAME",context.temp_allocator)
@@ -1223,8 +1149,6 @@ campos_clase :: proc(t:^testing.T) {
     }
 }
 
-// Orden de los bloques de L0 (OSS_ORDEN=nivel): para los registros mayores, la discontinuidad media entre bloques
-// vecinos (log de la luminancia en el borde) con varias lecturas del orden: filas, Morton y mosaicos de T x T bloques.
 @(test)
 orden_bloques :: proc(t:^testing.T) {
     folder:=os.get_env("OSS_GAME",context.temp_allocator)
@@ -1248,7 +1172,6 @@ orden_bloques :: proc(t:^testing.T) {
         blk:=make([][48]f32,nb,context.temp_allocator)
         for bi in 0..<nb {port.bcdec_bc6h_float(raw_data(r.texels[bi*16:]),raw_data(blk[bi][:]),4*3,false)}
         lum :: proc(b:[48]f32,x,y:int) -> f32 {o:=(y*4+x)*3;return math.ln(0.2126*b[o]+0.7152*b[o+1]+0.0722*b[o+2]+1)}
-        // place[i] = bloque que va en la casilla i (fila mayor) segun cada orden
         score :: proc(blk:[][48]f32,place:[]int,bw,bh:int) -> f64 {
             s:f64;n:=0
             for y in 0..<bh {for x in 0..<bw {
@@ -1259,13 +1182,12 @@ orden_bloques :: proc(t:^testing.T) {
             }}
             return n>0 ? s/f64(n) : 0
         }
-        // dentro de un bloque, para comparar
         inner:f64;ni:=0
         for b in blk {for t in 0..<4 {inner+=f64(abs(lum(b,1,t)-lum(b,2,t)));ni+=1}}
         place:=make([]int,nb,context.temp_allocator)
         for i in 0..<nb {place[i]=i}
         fmt.printf("ORDEN\t%s\t%d\t%dx%d\tdentro=%.4f\tfilas=%.4f",lv,recs[k].pid,r.w,r.h,inner/f64(ni),score(blk,place,bw,bh))
-        for i in 0..<nb {place[i]=i%bh*bw+i/bh} // columnas: el bloque i va a (i/bh, i%bh)
+        for i in 0..<nb {place[i]=i%bh*bw+i/bh}
         for i in 0..<nb {place[i]=-1}
         for i in 0..<nb {x,y:=i/bh,i%bh;place[y*bw+x]=i}
         fmt.printf("\tcolumnas=%.4f",score(blk,place,bw,bh))
@@ -1288,8 +1210,6 @@ orden_bloques :: proc(t:^testing.T) {
     }
 }
 
-// Como orden_bloques, separando: i -> i+1 (borde derecho de i con el izquierdo de i+1) y, para cada ancho de fila
-// candidato k (en bloques), i -> i+k (borde inferior con el superior); da los mejores k.
 @(test)
 ancho_bloques :: proc(t:^testing.T) {
     folder:=os.get_env("OSS_GAME",context.temp_allocator)
@@ -1317,7 +1237,7 @@ ancho_bloques :: proc(t:^testing.T) {
         h:f64
         for i in 0..<nb-1 {for t in 0..<4 {h+=f64(abs(lum(blk[i],3,t)-lum(blk[i+1],0,t)))}}
         h/=f64(4*(nb-1))
-        hr:f64 // al azar: i con i+nb/2
+        hr:f64
         for i in 0..<nb/2 {for t in 0..<4 {hr+=f64(abs(lum(blk[i],3,t)-lum(blk[i+nb/2],0,t)))}}
         hr/=f64(4*(nb/2))
         best:[3]int;bs:[3]f64={1e9,1e9,1e9}
@@ -1331,9 +1251,6 @@ ancho_bloques :: proc(t:^testing.T) {
     }
 }
 
-// UV de luz frente a la geometria (OSS_ORDEN=nivel): por triangulo, texeles del lightmap por m2 (log); dispersion
-// (desviacion tipica, ponderada por area) con uv1 tal cual y con uv1 desplazada un vertice (control). Tambien la
-// fraccion de triangulos con UV degeneradas (area < 0,01 texel) y con UV fuera de [0,1].
 @(test)
 densidad_uv1 :: proc(t:^testing.T) {
     folder:=os.get_env("OSS_GAME",context.temp_allocator)
@@ -1385,8 +1302,6 @@ densidad_uv1 :: proc(t:^testing.T) {
     }
 }
 
-// Materiales de un nivel (OSS_ORDEN=nivel): por material distinto, su shader, la textura de color que se le encuentra
-// y cuantas colocaciones lo usan (las que tienen lightmap aparte).
 @(test)
 materiales_nivel :: proc(t:^testing.T) {
     folder:=os.get_env("OSS_GAME",context.temp_allocator)
@@ -1413,7 +1328,6 @@ materiales_nivel :: proc(t:^testing.T) {
     for name,c in count {
         fmt.printfln("MAT\t%s\t%d\t%d\tshader=%s\tcolor=%s",name,c[0],c[1],material_key(&cache,name,[]string{"shader"}),material_color_texture(&cache,name))
     }
-    // OSS_MAT_CLAVES=a,b: todas las claves de esos materiales y de sus padres
     if names:=os.get_env("OSS_MAT_CLAVES",context.temp_allocator);names!="" {
         for name in strings.split(names,",",context.temp_allocator) {
             n:=name
@@ -1427,7 +1341,6 @@ materiales_nivel :: proc(t:^testing.T) {
     }
 }
 
-// Color del mar de un nivel (OSS_ORDEN=nivel): material de la Ocean_Map, tinte, cielo y lo que da level_water.
 @(test)
 agua_color :: proc(t:^testing.T) {
     folder:=os.get_env("OSS_GAME",context.temp_allocator)
@@ -1444,11 +1357,9 @@ agua_color :: proc(t:^testing.T) {
         key_vec3(&cache,mat,"depth_color",{-1,-1,-1}),key_f32(&cache,mat,"depth_nits",-1),key_f32(&cache,mat,"fresnel_bias",-1))
 }
 
-// Caras lisas de pared que tapan las mallas fijas del nivel (wall_covered, WALL_SKIP_COVERED): por nivel, caras de
-// arriba y de lado tapadas sobre el total. En boot_cycle_warrior casi todas tienen su malla encima.
 @(test)
 paredes_tapadas :: proc(t:^testing.T) {
-    folder:=os.get_env("OSS_GAME",context.allocator) // no temp: se libera el temp en cada nivel
+    folder:=os.get_env("OSS_GAME",context.allocator)
     defer delete(folder)
     if folder=="" || !WALL_SKIP_COVERED {return}
     cache:OSS_Cache
@@ -1474,8 +1385,6 @@ paredes_tapadas :: proc(t:^testing.T) {
 }
 
 
-// Normales de la malla (OSS_MALLA=a,b,...): las calculadas por caras (mesh_decode) frente a las del atributo del juego
-// (10:10:10:2 unorm en +12, pasadas a ejes de Mirai): cuantas coinciden (dot > 0,5), cuantas al reves y la media.
 @(test)
 normales_juego :: proc(t:^testing.T) {
     folder:=os.get_env("OSS_GAME",context.temp_allocator)
@@ -1496,14 +1405,12 @@ normales_juego :: proc(t:^testing.T) {
     }
 }
 
-// Sondas de luz de un nivel (OSS_ORDEN=nivel): cubos leidos, entidades Light_Probe, escala y la luz hacia arriba y de
-// lado en cada sonda (oss_probe.odin).
 @(test)
 sondas_nivel :: proc(t:^testing.T) {
     folder:=os.get_env("OSS_GAME",context.temp_allocator)
     lv:=os.get_env("OSS_ORDEN",context.temp_allocator)
     if folder=="" || lv=="" {return}
-    probe_mip_major=os.get_env("OSS_SONDA_CARAS",context.temp_allocator)=="" // OSS_SONDA_CARAS: el orden anterior
+    probe_mip_major=os.get_env("OSS_SONDA_CARAS",context.temp_allocator)==""
     defer probe_mip_major=true
     cache:OSS_Cache
     defer oss_cache_free(&cache)
@@ -1515,7 +1422,6 @@ sondas_nivel :: proc(t:^testing.T) {
     for p in lp.probes {fmt.printfln("SONDA\t%v\tradio %.1f\trebanada %d",p.pos,p.radius,p.slice)}
     for s in 0..<len(lp.cubes) {
         fmt.printfln("CUBO\t%d\tarriba %v\tabajo %v\t+x %v",s,probe_cube(&lp,s,{0,0,1}),probe_cube(&lp,s,{0,0,-1}),probe_cube(&lp,s,{1,0,0}))
-        // media de cada cara (indice D3D 0..5) en el mip de 4x4
         for f in 0..<6 {
             m:[3]f32
             for t in lp.cubes[s][f] {m+=t}
@@ -1524,15 +1430,12 @@ sondas_nivel :: proc(t:^testing.T) {
     }
 }
 
-// Sondas frente a lightmap (OSS_SONDA_LUZ=nivel): por cada colocacion con lightmap, la luminancia media de su L0 y la
-// de probe_light en su posicion con la normal hacia arriba (mismas unidades segun el DXIL: las dos ramas dan %1207).
-// Imprime la mediana del cociente sonda / L0; ~1 si el cubo se lee bien.
 @(test)
 sondas_frente_lightmap :: proc(t:^testing.T) {
     folder:=os.get_env("OSS_GAME",context.temp_allocator)
     lv:=os.get_env("OSS_SONDA_LUZ",context.temp_allocator)
     if folder=="" || lv=="" {return}
-    probe_mip_major=os.get_env("OSS_SONDA_CARAS",context.temp_allocator)=="" // OSS_SONDA_CARAS: el orden anterior
+    probe_mip_major=os.get_env("OSS_SONDA_CARAS",context.temp_allocator)==""
     defer probe_mip_major=true
     cache:OSS_Cache
     defer oss_cache_free(&cache)
@@ -1548,7 +1451,6 @@ sondas_frente_lightmap :: proc(t:^testing.T) {
     ratios:[dynamic]f32
     defer delete(ratios)
     lum :: proc(c:[3]f32) -> f32 {return 0.2126*c.x+0.7152*c.y+0.0722*c.z}
-    // muestras (posicion, L0) y, con OSS_SONDA_PERM, el error medio |ln(sonda / L0)| con cada asignacion de rebanadas
     Muestra :: struct {pos:[3]f32,l0:f32}
     ms:[dynamic]Muestra
     defer delete(ms)
@@ -1612,7 +1514,6 @@ sondas_frente_lightmap :: proc(t:^testing.T) {
     fmt.printfln("SL\t%s\tobjetos %d\tcociente p10 %.2f\tmediana %.2f\tp90 %.2f",lv,len(ratios),ratios[len(ratios)/10],ratios[len(ratios)/2],ratios[len(ratios)*9/10])
 }
 
-// Niebla del nivel (OSS_NIEBLA=a,b): los campos de la entidad Fog que usa level_fog, la camara y el agua.
 @(test)
 niebla_nivel :: proc(t:^testing.T) {
     folder:=os.get_env("OSS_GAME",context.temp_allocator)
@@ -1631,8 +1532,6 @@ niebla_nivel :: proc(t:^testing.T) {
     }
 }
 
-// Busqueda de la instalacion (oss_install.odin): las bibliotecas de Steam, las carpetas de GOG y lo que encuentra.
-// Sin el juego instalado en Steam o GOG, install_find da "" y la prueba solo lo muestra.
 @(test)
 instalacion_buscar :: proc(t:^testing.T) {
     for lib in steam_libraries() {fmt.printfln("STEAM\t%s",lib)}

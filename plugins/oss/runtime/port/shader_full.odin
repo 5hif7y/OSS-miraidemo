@@ -1,14 +1,3 @@
-// .shader completo (informe 64; espejo de tools/shader_read.py).
-//
-// Orden del deserializador del juego (FUN_1401a9720), nombres por la reflexion (Shader_Parse_Data).
-// Cadenas = {u16 len, chars}; little-endian, sin alineacion:
-//   u8, u32, u8 component_mask, u32 shader_hash, u8 stage_count, 44 B Pipeline_States
-//   s16 n parameters x {48 B Data, 16 B values, 7 cadenas}
-//   6 B counts; counts[0] x cadena (texturas por defecto); counts[5] x u32 (samplers)
-//   s16 n x {u32, 56 B} resource_map;  s16 n x 12 B constants;  u32 n + n B valores por defecto
-//   s16 n x {u32, u16} map;  6 B compute_thread_group_dims;  0x16338 B Shader_Signature_Desc
-//   s16 n x {u32 id, s16 line, cadena} assert_infos
-//   4 x u64 tamanos + 4 blobs de etapa (VS, PS, CS, -);  u64 + root signature;  EOF exacto
 package port
 
 SHADER_DESC :: 0x16338
@@ -23,24 +12,23 @@ Shader_Full :: struct {
 	constants:     int,
 	cb_bytes:      int,
 	asserts:       int,
-	prefix:        int, // bytes hasta el fin del desc
+	prefix:        int,
 	blobs:         int,
 	blobs_dxbc:    int,
 	blob_bytes:    int,
 	slot:          [4]int,
-	kind_ok:       int, // blob de ranura 0/1/2 con tipo DXIL VS/PS/CS
+	kind_ok:       int,
 	root, root_dxbc, root_bytes: int,
-	// trozos para el renderer (C5): vistas dentro del fichero
-	pstates:  []u8,    // Pipeline_States, 44 B
-	stages:   [4][]u8, // VS, PS, CS, (vacia)
-	root_sig: []u8,    // DXBC con RTS0
+	pstates:  []u8,
+	stages:   [4][]u8,
+	root_sig: []u8,
 }
 
 Rd :: struct {
 	b:    []u8,
 	o:    int,
 	bad:  bool,
-	strs: ^[dynamic]int, // opcional: offset de cada cadena leida (lo usa el arnes, C1)
+	strs: ^[dynamic]int,
 }
 
 rd_take :: proc(r: ^Rd, n: int) -> []u8 {
@@ -78,7 +66,6 @@ dxil_kind :: proc(blob: []u8) -> int {
 	return -1
 }
 
-// control: "" | "control-str" (cadenas con u32) | "control-desc" (desc + 8 B)
 shader_full :: proc(b: []u8, control := "", strs: ^[dynamic]int = nil) -> (s: Shader_Full) {
 	r := Rd{b = b, strs = strs}
 	l32 := control == "control-str"

@@ -1,17 +1,10 @@
-// `.all_paint_data` (informe 56; espejo exacto de tools/paint_read.py).
-//
-//   +0x00 "allp"  +0x04 u32 version=6  +0x08 u32 A (filas)  +0x0C u32 B (sets)
-//         B x { u32 clave; u32 count; u32 rgba8[count] }
-//         A x { u32 id; u32 set }   hasta EOF exacto
-//
-// Invariantes: set < B, todo set referenciado, id unico, sets en orden de primer uso.
 package port
 
 Paint_Info :: struct {
 	ok:      bool,
 	a, b:    int,
 	values:  int,
-	stable:  bool, // misma clave => mismo count (medido, no exigido)
+	stable:  bool,
 }
 
 paint_info :: proc(d: []u8, alloc := context.temp_allocator) -> (p: Paint_Info) {
@@ -43,12 +36,12 @@ paint_info :: proc(d: []u8, alloc := context.temp_allocator) -> (p: Paint_Info) 
 		if id in ids do return
 		ids[id] = true
 		if !seen_set[s] {
-			if s != next do return // orden de primer uso
+			if s != next do return
 			seen_set[s] = true
 			next += 1
 		}
 	}
-	if next != B do return // set sin referenciar
+	if next != B do return
 	p.ok = true
 	return
 }

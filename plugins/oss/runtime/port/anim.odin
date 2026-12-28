@@ -1,14 +1,3 @@
-// `.anim` (informe 56; espejo exacto de tools/anim_read.py).
-//
-//   Cabecera con nombres (informe 63):
-//   +0x00 "Anim"  +0x04 u16 ver=12  +0x06 u32 frame_rate (30 o 15)  +0x0A u32 huesos (n)
-//   +0x0E u32 num_samples  +0x12 u32 first_frame_size (B)  +0x16 u32 additional_frame_size (A)
-//   +0x1A model_matrix: 3 filas x 4 f32 (48 B), 3x3 = rotacion con escala uniforme
-//         jerarquia n x u16 (padre, 0xFFFF = raiz), relleno a 4
-//         huesos    n x 44 B: u32 flags<64, u32 of, u32 oa, vec3 max_pos, vec3 min_pos,
-//                   f32 max_scale, f32 min_scale  (max >= min por eje, finitos)
-//         nombres   n x {u8 len, chars, NUL}, relleno a 4
-//         claves    B + A*(frames-1) bytes hasta EOF exacto
 package port
 
 import "core:math"
@@ -19,13 +8,13 @@ Anim_Info :: struct {
 	frames:     int,
 	body:       int,
 	rate:       u32,
-	scale:      f32, // m[0][0]
-	mat_ok:     bool, // 3x3 ortogonal y de norma uniforme (tolerancia 1e-3 relativa, f64)
+	scale:      f32,
+	mat_ok:     bool,
 	mat_scale:  f64,
 	one_root:   bool,
 	topo:       bool,
-	constant:   int, // huesos con of >= A
-	null_range: int, // huesos con max_pos == min_pos
+	constant:   int,
+	null_range: int,
 }
 
 lef32 :: proc(b: []u8, o: int) -> f32 {
@@ -41,7 +30,6 @@ zeros :: proc(b: []u8) -> bool {
 	return true
 }
 
-// Espejo de matrix_scale de anim_read.py.
 matrix_scale :: proc(d: []u8, at: int) -> (s: f64, ok: bool) {
 	r: [3][3]f64
 	for i in 0 ..< 3 do for j in 0 ..< 3 do r[i][j] = f64(lef32(d, at + 4*(4*i + j)))

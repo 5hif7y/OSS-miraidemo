@@ -1,6 +1,3 @@
-// Esquema normalizado de las entidades (esquema.tsv, generado por la prueba esquema_volcar desde el .exe): las hojas de
-// cada tipo con su tipo, tamano y offset, y los valores por defecto de cada clase campo por campo. Con el, ni la lectura
-// de los .entities ni los defectos de clase necesitan el .exe.
 package port
 
 import "core:strconv"
@@ -12,7 +9,6 @@ schema_load :: proc(text: string) -> (t: Type_Table, defs: map[string]Class_Defa
 	own_len := make(map[string]int, allocator = context.temp_allocator)
 	int_of :: proc(s: string) -> int { v, _ := strconv.parse_int(s); return v }
 	lines := strings.split_lines(text, context.temp_allocator)
-	// hojas y tamanos primero; los valores despues, que buscan sus hojas
 	for line in lines {
 		f := strings.split(line, "\t", context.temp_allocator)
 		switch {

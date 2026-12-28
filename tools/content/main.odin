@@ -12,19 +12,13 @@ import "mirai:std/base"
 import mm "mirai:std/math"
 import world "generated:editor_world"
 
-// Writes what no art source holds: a badge (.tex), a hum and a shot (.sound,
-// imported from the WAVs this writes beside them), the rig of the target dummy
-// (.skeleton, .mesh and its sway, .anim) and the reload clip of the rifle (.anim). mirai content builds and runs it in the
-// root of the project; content.Writer also writes tables of game data
-// (records_write) and scenes (scene_write) from code (mirai docs content-tool).
 
 PROJECT :: "game_content"
 BADGE_SIZE :: 64
 HUM_RATE :: 22050
 HUM_SECONDS :: 2
-SHOT_FRAMES :: HUM_RATE/4 // a quarter of a second
+SHOT_FRAMES :: HUM_RATE/4
 
-// An orange disc with a white core, transparent around it.
 write_badge :: proc(w:^content.Writer) {
     id:=asset.content_id(PROJECT,"texture","badge")
     pixels:=make([]u8,BADGE_SIZE*BADGE_SIZE*4,context.temp_allocator)
@@ -43,8 +37,6 @@ write_badge :: proc(w:^content.Writer) {
         {id=id,width=BADGE_SIZE,height=BADGE_SIZE,format=.RGBA8,flags={.Srgb},mips={pixels}}))
 }
 
-// Two seconds of a low hum that loops without a click: every partial fits a
-// whole number of times. The WAV is the source; the .sound is its import.
 write_hum :: proc(w:^content.Writer) {
     FRAMES :: HUM_RATE*HUM_SECONDS
     file:=make([]u8,44+FRAMES*2,context.temp_allocator)
@@ -58,12 +50,10 @@ write_hum :: proc(w:^content.Writer) {
         tremolo:=0.75+0.25*math.sin(2*math.PI*1.5*t)
         le(file,44+frame*2,u32(u16(i16(wave*tremolo*20000))),2)
     }
-    // Written only when it differs, so that the import of an unchanged source is the same file.
     if !content.source_write(w,"assets/arena/hum.wav",file) {return}
     if report,imported:=content.import_source(w,"assets/arena/hum.wav");imported {importer.report_destroy(&report)}
 }
 
-// A mono 16-bit WAV.
 @(private="file")
 wav_of :: proc(samples:[]i16) -> []u8 {
     file:=make([]u8,44+len(samples)*2,context.temp_allocator)
@@ -75,8 +65,6 @@ wav_of :: proc(samples:[]i16) -> []u8 {
     return file
 }
 
-// A shot: a crack of noise over a thump, gone in a quarter of a second. The
-// noise is a fixed sequence, so the file is the same every time.
 write_shot :: proc(w:^content.Writer) {
     samples:=make([]i16,SHOT_FRAMES,context.temp_allocator)
     state:=u64(0x5307)
@@ -90,9 +78,6 @@ write_shot :: proc(w:^content.Writer) {
     if report,imported:=content.import_source(w,"assets/weapon/shot.wav");imported {importer.report_destroy(&report)}
 }
 
-// The target dummy: hips, spine and head bones, a box on each bone (legs on
-// the hips) and a sway of its spine that loops. Its hit zones are rows of
-// assets/weapon/zones.records on those bones.
 DUMMY_BONES :: [3]struct {name,path:string,parent:i32,at:[3]f32}{
     {"hips","hips",-1,{0,0.95,0}},
     {"spine","hips/spine",0,{0,0.15,0}},
@@ -109,7 +94,6 @@ write_dummy :: proc(w:^content.Writer) {
         world[i]=b.at+(world[b.parent] if b.parent>=0 else {})
     }
     content.check(w,"assets/target/dummy.skeleton",asset.skeleton_save("assets/target/dummy.skeleton",&w.types,{id=skeleton_id,bones=bones[:]}))
-    // A box per bone, in the space the skeleton is bound in.
     Box :: struct {center,half:[3]f32,bone:u16,color:u32}
     boxes:=[3]Box{
         {{0,0.47,0},{0.18,0.47,0.12},0,0xff3a4a5a},
@@ -122,8 +106,6 @@ write_dummy :: proc(w:^content.Writer) {
     faces:=[6][3]f32{{1,0,0},{-1,0,0},{0,1,0},{0,-1,0},{0,0,1},{0,0,-1}}
     for box in boxes {
         for n in faces {
-            // Two axes across the face with u x v along n: its corners go round counterclockwise
-            // seen from outside.
             u:=[3]f32{n.y,n.z,n.x}
             v:=linalg.cross(n,u)
             first:=u32(len(vertices))
@@ -158,9 +140,6 @@ write_dummy :: proc(w:^content.Writer) {
     content.check(w,"assets/target/dummy.anim",asset.animation_save("assets/target/dummy.anim",&w.types,{id=asset.content_id(PROJECT,"animation","dummy"),clips={clip}}))
 }
 
-// The reload of the rifle, a clip of the rifle itself: its magazine drops,
-// hides while the hand is away and comes back up (the Hidden component, given
-// and taken by a track). The ability reload plays it (rifle.records).
 write_rifle :: proc(w:^content.Writer) {
     rest:=[3]f32{0,-0.1,-0.15}
     away:=rest+{0,-0.3,0.1}

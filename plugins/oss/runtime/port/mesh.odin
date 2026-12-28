@@ -1,12 +1,3 @@
-// Payload de .compressed_mesh (informes 53 y 54; RETRACTA la cabecera de 16 B del 49 y la
-// busqueda de indices por racha, que contaba 13,28 M triangulos en vez de 6,59 M).
-//
-//   +0  u32 3 · +4 u32 V · +8 u32 checksum · +12 u8 x 4 flags (byte +14 != 0: skin)
-//   +16 AABB 6 x f32 · +40 3 x u32 · +52 u32 G (grupos)
-//   +56 posicion V x s (s = 12, o 20 con skin) · atributo V x 20 · color V x 4
-//   R = 56 + (s+24)V : G x {u32 g, u32 count, u32 first}, first acumulado
-//   R+12G : u32 w*T, u32 2*w*T   (T = suma de count, w = anchura de indice)
-//   R+12G+8 : u16 formato (0 = U16, 1 = U32) · R+12G+10 : T indices < V
 package port
 
 Mesh_Info :: struct {
@@ -15,14 +6,12 @@ Mesh_Info :: struct {
 	skinned:     bool,
 	payload:     int,
 	region_at:   int,
-	index_at:    int, // -1 si alguna invariante falla
+	index_at:    int,
 	index_count: int,
 	index_width: int,
 	ok:          bool,
 }
 
-// Lee la malla con las invariantes del validador Python (tools/mesh_region.py): cadena de
-// grupos, tamano w*T, formato coherente y todos los indices < V. Si alguna falla, index_at = -1.
 mesh_info :: proc(blob: []u8) -> (m: Mesh_Info, ok: bool) {
 	if len(blob) < 56 do return {}, false
 	m.vcount  = le32(blob, 4)
@@ -58,10 +47,6 @@ mesh_info :: proc(blob: []u8) -> (m: Mesh_Info, ok: bool) {
 	return m, true
 }
 
-// ------------------------------------------------------------------ hasta EOF (informe 62)
-// Tras los vertices: 3 regiones (LOD0..LOD2) con la forma de arriba, cuyos 2T indices son
-// T de frente + las mismas T con el sentido invertido; luego G nombres {u16 len, chars};
-// con skin, u32 n + n x {u16 len, chars, 64 B (matriz 4x4)}. Consumo exacto hasta EOF.
 Mesh_Full :: struct {
 	ok:    bool,
 	tris:  [3]int,

@@ -1,12 +1,9 @@
-// Descompresor de bloque LZ4 (formato de bloque, sin cabecera de frame).
-// Es lo que usan todos los assets binarios: asset_flags & 1. Ver reports/13 y 20.
 package port
 
 LZ4_OK :: 0
 LZ4_ERR_INPUT  :: 1
 LZ4_ERR_OUTPUT :: 2
 
-// Devuelve los bytes escritos, o 0 si el bloque es invalido.
 lz4_decompress_block :: proc(src: []u8, dst: []u8) -> (written: int, code: int) {
 	s := 0
 	d := 0
@@ -28,7 +25,7 @@ lz4_decompress_block :: proc(src: []u8, dst: []u8) -> (written: int, code: int) 
 			s += lit
 			d += lit
 		}
-		if s >= len(src) do break // el bloque termina tras los literales finales
+		if s >= len(src) do break
 		if s + 2 > len(src) do return 0, LZ4_ERR_INPUT
 		offset := int(src[s]) | int(src[s+1])<<8
 		s += 2
@@ -44,7 +41,6 @@ lz4_decompress_block :: proc(src: []u8, dst: []u8) -> (written: int, code: int) 
 		}
 		match += 4
 		if d + match > len(dst) do return 0, LZ4_ERR_OUTPUT
-		// copia byte a byte: los solapamientos son parte del formato
 		for i in 0 ..< match {
 			dst[d+i] = dst[d+i-offset]
 		}

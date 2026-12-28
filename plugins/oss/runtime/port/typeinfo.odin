@@ -1,6 +1,3 @@
-// Tabla de tipos Jai del .exe y recorrido de campos de .entities (informe 61).
-// Espejo de tools/jai_typeinfo.py (busqueda por nombre, primer registro valido) y de
-// tools/entities_reflect.py (reglas de hoja, lectura de valores). Ver informe 60 para el formato.
 package port
 
 import "core:bytes"
@@ -20,13 +17,12 @@ Leaf :: struct {
 	tag:  int,
 	size: int,
 	tptr: u64,
-	off:  int, // offset absoluto dentro del struct dueno (informe 67)
-	elem_tag:  int, // T_ARRAY: tipo y tamano del elemento; count fijo, o -1 si va en los datos
+	off:  int,
+	elem_tag:  int,
 	elem_size: int,
 	count:     int,
 }
 
-// Un campo leido por walk_entity_fields (lo usa el arnes, C2): hoja y bytes de VALUE en d.
 Field_Ref :: struct {
 	bit:    int,
 	leaf:   Leaf,
@@ -66,7 +62,6 @@ type_table_open :: proc(exe: []u8) -> (t: Type_Table, ok: bool) {
 	return
 }
 
-// offset de fichero de una VA, o -1
 va_off :: proc(t: ^Type_Table, va: u64) -> int {
 	for s in t.sections {
 		lo := t.image + u64(s.va)
@@ -78,7 +73,6 @@ va_off :: proc(t: ^Type_Table, va: u64) -> int {
 	return -1
 }
 
-// n qwords en una VA; false si la VA no es valida (como el ValueError de Python)
 qw :: proc(t: ^Type_Table, va: u64, n: int, out: []u64) -> bool {
 	o := va_off(t, va)
 	if o < 0 || o + 8 * n > len(t.buf) do return false
@@ -86,7 +80,6 @@ qw :: proc(t: ^Type_Table, va: u64, n: int, out: []u64) -> bool {
 	return true
 }
 
-// cadena C imprimible; "" si no lo es
 cstr :: proc(t: ^Type_Table, va: u64) -> string {
 	o := va_off(t, va)
 	if o < 0 do return ""
@@ -107,7 +100,6 @@ raw_to_va :: proc(t: ^Type_Table, pos: int, aligned: bool) -> (va: u64, ok: bool
 	return 0, false
 }
 
-// registros de miembro del primer registro de tipo de ese nombre cuyo array es valido entero
 type_recs :: proc(t: ^Type_Table, name: string) -> (recs: [dynamic][8]u64, found: bool) {
 	needle := make([]u8, len(name) + 1, context.temp_allocator)
 	copy(needle, name)
@@ -156,11 +148,11 @@ tinfo :: proc(t: ^Type_Table, tptr: u64) -> (tag: int, size: int, q: [6]u64, ok:
 leaves_of_type :: proc(t: ^Type_Table, tptr: u64, prefix: string, out: ^[dynamic]Leaf, off := 0) {
 	tag, size, q, ok := tinfo(t, tptr)
 	if !ok do return
-	if size == 0 do return                                   // Add_Ui_Page
-	if tag == T_PROC do return                               // Allocator.proc
+	if size == 0 do return
+	if tag == T_PROC do return
 	if tag == T_POINTER {
 		etag, _, _, _ := tinfo(t, q[2])
-		if etag == T_VOID do return                          // Allocator.data
+		if etag == T_VOID do return
 	}
 	if tag == T_STRUCT {
 		name := (q[3] >= 0x140000000 && q[3] < 0x141000000) ? cstr(t, q[3]) : ""
@@ -182,11 +174,10 @@ leaves_of_type :: proc(t: ^Type_Table, tptr: u64, prefix: string, out: ^[dynamic
 	append(out, l)
 }
 
-// hojas de un struct por nombre (vacio si no se encuentra, como el `or []` de Python)
 type_leaves :: proc(t: ^Type_Table, name: string, skip_entity := false) -> []Leaf {
 	key := skip_entity ? strings.concatenate({"class:", name}) : name
 	if v, hit := t.leaf_cache[key]; hit do return v
-	if t.buf == nil do return nil // tabla del esquema (schema_load): lo que no esta no existe
+	if t.buf == nil do return nil
 	out := make([dynamic]Leaf)
 	recs, found := type_recs(t, name)
 	if found {
@@ -201,7 +192,6 @@ type_leaves :: proc(t: ^Type_Table, name: string, skip_entity := false) -> []Lea
 	return out[:]
 }
 
-// ------------------------------------------------------------------ recorrido de campos
 read_entity_value :: proc(d: []u8, o: int, l: Leaf) -> (next: int, ok: bool) {
 	if is_scalar(l.tag) do return o + l.size, true
 	if l.tag == T_STRING || l.tag == T_POINTER {

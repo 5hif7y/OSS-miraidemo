@@ -1,11 +1,9 @@
-// Audio: .wem (Wwise Vorbis dentro de RIFF/WAVE) y .bnk (banco Wwise).
-// Ver informe 26 y tools/audio_inspect.py.
 package port
 
 Wem_Info :: struct {
 	ok:        bool,
 	size:      int,
-	fmt_tag:   u16, // 0xFFFF = Vorbis de Wwise
+	fmt_tag:   u16,
 	channels:  int,
 	rate:      int,
 	avg_bytes: int,
@@ -44,9 +42,9 @@ Bnk_Info :: struct {
 	ok:        bool,
 	bkhd_ver:  int,
 	bank_id:   int,
-	didx:      int, // numero de entradas de media indexadas
+	didx:      int,
 	didx_bytes: int,
-	hirc:      int, // objetos de jerarquia
+	hirc:      int,
 	data_bytes: int,
 	chunks:    int,
 }

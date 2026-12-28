@@ -1,24 +1,3 @@
-// Iluminacion precalculada del juego (data-common/<nivel>.all_lightmap_data).
-//
-// Formato (OSS-audit informes 107 y 108): u32 3, u32 n y n registros. Registro: pid de la entidad, u32 8, checksum de
-// la malla, ancho, alto, u16 formato (BC6), u16 variante; despues los bloques de 4x4 en orden de filas: L0 en BC6H sin
-// signo y, en la variante 0x100, tres rebanadas de L1 en BC1 (una por canal R, G, B), en disposicion plana; al final
-// 20 B. El sombreador del juego (basic) hace luz_c = max(0, L0_c * (1 + 2*dot(2*L1_c.xyz - 1, N))) con las UV
-// segundas de la malla (u16/8192), y no suma luz dinamica a lo horneado: color = albedo * luz.
-//
-// Por pixel (LIGHT_PER_PIXEL): las L0 de todos los objetos del nivel van a UN atlas RGBA16F (textura escribible de
-// Mirai: un solo nivel, sin mips, HDR sin escala) empaquetado por estantes (light_pack), con un texel de borde
-// replicado alrededor de cada rectangulo. Cada objeto con lightmap lleva su propia malla con uv1 = UV del atlas
-// (su rectangulo + la UV segunda de la malla, metida medio texel hacia dentro: el filtro bilineal no lee al vecino).
-// Los materiales horneados (shaders/oss_baked.slang, oss_blend2, oss_ground) muestrean el atlas en uv1 y salen sin la
-// luz de Mirai: emision = albedo * L0 * LIGHT_EXPOSURE, que la exposicion de la camara del juego (camera_exposure,
-// EV100 exacto) lleva a la imagen. L1 (la parte direccional, LIGHT_L1): un segundo atlas RGBA8 con las tres rebanadas
-// BC1 en fila (light_atlas_l1_pixels); el material hace luz_c = max(0, L0_c*(1 + 2*dot(2*L1_c - 1, N))) con la normal
-// del mundo del juego: N_juego = (x, -z, y) de la de Mirai (el sombreador basic usa la normal del mundo, Z arriba,
-// tras el mapa de normales).
-//
-// LIGHT_PER_PIXEL = false es el control negativo: el color de cada vertice sacado de su lightmap (light_colors),
-// relativo a la mediana del nivel; con vertices grandes salen triangulos negros o quemados.
 package oss
 
 import "core:fmt"
@@ -31,39 +10,25 @@ import mg "mirai:std/geom"
 import port "project:plugins/oss/runtime/port"
 
 LIGHT_BAKE :: true
-// cota del color horneado: lo mas iluminado no pasa de esto (la luz directa la pone Mirai)
 LIGHT_MAX :: f32(1.6)
-// exposicion de lo horneado, que ya no recibe la luz de Mirai (shaders/oss_baked.slang): emision (nits) = albedo *
-// L0 * esto, con L0 tal cual y la exposicion de la camara del juego (EV100 = exposure_in_stops). Ajustada contra las
-// referencias WARP (luma sRGB media, captura 960x540): suelo verde (OSS_Ground) de boot_cycle_warrior, caja
-// (0,39-0,61 x 0,39-0,58): WARP 144,3; 1 -> 162,7; 0,35 -> 130,2; 0,45 -> 134,7. Las medianas de L0 no van con la
-// exposicion de cada nivel (boot 1394 a EV 11,4; 3d_intro 677 a EV 13): normalizar por la mediana no lo arregla.
 LIGHT_EXPOSURE :: f32(0.45)
-// depuracion: los materiales horneados muestran solo la luz (emision = luz * LIGHT_EXPOSURE, sin albedo); lo que
-// sigue con textura no esta horneado
 LIGHT_DEBUG :: false
-// luz por pixel desde el atlas del nivel; false: por vertice (lo anterior)
 LIGHT_PER_PIXEL :: true
-// termino direccional L1 (con LIGHT_PER_PIXEL): luz_c = max(0, L0_c * (1 + 2*dot(2*L1_c - 1, N))) como el sombreador
-// basic del juego (N: normal del mundo del juego, Z arriba); false: solo L0 (L1 = 0,5, el termino vale 1)
 LIGHT_L1 :: true
-// true: el atlas va dividido por la mediana de L0 del nivel (como el color de vertice); false: L0 tal cual
 LIGHT_NORMALISE :: false
-// texels de borde replicado alrededor de cada lightmap en el atlas
 LIGHT_PAD :: 1
 
 Light_Record :: struct {
     w, h:    int,
     variant: int,
-    texels:  []u8, // desde el primer bloque de L0
+    texels:  []u8,
 }
 
 Level_Light :: struct {
     data:    []u8,
     records: map[u32]Light_Record,
-    scale:   f32, // 1 / mediana de la luminancia de L0 del nivel
-    median:  f32, // esa mediana (L0 tal cual)
-    // atlas (light_pack): rectangulo de cada pid (x, y, ancho, alto, sin el borde) y tamano
+    scale:   f32,
+    median:  f32,
     rects:   map[u32][4]int,
     atlas_w, atlas_h: int,
 }
@@ -74,7 +39,6 @@ level_light_free :: proc(l:^Level_Light) {
     delete(l.rects)
 }
 
-// Lee los registros del nivel; false si no hay fichero o no cierra.
 level_light_load :: proc(folder,level:string,l:^Level_Light) -> bool {
     data,err:=os.read_entire_file_from_path(fmt.tprintf("%s/data-common/%s.all_lightmap_data",folder,level),context.allocator)
     if err!=nil || len(data)<8 {return false}
@@ -94,7 +58,6 @@ level_light_load :: proc(folder,level:string,l:^Level_Light) -> bool {
         o+=size
     }
     if o!=len(data) {return false}
-    // escala: mediana de la luminancia del primer texel de una muestra de bloques de todo el nivel
     lums:=make([dynamic]f32,context.temp_allocator)
     for _,r in l.records {
         nb:=(r.w/4)*(r.h/4)
@@ -114,7 +77,6 @@ level_light_load :: proc(folder,level:string,l:^Level_Light) -> bool {
     return true
 }
 
-// Color de cada vertice: L0 en su UV segunda (texel mas cercano), relativo a la mediana del nivel.
 light_colors :: proc(l:^Level_Light,r:Light_Record,uv1:[]mg.Vec2) -> []mg.Vec4 {
     out:=make([]mg.Vec4,len(uv1),context.temp_allocator)
     bw:=r.w/4
@@ -136,12 +98,9 @@ light_colors :: proc(l:^Level_Light,r:Light_Record,uv1:[]mg.Vec2) -> []mg.Vec4 {
     return out
 }
 
-// Pintura de vertices por instancia (.all_paint_data, OSS-audit informe 56/108): "allp", version 6, A filas
-// {id = pid, set}, B sets {clave, count, rgba8[count]}. count = vertices de la malla. Es el COLOR que reciben
-// blended2 y ground_general en lugar del color de la malla (R peso de la capa B, G rejilla, B costa).
 Level_Paint :: struct {
     data: []u8,
-    sets: map[u32]int, // pid -> offset del set
+    sets: map[u32]int,
 }
 
 level_paint_free :: proc(p:^Level_Paint) {
@@ -170,7 +129,6 @@ level_paint_load :: proc(folder,level:string,p:^Level_Paint) -> bool {
     return true
 }
 
-// Pintura de la colocacion como colores 0..1 (rgba), o nil si no tiene o no cuadra con los vertices.
 paint_colors :: proc(p:^Level_Paint,pid:u32,V:int) -> []mg.Vec4 {
     so,ok:=p.sets[pid]
     if !ok || int(port.le32(p.data,so+4))!=V {return nil}
@@ -182,8 +140,6 @@ paint_colors :: proc(p:^Level_Paint,pid:u32,V:int) -> []mg.Vec4 {
     return cs
 }
 
-// Empaqueta los lightmaps del nivel en estantes (por alto, de mayor a menor, y pid: siempre el mismo atlas). Ancho:
-// la potencia de dos que da un atlas mas o menos cuadrado; false si no cabe en una textura de Mirai.
 light_pack :: proc(l:^Level_Light) -> bool {
     clear(&l.rects)
     Item :: struct {h:int,pid:u32}
@@ -215,8 +171,6 @@ light_pack :: proc(l:^Level_Light) -> bool {
     return true
 }
 
-// Texels del atlas (tras light_pack): RGBA16F, filas desde arriba, L0 (x 1/mediana con LIGHT_NORMALISE) y alfa 1;
-// el borde de cada rectangulo repite su texel mas cercano. En context.allocator.
 light_atlas_pixels :: proc(l:^Level_Light) -> []u8 {
     W,H:=l.atlas_w,l.atlas_h
     if W<=0 || H<=0 {return nil}
@@ -244,7 +198,6 @@ light_atlas_pixels :: proc(l:^Level_Light) -> []u8 {
                 }
             }
         }
-        // borde: el texel de dentro mas cercano
         for y in rc[1]-LIGHT_PAD..<rc[1]+rc[3]+LIGHT_PAD {
             for x in rc[0]-LIGHT_PAD..<rc[0]+rc[2]+LIGHT_PAD {
                 if x>=rc[0] && x<rc[0]+rc[2] && y>=rc[1] && y<rc[1]+rc[3] {continue}
@@ -257,7 +210,6 @@ light_atlas_pixels :: proc(l:^Level_Light) -> []u8 {
     return px
 }
 
-// uv1 de un objeto en el atlas: su rectangulo + su UV segunda, a medio texel como poco del borde del rectangulo.
 light_atlas_uvs :: proc(l:^Level_Light,pid:u32,uv1:[]mg.Vec2) -> []mg.Vec2 {
     rc,ok:=l.rects[pid]
     if !ok || l.atlas_w<=0 {return nil}
@@ -270,9 +222,6 @@ light_atlas_uvs :: proc(l:^Level_Light,pid:u32,uv1:[]mg.Vec2) -> []mg.Vec2 {
     return out
 }
 
-// L1 del atlas (tras light_pack): RGBA8 de 3*ancho x alto, las tres rebanadas (R, G, B) una al lado de otra (la k en
-// x + k*ancho), cada una con la direccion BC1 tal cual (xyz sin signo) y el mismo borde replicado que L0. Lo que no
-// tiene L1 (variante 0) y lo que queda fuera de los rectangulos va a 128: direccion 0, termino 1. En context.allocator.
 light_atlas_l1_pixels :: proc(l:^Level_Light) -> []u8 {
     W,H:=l.atlas_w,l.atlas_h
     if W<=0 || H<=0 {return nil}
@@ -308,13 +257,10 @@ light_atlas_l1_pixels :: proc(l:^Level_Light) -> []u8 {
     return px
 }
 
-// Texturas de luz de un nivel: L0 (RGBA16F) y, con LIGHT_L1, L1 (RGBA8, tres rebanadas en fila).
 Light_Atlas :: struct {
     l0, l1: base.Asset_Id,
 }
 
-// Texturas del atlas del nivel (tras light_pack), una vez por nivel: escribibles (las no escribibles de Mirai son
-// solo RGBA8 y pueden llevar mips), sin sRGB. {} si Mirai no las acepta.
 light_atlas :: proc(cache:^OSS_Cache,assets:^host.Assets,level:string,l:^Level_Light) -> Light_Atlas {
     if a,ok:=cache.atlases[level];ok {return a}
     a:Light_Atlas

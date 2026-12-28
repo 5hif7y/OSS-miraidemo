@@ -1,8 +1,3 @@
-// Rejilla de Settings tal como queda en el juego original tras cargar el nivel, en los niveles donde no coincide
-// con la del fichero (OSS-audit informe 109.4 y reports/artifacts/109-rejilla-de-ejecucion.tsv, sacada del volcado
-// del original). El orden de los personajes con turn_order -1 (x + (squares_y - 1 - y)*100) usa la de ejecucion:
-// con ella la lista de personajes coincide con el original en 993 de 994 niveles y el activo en 994 de 994.
-// De donde sale la de ejecucion esta sin explicar (no es la caja de paredes y entidades); hasta entonces, tabla.
 package oss
 
 Runtime_Squares :: struct {level: string, x, y: i64}
@@ -83,7 +78,6 @@ RUNTIME_SQUARES :: [?]Runtime_Squares{
     {"worlds_collide_heroes_and_promesst_v3",15,20},
 }
 
-// squares_y de ejecucion del nivel, o -1 si es la del fichero
 runtime_squares_y :: proc(level:string) -> i64 {
     for r in RUNTIME_SQUARES {if r.level==level {return r.y}}
     return -1

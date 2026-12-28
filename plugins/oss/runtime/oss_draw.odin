@@ -1,11 +1,5 @@
 package oss
 
-// Dibujo de un nivel con las mallas del juego (data-pc/<nombre>.compressed_mesh, formato de los informes 53,
-// 54 y 62 de OSS-audit): posiciones (V x 12 B, o 20 con skin), color de vertice (V x 4 B tras el atributo de
-// 20 B) y los indices de frente del LOD0. Cada entidad con malla del .entities es una entidad hija con su
-// Transform (posicion, orientacion y escala del Undoable_Entity_Data). Sin texturas todavia: color de vertice.
-//
-// Ejes: el juego es Z arriba; Mirai, Y arriba. (x, y, z) del juego -> (x, z, -y).
 
 import "core:fmt"
 import "core:os"
@@ -27,16 +21,14 @@ Placed :: struct {
     pid:   u32,
     mesh:  string,
     pos:   [3]f32,
-    rot:   [4]f32, // x y z w
+    rot:   [4]f32,
     scale: [3]f32,
-    tint:  [3]f32, // Undoable_Entity_Data.tint_color_a (+0x64): el tinte de la entidad sobre sus mapas en gris
-    material: string, // Undoable_Entity_Data.materials[0]: material que sustituye a los de la malla (las nubes
-                      // de 3d_intro_heroes son GamePlay_Objects_Sphere_A con "cloud~3d_intro_heroes"; informe 93)
+    tint:  [3]f32,
+    material: string,
 }
 
 to_mirai :: #force_inline proc(v:[3]f32) -> [3]f32 {return {v.x,v.z,-v.y}}
 
-// Las entidades del nivel que llevan malla, con su sitio (sin las del editor ni las invisibles).
 level_placements :: proc(cache:^OSS_Cache,name:string) -> [dynamic]Placed {
     out:=make([dynamic]Placed)
     for e in cache.pkg.entries {
@@ -70,7 +62,6 @@ level_placements :: proc(cache:^OSS_Cache,name:string) -> [dynamic]Placed {
                     n:=int(port.le64(d,r.vstart))
                     if n>0 && r.vstart+8+n<=len(d) {mesh=string(d[r.vstart+8:r.vstart+8+n])}
                 } else if l.name=="materials" && r.vend-r.vstart>16 {
-                    // [n:u64] y n veces [largo:u64][bytes]; se usa el primero
                     if port.le64(d,r.vstart)>=1 {
                         n:=int(port.le64(d,r.vstart+8))
                         if n>0 && r.vstart+16+n<=len(d) {override=string(d[r.vstart+16:r.vstart+16+n])}
@@ -79,8 +70,8 @@ level_placements :: proc(cache:^OSS_Cache,name:string) -> [dynamic]Placed {
             }
             if mesh=="" || strings.has_prefix(mesh,"editorUI") {continue}
             flags:=port.le64(buf,0x28)
-            if flags&0x1!=0 {continue} // INVISIBLE
-            if flags&0x2000000!=0 && flags&0x4000000==0 {continue} // grupo de existencia sin CURRENTLY_EXISTS
+            if flags&0x1!=0 {continue}
+            if flags&0x2000000!=0 && flags&0x4000000==0 {continue}
             f:=proc(b:[]u8,o:int) -> f32 {return transmute(f32)port.le32(b,o)}
             append(&out,Placed{
                 pid=port.le32(d,q),
@@ -97,14 +88,11 @@ level_placements :: proc(cache:^OSS_Cache,name:string) -> [dynamic]Placed {
     return out
 }
 
-// Lee y decodifica una malla del juego como malla de Mirai (memoria temporal).
 mesh_decode :: proc(folder,name:string) -> (m:mg.Mesh,groups:[]string,ok:bool) {
     m,groups,_,_,ok=mesh_decode_uv1(folder,name)
     return
 }
 
-// Igual, y ademas las UV de la iluminacion precalculada: u16 en +8/+10 del atributo, entre 8192 (OSS-audit informe 107).
-// paint: el color de 4 B de la malla (el que la pintura de la instancia sustituye), como dato 0..1.
 mesh_decode_uv1 :: proc(folder,name:string) -> (m:mg.Mesh,groups:[]string,uv1:[]mg.Vec2,paint:[]mg.Vec4,ok:bool) {
     raw,err:=os.read_entire_file_from_path(fmt.tprintf("%s/data-pc/%s.compressed_mesh",folder,name),context.temp_allocator)
     if err!=nil {return}
@@ -120,9 +108,6 @@ mesh_decode_uv1 :: proc(folder,name:string) -> (m:mg.Mesh,groups:[]string,uv1:[]
     pos:=make([]mg.Vec3,V,context.temp_allocator)
     col:=make([]mg.Vec4,V,context.temp_allocator)
     uvs:=make([]mg.Vec2,V,context.temp_allocator)
-    // atributo de 20 B (OSS-audit formats/compressed_mesh, informe 105): UV0 = dos f32 en +0/+4; +8 son dos u16
-    // (no es una coordenada: 0 o valores absurdos como f32), +12 normal 10:10:10:2, +16 tangente. Antes se leia
-    // +4/+8 (lectura del informe 49 sobre una malla con huesos y desfasada): la textura salia estirada en un eje.
     at:=56+s*V
     uv1=make([]mg.Vec2,V,context.temp_allocator)
     for i in 0..<V {
@@ -139,28 +124,18 @@ mesh_decode_uv1 :: proc(folder,name:string) -> (m:mg.Mesh,groups:[]string,uv1:[]
         c:=ca+4*i
         col[i]={f32(b[c])/255,f32(b[c+1])/255,f32(b[c+2])/255,1}
     }
-    // indices de frente del LOD0 (la mitad de la region: la otra mitad es la misma con el sentido invertido)
     T:=info.index_count/2
     if T<=0 {T=info.index_count}
     idx:=make([]u32,T,context.temp_allocator)
     for k in 0..<T {
         idx[k]=info.index_width==2?u32(port.le16(b,info.index_at+2*k)):port.le32(b,info.index_at+4*k)
     }
-    // El cambio de ejes (x,y,z)->(x,z,-y) es una rotacion: no invierte el sentido de los triangulos, y los del
-    // juego ya tienen el sentido que Mirai dibuja de frente. Antes se intercambiaban dos vertices y las caras que
-    // miran a la camara quedaban descartadas (vista de normales, informe 92). La normal se calcula con el orden
-    // del juego: (c-a) x (b-a).
     for k:=0;k+2<T;k+=3 {
         a,bb,c:=pos[idx[k]],pos[idx[k+1]],pos[idx[k+2]]
         n:=linalg.cross(c-a,bb-a)
         nrm[idx[k]]+=n;nrm[idx[k+1]]+=n;nrm[idx[k+2]]+=n
     }
     for &n in nrm {l:=linalg.length(n);if l>0 {n/=l} else {n={0,1,0}}}
-    // MESH_GAME_NORMALS: las normales del propio atributo del juego (+12) en vez de las de las caras. Las de las caras
-    // salian al reves de las del juego en todas las mallas medidas (test normales_juego: TER_TILE_A 12 de 12,
-    // ARCH_TECH_Block_1x1M_A 146 de 216, FOL_TROP_Impenetrable_A 2.382 de 4.644) y, promediadas, se tuercen en las
-    // aristas vivas: el sol de Mirai daba por detras (follaje negro en dragon_garden) y el termino L1 del lightmap
-    // (luz * (1 + 2 dot(L1, N))) salia 0 o el triple por triangulo (bloques ARCH_TECH de boot_cycle_warrior).
     if MESH_GAME_NORMALS {
         for i in 0..<V {
             u:=port.le32(b,at+20*i+12)
@@ -168,7 +143,6 @@ mesh_decode_uv1 :: proc(folder,name:string) -> (m:mg.Mesh,groups:[]string,uv1:[]
             if l:=linalg.length(n);l>0.5 {nrm[i]=to_mirai(n/l)}
         }
     }
-    // grupos del LOD0 (g, count, first en indices) y sus nombres de material tras las tres regiones
     G:=int(info.groups)
     mats:=make([]u32,T/3,context.temp_allocator)
     for g in 0..<G {
@@ -189,10 +163,7 @@ mesh_decode_uv1 :: proc(folder,name:string) -> (m:mg.Mesh,groups:[]string,uv1:[]
         groups[g]=strings.clone(string(b[o+2:o+2+n]),context.temp_allocator)
         o+=2+n
     }
-    _=col // el color de vertice del juego no es el albedo (tinte/oclusion por canal): no se pasa
-    // Personajes (mallas con huesos): traen dentro todos los objetos que pueden llevar (varita, torque, prisma:
-    // grupos prom_*; y Metal_Simple_Gold), dibujados a la vez en la pose de reposo; eso los hacia ver partidos
-    // (informe 97). Sin un objeto en la mano no se dibuja ninguno.
+    _=col
     if info.skinned && HIDE_HELD_ITEMS {
         keep:=make([dynamic]u32,0,len(idx),context.temp_allocator)
         kmat:=make([dynamic]u32,0,len(mats),context.temp_allocator)
@@ -209,18 +180,12 @@ mesh_decode_uv1 :: proc(folder,name:string) -> (m:mg.Mesh,groups:[]string,uv1:[]
 Visual :: struct {
     entity: core.Entity,
     base:   core.Transform,
-    offset: [3]f32, // posicion del objeto menos su casilla, en ejes del juego
-    from, to, shown: [3]f32, // animacion del paso: de donde sale, a donde va y donde se ve (ejes de Mirai)
+    offset: [3]f32,
+    from, to, shown: [3]f32,
 }
 
-// Pasos fijos que dura la animacion de una casilla a la siguiente (a 60 por segundo). El paso de un Guy dura
-// 0,16 s / multiplicador (DAT_14080d1a0; OSS-audit informe 112.26) = 9,6 pasos con el multiplicador a 1 (sin leer):
-// 10 (antes 9, 0,15 s a ojo). Lo que se mueve mas de una casilla y media (caidas largas, teletransportes) salta sin
-// animar. Los sonidos del empujon (+17 pasos) y del aterrizaje (18/35) caen despues de los 0,16 s tambien en el
-// original si el bloque empujado dura lo mismo que el paso (su Move_Info.duration, sin leer): no se adelantan.
 ANIM_STEPS :: 10
 
-// Recoloca las entidades de los moviles en la casilla que les da la simulacion.
 level_sync :: proc(p:^Puzzle,commands:core.Commands,transforms:^core.Table(core.Transform)) {
     for pid,&v in p.visuals {
         c:[3]i32
@@ -234,7 +199,6 @@ level_sync :: proc(p:^Puzzle,commands:core.Commands,transforms:^core.Table(core.
     level_animate(p,commands,transforms)
 }
 
-// Avanza la animacion del paso un paso fijo y escribe donde se ve cada movil.
 level_animate :: proc(p:^Puzzle,commands:core.Commands,transforms:^core.Table(core.Transform)) {
     if p.anim>ANIM_STEPS {return}
     t:=f32(p.anim)/ANIM_STEPS
@@ -251,7 +215,6 @@ level_animate :: proc(p:^Puzzle,commands:core.Commands,transforms:^core.Table(co
 }
 
 USE_GAME_SUN :: true
-// normales de vertice del juego (atributo +12) en vez de calcularlas por caras (mesh_decode_uv1); false: por caras
 MESH_GAME_NORMALS :: true
 
 Game_Sun :: struct {
@@ -262,7 +225,6 @@ Game_Sun :: struct {
     rot:   [4]f32,
 }
 
-// El Sun del nivel (sun_color +0x330, sun_brightness_units +0x33c, sun_brightness +0x340, orientacion).
 level_sun :: proc(cache:^OSS_Cache,name:string) -> (g:Game_Sun) {
     for e in cache.pkg.entries {
         if !strings.has_suffix(e.name,fmt.tprintf("/%s.entities",name)) {continue}
@@ -296,8 +258,6 @@ level_sun :: proc(cache:^OSS_Cache,name:string) -> (g:Game_Sun) {
     return
 }
 
-// El buffer (undo + propios, +0x330) de la primera entidad de `class` del nivel, con los valores por defecto de la
-// clase debajo (informe 100: Sky.brightness).
 level_entity_buf :: proc(cache:^OSS_Cache,name,class:string) -> (buf:[]u8,ok:bool) {
     for e in cache.pkg.entries {
         if !strings.has_suffix(e.name,fmt.tprintf("/%s.entities",name)) {continue}
@@ -329,16 +289,12 @@ level_entity_buf :: proc(cache:^OSS_Cache,name,class:string) -> (buf:[]u8,ok:boo
     return
 }
 
-// La camara principal del nivel (Camera_Control con minus_one_if_not_primary +0x370 distinto de -1): mira por su
-// +X local con +Z arriba (en 3d_intro_heroes, +X baja 40 grados hacia la isla). Exposicion manual en pasos
-// (manual_exposure +0x385, exposure_in_stops +0x388: 13,5 EV en 3d_intro_heroes).
 Game_Camera :: struct {
     found: bool,
     pos:   [3]f32,
     rot:   [4]f32,
     manual: bool,
     stops: f32,
-    // Camera_Control (informe 99): campo de vision vertical, ortograficidad, ampliacion, planos, por pantalla
     fov_vertical, z_near, z_far, orthoness, fov_expansion: f32,
     margin, up_distance, south_distance, look_at_south_distance: f32,
     position_id, look_at_id: u32,
@@ -380,7 +336,6 @@ level_camera :: proc(cache:^OSS_Cache,name:string) -> (g:Game_Camera) {
     return
 }
 
-// La camara del juego como Transform de Mirai: su +X es el -Z de la camara de Mirai y su +Z el +Y.
 camera_transform :: proc(g:Game_Camera) -> core.Transform {
     gq:=quaternion128(0)
     gq.x,gq.y,gq.z,gq.w=g.rot[0],g.rot[1],g.rot[2],g.rot[3]
@@ -394,8 +349,6 @@ camera_transform :: proc(g:Game_Camera) -> core.Transform {
     return core.Transform{position=to_mirai(g.pos),rotation=r,scale={1,1,1}}
 }
 
-// Exposicion manual de la camara del juego (exposure_in_stops) como Exposure de Mirai: EV100 = stops, con
-// apertura 1 e ISO 100 el obturador es 2^-stops.
 camera_exposure :: proc(g:Game_Camera) -> render.Exposure {
     e:=render.EXPOSURE_DEFAULT
     if !g.manual {return e}
@@ -405,14 +358,10 @@ camera_exposure :: proc(g:Game_Camera) -> render.Exposure {
     e.shutter=math.pow(2,-(g.stops+EXPOSURE_OFFSET))
     return e
 }
-// Paso de exposicion que separa los stops del juego del EV100 de Mirai (informe 99: con el sol de 110000 lux de
-// 3d_intro_vanilla y EV 13 la imagen salia quemada frente al cuadro del original)
 LEVEL_SKY :: true
 LEVEL_SKY_SCALE :: f32(1)
-EXPOSURE_OFFSET :: f32(0) // informe 100 §100.7: el juego usa exposure_in_stops como EV100 exacto
+EXPOSURE_OFFSET :: f32(0)
 
-// Material del mar del nivel: el de la primera Ocean_Map (materials[0], p. ej. Ocean_Basic-child~gem_transport) y su
-// tinte (tint_color_a, +0x64; el agua del juego lo toma con blend_with_entity_color).
 level_ocean :: proc(cache:^OSS_Cache,name:string) -> (material:string,tint:[3]f32,found:bool) {
     for e in cache.pkg.entries {
         if !strings.has_suffix(e.name,fmt.tprintf("/%s.entities",name)) {continue}
@@ -447,9 +396,6 @@ level_ocean :: proc(cache:^OSS_Cache,name:string) -> (material:string,tint:[3]f3
     return
 }
 
-// Agua (informe 95): cada Ocean_Map es una rejilla de bytes (0 tierra, 1 agua quieta, 1+4*dir rio). Se dibuja una
-// lamina por casilla de agua, WATER_LEVEL por debajo del centro de la casilla, con un material azul liso
-// semitransparente: el shader de agua del juego no esta portado.
 WATER_LEVEL :: f32(0.35)
 
 level_water :: proc(cache:^OSS_Cache,assets:^host.Assets,commands:core.Commands,p:^Puzzle,order:i32) -> int {
@@ -457,7 +403,7 @@ level_water :: proc(cache:^OSS_Cache,assets:^host.Assets,commands:core.Commands,
     pos:=make([dynamic]mg.Vec3,context.temp_allocator)
     nrm:=make([dynamic]mg.Vec3,context.temp_allocator)
     uvs:=make([dynamic]mg.Vec2,context.temp_allocator)
-    uv1:=make([dynamic]mg.Vec2,context.temp_allocator) // casilla del mundo, para el ruido de la espuma
+    uv1:=make([dynamic]mg.Vec2,context.temp_allocator)
     idx:=make([dynamic]u32,context.temp_allocator)
     for o in p.model.oceans {
         for j in 0..<o.sy {
@@ -472,15 +418,11 @@ level_water :: proc(cache:^OSS_Cache,assets:^host.Assets,commands:core.Commands,
                     append(&uvs,mg.Vec2{c[0]+0.5,c[1]+0.5})
                     append(&uv1,mg.Vec2{x,y})
                 }
-                // sentido que Mirai dibuja de frente visto desde arriba (+Y)
                 append(&idx,b,b+2,b+1,b,b+3,b+2)
             }
         }
     }
     if len(idx)==0 {return 0}
-    // mar abierto (WATER_OPEN): el agua del juego sigue hasta el horizonte (rejillas de 200 m del ocean_D); sin esto,
-    // fuera de las casillas de Ocean_Map se veia el cielo. Cuatro laminas alrededor del rectangulo de las rejillas,
-    // sin vetas (uv0 en el centro de una casilla).
     if WATER_OPEN {
         lo:=[2]f32{1e9,1e9};hi:=[2]f32{-1e9,-1e9};zs:=f32(1e9)
         for o in p.model.oceans {
@@ -502,28 +444,13 @@ level_water :: proc(cache:^OSS_Cache,assets:^host.Assets,commands:core.Commands,
         }
     }
     info:=asset.MATERIAL_DEFAULTS
-    // casi negra y poco especular: el sol del nivel es bajo y fuerte, y una lamina clara salia en franjas blancas
-    // (zonas al sol) y negras (sombras largas de las islas) en mirror_4 y gem_transport (informe 97)
-    // referencias WARP (informe 100): en gem_transport, fix_exploit y dragon_garden el mar del juego es claro,
-    // refleja el cielo y deja ver el fondo; vuelve a ser translucido (Blend ve el cielo) y azul
     info.base_color={0.01,0.1,0.2}
     info.roughness=0.15
     info.specular_factor=0.5
     info.opacity=0.7
-    // opaca (informe 97): con .Blend Mirai la dibuja como vidrio que ve el fondo del cielo, y salia celeste clara
-    // fuera cual fuera su color; opaca y oscura queda como el mar del juego
     info.alpha_mode=WATER_BLEND ? .Blend : .Opaque
-    // vetas: la espuma de la rejilla en los bordes de las casillas (shaders/oss_water.slang, informe 111)
     wparams:[dynamic]asset.Material_Parameter
     wparams.allocator=context.temp_allocator
-    // El color del agua del juego (ocean_D, DXIL ocean_D--100352): lo de debajo se ve y se funde con la profundidad
-    // (depth_fade_start/_distance/_exponent) hacia depth_color * depth_nits, y encima va el reflejo del cielo con
-    // Fresnel (fresnel_bias + (1 - fresnel_bias) (1 - cos)^fresnel_pow). Lo hace OSS_Water (shaders/oss_water.slang)
-    // como lamina translucida (Blend) sin luz de Mirai: la profundidad sale de ctx.scene_depth, lo opaco de detras.
-    // Nits por LIGHT_EXPOSURE como lo horneado; cielo del nivel (Sky.brightness) teñido de azul (WATER_SKY_TINT) y
-    // tinte de la Ocean_Map (blend_with_entity_color). Con WATER_GAME_COLOR false, la lamina azul translucida de antes.
-    // (dfc7331 la ponia opaca con la emision en el material: en dragon_garden, con depth_nits 0, tapaba todo el
-    // suelo sumergido de oscuro. El programa no recibia sus parametros porque le faltaba `//! use blend`.)
     game:=false
     deep_nits,sky_nits:[3]f32
     fresnel:=[3]f32{0.1,1.5,1}
@@ -536,9 +463,6 @@ level_water :: proc(cache:^OSS_Cache,assets:^host.Assets,commands:core.Commands,
             deep_nits=key_vec3(cache,mat,"depth_color",{0.100724,0.161277,0.233419})*key_f32(cache,mat,"depth_nits",0)*LIGHT_EXPOSURE*WATER_DEEP_SCALE
             sky_nits=WATER_SKY_TINT*sky*LIGHT_EXPOSURE*WATER_SKY_SCALE
             if WATER_OCEAN_D {
-                // como ocean_D: depth_color * depth_nits sin escala; reflejo = la sonda 0 del nivel en la direccion
-                // del reflejo de la vista central de la camara sobre la lamina (el juego suma el reflejo plano de la
-                // escena y la sonda en el reflejo de cada pixel; aqui una direccion por nivel)
                 deep_nits=key_vec3(cache,mat,"depth_color",{0.100724,0.161277,0.233419})*key_f32(cache,mat,"depth_nits",0)*LIGHT_EXPOSURE
                 lp:Level_Probes
                 if level_probes_load(cache,p.name,&lp) {
@@ -574,7 +498,6 @@ level_water :: proc(cache:^OSS_Cache,assets:^host.Assets,commands:core.Commands,
             append(&wparams,render.procedural_parameter("sky",sky_nits[0],sky_nits[1],sky_nits[2]))
             append(&wparams,render.procedural_parameter("fresnel",fresnel[0],fresnel[1],fresnel[2]))
             append(&wparams,render.procedural_parameter("fade",fade[0],fade[1],fade[2]))
-            // espuma: un poco del cielo (las vetas del juego son claras pero no blancas)
             fg:=WATER_FOAM_GLOW*LIGHT_EXPOSURE*WATER_SKY_SCALE
             if b,ok:=level_entity_buf(cache,p.name,"Sky");ok {fg*=transmute(f32)port.le32(b,0x334)}
             append(&wparams,render.procedural_parameter("foam_glow",fg))
@@ -591,9 +514,6 @@ level_water :: proc(cache:^OSS_Cache,assets:^host.Assets,commands:core.Commands,
     core.commands_add(commands,child,core.Transform{rotation=transmute(mm.Quat)[4]f32{0,0,0,1},scale={1,1,1}})
     core.commands_add(commands,child,render.Mesh_Renderer{mesh=id,shape=.None,shadows=false})
     append(&p.children,child)
-    // Medio oscuro bajo el mar (informe 97): sin el, el agua opaca salia crema con el sol del nivel. El volumen
-    // abarca todo lo que queda bajo un plano un poco por encima de la lamina, asi que el agua y lo que baja de
-    // las islas quedan oscuros como el mar del juego.
     if !SEA_FOG {return 1}
     sea:=f32(1e9)
     for o in p.model.oceans {sea=min(sea,f32(o.oz)-WATER_LEVEL)}
@@ -604,49 +524,29 @@ level_water :: proc(cache:^OSS_Cache,assets:^host.Assets,commands:core.Commands,
     core.commands_add(commands,deep,volume.plane())
     fv:=fog.FOG_VOLUME_DEFAULT
     fv.density=SEA_FOG_DENSITY
-    fv.color={0,0,0} // todo absorbido: lo que dispersa sale claro con el sol del nivel
+    fv.color={0,0,0}
     fv.variable=false
     core.commands_add(commands,deep,fv)
     append(&p.children,deep)
     return 2
 }
-WATER_GAME_COLOR :: true // color del mar del juego (depth_color/depth_nits/fresnel_bias del material de la Ocean_Map)
-// Mezcla del DXIL de ocean_D (ocean_D--2048, pixel; shaders/oss_water.slang con fresnel.z 2): F = saturate((1 - cos)^
-// fresnel_pow + fresnel_bias); debajo = lerp(lo de detras, depth_color * depth_nits, 1 - (1 - t)^exponent) con t por la
-// longitud del rayo dentro del agua; k = 0,5653 (1 - F); salida = reflejo (1 - k) + debajo * k. Reflejo: la sonda 0.
-// false: la mezcla anterior (Fresnel con (1 - bias), profundidad vertical, WATER_DEEP_SCALE y el cielo teñido a ojo).
-// Medido (luma WARP | anterior | ocean_D): dragon_garden 89 | 68 | 59, fix_exploit 134 | 143 | 147, gem_transport
-// 95 | 82 | 108, mirror_4 128 | 120 | 78. El tono se acerca (fix_exploit y mirror_4 azules, gem_transport gris azulado)
-// pero mirror_4 sale oscuro: falta el resto de la superficie del agua (la sonda en el reflejo de cada pixel con su BRDF,
-// el sol especular) y el reflejo plano de la escena (arboles en gem_transport); dragon_garden, ademas, su niebla de
-// altura rosa (apagada). Apagado hasta tener esos terminos: no se compensa con escalas.
-// mirror_4 y dragon_garden tienen depth_nits 0 (hondo negro): todo su brillo en el original sale del reflejo (el plano
-// de la escena por F, %2211) y de la superficie (%5883); fix_exploit 8058 y gem_transport 8383. Lo que falta para
-// encender: el reflejo plano del cielo/escena (aqui la sonda 0 en una direccion) y el resto de la superficie (sonda en
-// el reflejo por pixel con F0 de dielectrico y el sol especular). Medidas de 1,5 s (antes de la meseta).
+WATER_GAME_COLOR :: true
 WATER_OCEAN_D :: false
-WATER_SKY_TINT :: [3]f32{0.55,0.75,1.0} // color del cielo que refleja el agua (el cielo del juego es azul; sin medir)
-WATER_FOAM_GLOW :: f32(0.12)  // vetas: nits = esto * Sky.brightness
+WATER_SKY_TINT :: [3]f32{0.55,0.75,1.0}
+WATER_FOAM_GLOW :: f32(0.12)
 WATER_OPEN :: true
-// escalas medidas contra WARP (luma del agua en gem_transport, mirror_4, fix_exploit, dragon_garden): con
-// Sky.brightness tal cual como radiancia del cielo el reflejo salia lechoso y las vetas blancas
 WATER_DEEP_SCALE :: f32(0.5)
-WATER_SKY_SCALE :: f32(0.25) // reflejo del cielo y vetas
-WATER_OPEN_SIZE :: 300 // m de mar alrededor de las rejillas de Ocean_Map
+WATER_SKY_SCALE :: f32(0.25)
+WATER_OPEN_SIZE :: 300
 SEA_FOG_DENSITY :: f32(0.6)
-SEA_FOG :: false // el mar negro no es el del juego (informe 100)
+SEA_FOG :: false
 SEA_FOG_OVER :: f32(0.02)
-WATER_BLEND :: true // sin WATER_GAME_COLOR: la lamina translucida
-WATER_FOAM :: true // vetas de espuma en los bordes de las casillas (informe 111)
+WATER_BLEND :: true
+WATER_FOAM :: true
 HIDE_HELD_ITEMS :: true
-// sin las mallas Shape_Plane: en fix_exploit es la superficie del mar (100 m, material del nivel), que el juego
-// pinta con su shader de agua y Mirai como una banda blanca; el mar lo pone level_water (informe 100)
 PRUEBA_SIN_PLANOS :: false
 
-// Paredes del nivel (informe 99): el juego dibuja cada casilla de Wall_Set con mallas de baldosa (wall_set.jai,
-// malla procedural); en Mirai no se dibujaban y las plataformas quedaban sin suelo. Aqui, una cara superior por
-// casilla de pared sin pared encima y una cara lateral por vecino libre, con dos materiales lisos (suelo y roca).
-WALL_TOP_COLOR :: [3]f32{0.12,0.13,0.09} // con EV100 exacto (informe 100) el suelo liso salia quemado
+WALL_TOP_COLOR :: [3]f32{0.12,0.13,0.09}
 WALL_SIDE_COLOR :: [3]f32{0.08,0.08,0.075}
 DRAW_WALLS :: true
 WALL_SUN_NORMALISE :: true
@@ -660,22 +560,14 @@ wrap_offsets :: proc(p:^Puzzle) -> [][3]f32 {
 }
 DRAW_WRAP :: true
 
-// Caras de pared tapadas por mallas colocadas (boot_cycle_warrior: casi todas las casillas de pared tienen encima su
-// baldosa TECH o su bloque de piedra). Las mallas del juego ocupan la casilla de pared (x,y,z) entre z y z+1: los
-// ARCH_TECH_Block_* van de z a z+1 y el suelo (ISLE_Core_F, Glow_Line, Laser_Base, los personajes) esta en z+1
-// (cajas de las mallas sobre las casillas de pared de boot_cycle_warrior, sonda de esta sesion); estas caras lisas, en cambio, van de z-0,5 a z+0,5.
-// Una cara se omite si alguna malla fija corta su segmento de prueba: arriba, vertical de z+1+WALL_COVER_OUT a
-// z+0,5-WALL_COVER_IN (cubre los dos convenios); de lado, horizontal a la altura z+0,25, de WALL_COVER_OUT por fuera
-// a WALL_COVER_IN por dentro. false: todas las caras, como antes.
 WALL_SKIP_COVERED :: true
-WALL_COVER_OUT :: f32(0.5) // a ojo
-WALL_COVER_IN :: f32(0.3) // a ojo
-WALL_COVER_MAX_CELLS :: 1024 // triangulos mas anchos que esto en casillas no cuentan (ISLE_Core_F trae quads de ~10x10)
+WALL_COVER_OUT :: f32(0.5)
+WALL_COVER_IN :: f32(0.3)
+WALL_COVER_MAX_CELLS :: 1024
 
-Wall_Face :: struct {cell:port.Cell, dir:i32} // dir 0 arriba, 1..4 los vecinos de WALL_DIRS
+Wall_Face :: struct {cell:port.Cell, dir:i32}
 WALL_DIRS :: [4]port.Cell{{1,0,0},{-1,0,0},{0,1,0},{0,-1,0}}
 
-// segmento a-b contra el triangulo (Moller-Trumbore)
 seg_tri :: proc(a,b:[3]f32,t:[3][3]f32) -> bool {
     d:=b-a
     e1:=t[1]-t[0]; e2:=t[2]-t[0]
@@ -691,7 +583,6 @@ seg_tri :: proc(a,b:[3]f32,t:[3][3]f32) -> bool {
     return w>=0 && w<=1
 }
 
-// Caras de pared tapadas por las mallas fijas del nivel (sin moviles ni nenufares, que se mueven).
 wall_covered :: proc(cache:^OSS_Cache,p:^Puzzle,places:[]Placed) -> (out:map[Wall_Face]bool) {
     out=make(map[Wall_Face]bool,context.temp_allocator)
     if !WALL_SKIP_COVERED || p.model==nil || len(p.model.walls)==0 {return}
@@ -714,7 +605,7 @@ wall_covered :: proc(cache:^OSS_Cache,p:^Puzzle,places:[]Placed) -> (out:map[Wal
             for j in 0..<3 {
                 v:=m.positions[m.indices[k+j]]
                 w:=base_m+linalg.quaternion128_mul_vector3(q,sc*[3]f32{v.x,v.y,v.z})
-                t[j]={w.x,-w.z,w.y} // de vuelta a ejes del juego
+                t[j]={w.x,-w.z,w.y}
             }
             lo:=linalg.min(linalg.min(t[0],t[1]),t[2]); hi:=linalg.max(linalg.max(t[0],t[1]),t[2])
             x0,x1:=i32(math.floor(lo.x+0.5)),i32(math.floor(hi.x+0.5))
@@ -729,13 +620,11 @@ wall_covered :: proc(cache:^OSS_Cache,p:^Puzzle,places:[]Placed) -> (out:map[Wal
         }
     }
     hit :: proc(tris:[][3][3]f32,bins:^map[[2]i32][dynamic]i32,a,b:[3]f32,cx,cy:i32) -> bool {
-        // el segmento cabe en la casilla (cx,cy) y su vecina: mira las dos
         for bk in ([2][2]i32{{cx,cy},{i32(math.floor((a.x+b.x)*0.5+0.5)),i32(math.floor((a.y+b.y)*0.5+0.5))}}) {
             if list,has:=bins[bk];has {for ti in list {if seg_tri(a,b,tris[ti]) {return true}}}
         }
         return false
     }
-    // desfase minimo para no caer justo en las aristas de baldosas alineadas con la rejilla
     j:=[3]f32{0.0137,0.0071,0}
     for c in p.model.walls {
         x,y,z:=f32(c[0]),f32(c[1]),f32(c[2])
@@ -766,7 +655,6 @@ level_walls :: proc(assets:^host.Assets,commands:core.Commands,p:^Puzzle,order:i
             append(pos,to_mirai(v)); append(nrm,to_mirai(n))
             append(uvs,mg.Vec2{f32(i&1),f32(i>>1)})
         }
-        // las dos caras: el sentido de cada lado no importa
         append(idx,b,b+1,b+2,b,b+2,b+3,b,b+2,b+1,b,b+3,b+2)
         for _ in 0..<4 {append(mats,mat)}
     }
@@ -779,12 +667,11 @@ level_walls :: proc(assets:^host.Assets,commands:core.Commands,p:^Puzzle,order:i
         for d,di in WALL_DIRS {
             if (c+d) in p.model.walls || covered[{c,i32(di+1)}] {continue}
             fx,fy:=f32(d[0])*0.5,f32(d[1])*0.5
-            ax,ay:=f32(d[1])*0.5,-f32(d[0])*0.5 // eje a lo largo de la cara
+            ax,ay:=f32(d[1])*0.5,-f32(d[0])*0.5
             quad(&pos,&nrm,&uvs,&idx,&mats,{{x+fx-ax,y+fy-ay,z-0.5},{x+fx+ax,y+fy+ay,z-0.5},{x+fx+ax,y+fy+ay,z+0.5},{x+fx-ax,y+fy-ay,z+0.5}},{f32(d[0]),f32(d[1]),0},1)
         }
     }
     if len(idx)==0 {return 0}
-    // un material por triangulo
     tm:=make([]u32,len(idx)/3,context.temp_allocator)
     for t in 0..<len(tm) {tm[t]=mats[idx[3*t]]}
     top:=asset.MATERIAL_DEFAULTS; top.base_color=WALL_TOP_COLOR*k; top.roughness=0.9; top.two_sided=true
@@ -804,7 +691,6 @@ level_walls :: proc(assets:^host.Assets,commands:core.Commands,p:^Puzzle,order:i
     return 1
 }
 
-// La colocacion muestra algun material con programa propio de pintura (blended2 o ground_general).
 mesh_has_blend2 :: proc(cache:^OSS_Cache,pl:Placed) -> bool {
     if pl.material!="" {return material_paint_program(cache,pl.material)!=.None}
     _,groups,ok:=mesh_decode(cache.folder,pl.mesh)
@@ -813,22 +699,17 @@ mesh_has_blend2 :: proc(cache:^OSS_Cache,pl:Placed) -> bool {
     return false
 }
 
-// Genera las mallas que el nivel usa (una vez por nombre) y una entidad hija por objeto colocado.
 level_draw :: proc(cache:^OSS_Cache,assets:^host.Assets,commands:core.Commands,p:^Puzzle) -> (drawn:int) {
     places:=level_placements(cache,p.name)
     defer {for pl in places {delete(pl.mesh);delete(pl.material)};delete(places)}
-    // iluminacion precalculada del nivel (oss_light.odin): cada objeto con lightmap lleva su propia malla horneada
     light:Level_Light
     has_light:=LIGHT_BAKE && level_light_load(cache.folder,p.name,&light)
     defer if has_light {level_light_free(&light)}
-    // pintura por instancia (.all_paint_data): la de blended2 y ground_general
     paint_data:Level_Paint
     has_paint:=BLEND2 && level_paint_load(cache.folder,p.name,&paint_data)
     defer if has_paint {level_paint_free(&paint_data)}
-    // luz por pixel: el atlas del nivel (una vez por nivel; {} si no cabe: se vuelve a la luz por vertice)
     atlas:Light_Atlas
     if has_light && LIGHT_PER_PIXEL && light_pack(&light) {atlas=light_atlas(cache,assets,p.name,&light)}
-    // sondas de luz del nivel (oss_probe.odin) para lo fijo sin lightmap; probe_k: escala de su color de vertice
     probes:Level_Probes
     has_probes:=PROBE_LIGHT && level_probes_load(cache,p.name,&probes)
     defer if has_probes {level_probes_free(&probes)}
@@ -843,7 +724,6 @@ level_draw :: proc(cache:^OSS_Cache,assets:^host.Assets,commands:core.Commands,p
         id,known:=cache.meshes[key]
         rec,lit:=light.records[pl.pid]
         lit=lit && has_light
-        // sin lightmap, fijo y con materiales que reciben luz horneada: la de las sondas por vertice
         probe:=false
         if has_probes && !lit && !(pl.pid in p.sim.movers) && !(pl.pid in p.sim.lilies) {
             if pl.material!="" {probe=probe_material_ok(cache,pl.material)}
@@ -854,7 +734,6 @@ level_draw :: proc(cache:^OSS_Cache,assets:^host.Assets,commands:core.Commands,p
         }
         blend,seen:=blend_memo[key]
         if !seen {blend=BLEND2 && mesh_has_blend2(cache,pl);blend_memo[key]=blend}
-        // malla propia de la colocacion (luz o pintura suyas): una vez por nivel y pid
         own:=fmt.tprintf("%s#%d",p.name,pl.pid)
         ground:=u32(0)
         if lit || blend || probe {
@@ -868,11 +747,8 @@ level_draw :: proc(cache:^OSS_Cache,assets:^host.Assets,commands:core.Commands,p
                 if per_pixel {uv1s=light_atlas_uvs(&light,pl.pid,uv1)}
                 else if lit {m.colors=light_colors(&light,rec,uv1)}
                 else if probe {m.colors=probe_colors(&probes,m,pl,probe_k)}
-                vlit:=(lit && !per_pixel) || probe // luz por vertice en m.colors
+                vlit:=(lit && !per_pixel) || probe
                 if blend {
-                    // programas de pintura: rgb = pintura de la instancia (o la de la malla); w = luz horneada por
-                    // vertice (luminancia) sin atlas, 1 con el. Los vertices de grupos con material normal guardan la
-                    // luz por vertice como color (sin atlas) o blanco.
                     paint:=has_paint ? paint_colors(&paint_data,pl.pid,len(m.positions)) : nil
                     if paint==nil {paint=meshpaint}
                     prog:=make([]bool,len(groups),context.temp_allocator)
@@ -893,7 +769,7 @@ level_draw :: proc(cache:^OSS_Cache,assets:^host.Assets,commands:core.Commands,p
                         l:=f32(1)
                         if vlit {
                             lc:=m.colors[i]
-                            if probe {lc*=lc} // raiz de la luz de las sondas (oss_probe.odin): luminancia de la luz
+                            if probe {lc*=lc}
                             l=0.2126*lc.x+0.7152*lc.y+0.0722*lc.z
                             if probe {l=math.sqrt(l)}
                         }
@@ -930,8 +806,6 @@ level_draw :: proc(cache:^OSS_Cache,assets:^host.Assets,commands:core.Commands,p
         if sc=={} {sc={1,1,1}}
         tr:=core.Transform{position=to_mirai(pl.pos),rotation=r,scale=sc}
         core.commands_add(commands,child,tr)
-        // los moviles del puzle se recolocan despues de cada orden: se guarda su entidad y su desfase
-        // (la malla puede no estar centrada en la casilla)
         _,mover:=p.sim.movers[pl.pid]
         _,lily:=p.sim.lilies[pl.pid]
         if mover || lily {
@@ -939,14 +813,9 @@ level_draw :: proc(cache:^OSS_Cache,assets:^host.Assets,commands:core.Commands,p
             if mover {c:=p.sim.movers[pl.pid].pos;cell={f32(c[0]),f32(c[1]),f32(c[2])}}
             else {c:=p.sim.lilies[pl.pid].pos;cell={f32(c[0]),f32(c[1]),f32(c[2])}}
             p.visuals[pl.pid]=Visual{entity=child,base=tr,offset=pl.pos-cell}
-            // heroe del personaje: su malla lleva el nombre (wizard, thief...), que es el de sus eventos de sonido
-            // char_<heroe>_anim_* (oss_sound.odin)
             if mover && p.sim.movers[pl.pid].class=="Guy" && !(pl.pid in p.heroes) {p.heroes[pl.pid]=strings.clone(pl.mesh)}
         }
-        // las nubes (material cloud~<nivel>) no dan sombra: en mirror_4 su sombra oscurecia media isla
-        // (informe 97)
         core.commands_add(commands,child,render.Mesh_Renderer{mesh=id,shape=.None,shadows=!strings.has_prefix(pl.material,"cloud")})
-        // tinte por entidad (los materiales del juego tiñen sus mapas en gris con tint_color_a)
         if pl.tint!={} && pl.tint!={1,1,1} {
             values:=render.MATERIAL_VALUES_DEFAULT
             values.color={pl.tint[0],pl.tint[1],pl.tint[2],1}
@@ -954,8 +823,6 @@ level_draw :: proc(cache:^OSS_Cache,assets:^host.Assets,commands:core.Commands,p
         }
         append(&p.children,child)
         drawn+=1
-        // nivel que da la vuelta (Settings.grid.wrapping): el juego lo dibuja repetido alrededor, como un mosaico
-        // (boot_cycle_warrior en la referencia WARP, informe 100). Copias de lo fijo en las 8 posiciones vecinas.
         if !mover && !lily {
             for off in wrap_offsets(p) {
                 cp:=core.commands_create(commands)
@@ -968,8 +835,6 @@ level_draw :: proc(cache:^OSS_Cache,assets:^host.Assets,commands:core.Commands,p
                 if tinted || ground!=0 {
                     values:=render.MATERIAL_VALUES_DEFAULT
                     if tinted {values.color={pl.tint[0],pl.tint[1],pl.tint[2],1}}
-                    // OSS_Ground saca su rejilla de la posicion en el mundo: la copia resta su desplazamiento para
-                    // verse igual que el original (shaders/oss_ground.slang, parametro wrap)
                     for sl in 0..<u32(32) {
                         if ground&(1<<sl)!=0 {render.material_value(&values,"wrap",[4]f32{off.x,off.y,0,0},int(sl))}
                     }
@@ -981,9 +846,6 @@ level_draw :: proc(cache:^OSS_Cache,assets:^host.Assets,commands:core.Commands,p
         }
     }
     drawn+=level_water(cache,assets,commands,p,i32(drawn))
-    // caras lisas de pared iluminadas por el sol de Mirai: el color se ajusto en 3d_intro_vanilla (sol / 2^stops =
-    // 13,4); con mas sol por paso (boot_cycle_warrior 25,4) salian quemadas. WALL_SUN_NORMALISE: color *
-    // min(1, WALL_SUN_REF / (sol / 2^stops)); false: el color tal cual
     wall_k:=f32(1)
     if WALL_SUN_NORMALISE {
         if gs,gc:=level_sun(cache,p.name),level_camera(cache,p.name);gs.found && gc.found && gc.manual && gs.brightness>0 {
@@ -994,14 +856,10 @@ level_draw :: proc(cache:^OSS_Cache,assets:^host.Assets,commands:core.Commands,p
     when ODIN_DEBUG {fmt.eprintfln("[walls] %s caras tapadas %d",p.name,len(covered))}
     drawn+=level_walls(assets,commands,p,i32(drawn),{},wall_k,covered)
     for off in wrap_offsets(p) {drawn+=level_walls(assets,commands,p,i32(drawn),off,wall_k,covered)}
-    // el sol del nivel como un Sun de Mirai, hijo del nivel (la escena no lleva sol propio)
-    // (la luz «desde abajo» del informe 91 eran las caras invertidas; informe 92)
     if gs:=level_sun(cache,p.name);gs.found && USE_GAME_SUN {
         sun:=core.commands_create(commands)
         core.commands_add(commands,sun,core.Transient{})
         core.commands_add(commands,sun,core.Parent{entity=p.entity,order=i32(drawn)})
-        // La luz del juego va por el -Z local de su Sun (en 3d_intro_heroes baja 48 grados); la de Mirai va por el
-        // -Z de su entidad. Se gira (0,0,-1) de Mirai hasta esa direccion pasada a ejes de Mirai (informe 92).
         gq:=quaternion128(0)
         gq.x,gq.y,gq.z,gq.w=gs.rot[0],gs.rot[1],gs.rot[2],gs.rot[3]
         light:=to_mirai(linalg.quaternion128_mul_vector3(gq,[3]f32{0,0,-1}))
@@ -1011,15 +869,11 @@ level_draw :: proc(cache:^OSS_Cache,assets:^host.Assets,commands:core.Commands,p
         core.commands_add(commands,sun,core.Transform{position={},rotation=r,scale={1,1,1}})
         sv:=render.SUN_DEFAULT
         sv.color=gs.color
-        // Sun.sun_brightness_units (+0x33c, Illuminance_Units) es LUX en todos los niveles mirados: one_of_each
-        // tiene 0,047 lx y su camara compensa con exposicion manual de -1 paso (camera_exposure, informe 94)
         sv.illuminance=gs.brightness
         if sv.illuminance<=0 {sv.illuminance=20000}
         core.commands_add(commands,sun,sv)
         append(&p.children,sun)
     }
-    // el cielo del nivel (Sky.brightness, en nits) como Sky de Mirai: la luz ambiente que el juego completa con su
-    // iluminacion precalculada (informe 100 §100.7)
     if b,ok:=level_entity_buf(cache,p.name,"Sky");ok && LEVEL_SKY {
         nits:=transmute(f32)port.le32(b,0x334)
         if nits>0 {
@@ -1033,50 +887,16 @@ level_draw :: proc(cache:^OSS_Cache,assets:^host.Assets,commands:core.Commands,p
             append(&p.children,sky)
         }
     }
-    // la niebla del nivel (entidad Fog y Fog_Volume del juego): level_fog
     drawn+=level_fog(cache,commands,p,i32(drawn))
     _=base.text_get
     return
 }
 
-// Niebla del nivel. El juego tiene niebla volumetrica (shaders volumetric_fog_*): una entidad Fog por nivel y
-// volumenes Fog_Volume. Miembros: OSS-audit reports/artifacts/entity_classes_members.txt (Fog, clase 21;
-// Fog_Volume, clase 25; Marker_Properties en jai_types.txt). Formula del shader volumetric_fog_lighting_update
-// (DXIL de shaders.package, cbuffer vox_params): en cada punto, con d la distancia a lo largo de la vista desde
-// la camara (su z como mucho depth_fog_max_camera_z) y z la altura del juego,
-//   extincion = depth_fog_density * saturate((depth_fma.x + d) * depth_fma.y)
-//             + height_fog_density * (1 - saturate((height_fma.x + z) * height_fma.y))
-//   dispersion = extincion * height_fog_albedo (rgb), fase isotropa 1/(4 pi).
-// Las fma las arma el .exe; leerlas como depth_fma = (-start_distance, 1/(max_at_distance - start_distance)) y
-// height_fma = (-start_height, 1/(end_height - start_height)) es hipotesis (no se ha leido en el .exe).
-// En Mirai: un Fog_Volume (plugin fog) de caja que abarca el nivel y la camara, con start_distance del juego y la
-// densidad uniforme que da la misma extincion acumulada hasta el centro del nivel (la rampa lineal media:
-// depth_fog_density * (D - start) / (2 (max_at - start)), D = distancia camara-centro del nivel); la parte de altura,
-// otra caja con height_fog_density hasta la mitad de su rampa. Color (lo que dispersa) = height_fog_albedo *
-// height_fog_albedo_scale. Los Fog_Volume del juego van como cajas que se suman (Zone .Add): extincion, albedo *
-// albedo_scale, emissive * emissive_lux / (4 pi) como glow (nits; la conversion es hipotesis) y box_extents de sus
-// Marker_Properties como semiejes (hipotesis).
-LEVEL_FOG :: true          // la entidad Fog del nivel (profundidad y altura); false: sin niebla del nivel (lo anterior)
-LEVEL_FOG_HEIGHT :: false  // la parte de altura de la Fog (caja hasta la mitad de su rampa); false: solo la de profundidad
-// Velo de mirror_4 con LEVEL_FOG_HEIGHT (luma WARP 128, sin altura 120): con la escala del albedo 137,5, sin ella 136,0:
-// no es la escala (vale 5 en mirror_4). Su niebla de altura es fina (densidad 0,0064 de z 0 a 3,33: espesor optico
-// ~0,01 hasta las islas), asi que el velo es luz dispersada de mas: el juego escala el sol dentro de la niebla
-// (vox_params.main_directional_source_scattering_intensity, +220; singlescatter_amount y multiscatter_amount, +336/+340)
-// y aqui no. Sin leer en el .exe: sigue apagada. Repeticion (dragon_garden, luma por cuadro): sin niebla de altura dos
-// grabaciones suben igual y se quedan en 64,1 hacia el cuadro 40 (la niebla de profundidad converge despacio pero
-// igual); con ella, a 64 cuadros una se queda en 85,7 y la otra sube a 92,9 y baja hacia 88: la caja de niebla de
-// altura (zone .Add) no se repite entre corridas en Mirai. Medir siempre en la meseta (48 cuadros, 6 s a 8 por
-// segundo); las grabaciones de 1,5 s quedaban a medio converger.
-// height_fog_albedo_scale (+0x368) multiplica el albedo de la niebla (el shader solo recibe height_fog_albedo: el producto
-// lo haria el .exe; sin leer). false: albedo sin escala
+LEVEL_FOG :: true
+LEVEL_FOG_HEIGHT :: false
 LEVEL_FOG_ALBEDO_SCALE :: true
-// Medido (luma sRGB media del cuadro, 960x540; WARP | sin niebla | profundidad | profundidad y altura): dragon_garden
-// 82,3 | 47,8 | 52,5 | 67,0 (la neblina rosa del original es sobre todo la de altura: densidad 0,159, albedo
-// (1, 0,56, 0,68)); mirror_4 128,8 | 147,3 | 148,4 | 162,3 (con la de altura, 0,0064, sale un velo lechoso que el
-// original no tiene: la extincion acumulada es ~0,02 y no deberia verse; sin explicar). Por eso queda en false.
-// LEVEL_FOG_VOLUMES en true: 3d_intro_vanilla 216 y gem_transport 146 (frente a 104 y 96): demasiado.
-LEVEL_FOG_VOLUMES :: false // los Fog_Volume del nivel; false: sin ellos (lo anterior)
-LEVEL_FOG_REACH :: f32(200) // semieje de la caja de la niebla del nivel (m; a ojo: cubre camara y fondo)
+LEVEL_FOG_VOLUMES :: false
+LEVEL_FOG_REACH :: f32(200)
 
 level_fog :: proc(cache:^OSS_Cache,commands:core.Commands,p:^Puzzle,order:i32) -> int {
     n:=0
@@ -1101,7 +921,7 @@ level_fog :: proc(cache:^OSS_Cache,commands:core.Commands,p:^Puzzle,order:i32) -
             D:=f32(30)
             if gc:=level_camera(cache,p.name);gc.found {
                 cp:=gc.pos
-                cp.z=min(cp.z,f(b,0x344)) // depth_fog_max_camera_z
+                cp.z=min(cp.z,f(b,0x344))
                 D=linalg.length(centre-cp)
             }
             if dd>0 && dm>ds {
@@ -1155,7 +975,7 @@ level_fog :: proc(cache:^OSS_Cache,commands:core.Commands,p:^Puzzle,order:i32) -
                     l:=r.leaf
                     if port.is_scalar(l.tag) && l.off>=0 && l.off+l.size<=len(buf) {copy(buf[l.off:l.off+l.size],d[r.vstart:r.vend])}
                 }
-                if port.le64(buf,0x28)&0x1!=0 {continue} // INVISIBLE
+                if port.le64(buf,0x28)&0x1!=0 {continue}
                 ext:=f(buf,0x348)
                 if ext<=0 {continue}
                 sc:=[3]f32{f(buf,0xc),f(buf,0x10),f(buf,0x14)}
@@ -1180,8 +1000,6 @@ level_fog :: proc(cache:^OSS_Cache,commands:core.Commands,p:^Puzzle,order:i32) -
     return n
 }
 
-// Normales de vertice del juego (atributo de 20 B, +12: 10:10:10:2 unorm, n = v/1023*2-1; OSS-audit informe 105,
-// tools/formatos/attr_nt.py), en ejes de Mirai; nil si la malla no se lee.
 mesh_game_normals :: proc(folder,name:string) -> []mg.Vec3 {
     raw,err:=os.read_entire_file_from_path(fmt.tprintf("%s/data-pc/%s.compressed_mesh",folder,name),context.temp_allocator)
     if err!=nil {return nil}

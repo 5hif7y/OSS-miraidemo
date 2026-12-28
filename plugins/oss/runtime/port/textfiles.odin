@@ -1,10 +1,3 @@
-// Formatos de texto (informe 57): espejo de tools/text_formats.py y tools/package_text.py.
-//
-// Sueltos:   .localization .subtitles .variables .keymap .mesh_outlines
-// En paquete: .level_set .animation_graph .animation_names .sound_events .asset_manifest
-//
-// Las expresiones regulares de Python se reescriben a mano, una por una. `strip()` y `\s` usan
-// el espacio ASCII de Python (incluye 0x1C-0x1F); los caracteres no ASCII cuentan como `\w`.
 package port
 
 import "core:fmt"
@@ -29,7 +22,6 @@ is_letter :: proc(c: u8) -> bool { return (c >= 'a' && c <= 'z') || (c >= 'A' &&
 is_digit :: proc(c: u8) -> bool { return c >= '0' && c <= '9' }
 is_word :: proc(c: u8) -> bool { return is_alnum(c) || c == '_' || c >= 0x80 }
 
-// primer token separado por espacio (str.split()[0]) y el resto de tokens
 first_token :: proc(s: string) -> (tok: string, rest: string) {
 	i := 0
 	for i < len(s) && is_space(s[i]) do i += 1
@@ -38,7 +30,6 @@ first_token :: proc(s: string) -> (tok: string, rest: string) {
 	return s[i:j], s[j:]
 }
 
-// line.split("#")[0].strip()
 code_part :: proc(line: string) -> string {
 	l := line
 	if i := strings.index_byte(l, '#'); i >= 0 do l = l[:i]
@@ -49,7 +40,6 @@ clone_key :: proc(m: ^map[string]int, k: string) {
 	if k in m^ { m^[k] += 1 } else { m^[strings.clone(k)] = 1 }
 }
 
-// texto decodificado como read_text de Python: sin BOM, y CRLF -> LF solo si hay algun CRLF
 Text :: struct { lines: []string, crlf: bool }
 
 text_lines :: proc(raw: []u8) -> Text {
@@ -72,7 +62,6 @@ base_lang :: proc(path: string) -> string {
 
 has_suffix :: proc(s, suf: string) -> bool { return strings.has_suffix(s, suf) }
 
-// ---------------------------------------------------------------------- sueltos
 Loc_File :: struct { lang: string, keys: map[string]int, empty: int }
 Sub_File :: struct { lang: string, version, notes, nlines: int, colons: [4]int, ids: map[string]bool }
 
@@ -216,7 +205,6 @@ print_outlines :: proc(raw: []u8) {
 	fmt.printfln("== .mesh_outlines : lineas=%d formato invalido=%d etiquetas distintas=%d", n, bad, len(tags))
 }
 
-// -------------------------------------------------------------------- paquetes
 Pkg_Text_Stats :: struct {
 	ls_files, ls_levels, ls_bad: int, ls_vers, ls_mods, ls_tags: map[string]int,
 	ag_files, ag_states, ag_bad: int, ag_vers, ag_based, ag_cmds: map[string]int,
@@ -233,13 +221,11 @@ pkg_text_init :: proc(st: ^Pkg_Text_Stats) {
 }
 
 version_tag :: proc(l: string) -> string {
-	// line.split("]")[0][1:]
 	e := strings.index_byte(l, ']')
 	head := e >= 0 ? l[:e] : l
 	return len(head) > 0 ? head[1:] : head
 }
 
-// el texto de paquete se decodifica sin quitar CRLF: str.split("\n") y luego strip() lo absorbe
 raw_lines :: proc(d: []u8) -> []string { return strings.split(string(d), "\n") }
 
 scan_level_set :: proc(st: ^Pkg_Text_Stats, d: []u8) {
@@ -282,7 +268,6 @@ scan_animation_graph :: proc(st: ^Pkg_Text_Stats, d: []u8) {
 			continue
 		}
 		if l[0] == ':' { st.ag_states += 1; continue }
-		// [a-z_0-9]+(\s+.*)?
 		i := 0
 		for i < len(l) && ((l[i] >= 'a' && l[i] <= 'z') || l[i] == '_' || is_digit(l[i])) do i += 1
 		if i > 0 && (i == len(l) || is_space(l[i])) {
@@ -301,7 +286,6 @@ scan_animation_names :: proc(st: ^Pkg_Text_Stats, d: []u8) {
 		if len(l) == 0 do continue
 		if l[0] == '[' { clone_key(&st.an_vers, version_tag(l)); continue }
 		if l[0] == '*' { clone_key(&st.an_markers, l); continue }
-		// [A-Za-z0-9_\-]+\s+[\w\-.=\s,\[\]]+
 		i := 0
 		for i < len(l) && (is_alnum(l[i]) || l[i] == '_' || l[i] == '-') do i += 1
 		ok := i > 0 && i < len(l) && is_space(l[i])
@@ -321,7 +305,6 @@ scan_animation_names :: proc(st: ^Pkg_Text_Stats, d: []u8) {
 	}
 }
 
-// re.match(r"[A-Za-z]*evised\s+\d", s)
 revised_comment :: proc(s: string) -> bool {
 	j := 0
 	for j < len(s) && is_letter(s[j]) do j += 1
@@ -339,7 +322,6 @@ scan_sound_events :: proc(st: ^Pkg_Text_Stats, d: []u8) {
 	st.se_files += 1
 	text := string(d)
 	if strings.contains(text, "#audio revised") do st.se_audio += 1
-	// re.search(r"#animation version (\d+)")
 	from := 0
 	for {
 		i := strings.index(text[from:], "#animation version ")
@@ -356,7 +338,6 @@ scan_sound_events :: proc(st: ^Pkg_Text_Stats, d: []u8) {
 	for raw in ls {
 		s := strip(raw)
 		if len(s) == 0 || s[0] == '#' || revised_comment(s) do continue
-		// ([A-Za-z0-9_\-]+)\s+(\d+)%?$
 		i := 0
 		for i < len(s) && (is_alnum(s[i]) || s[i] == '_' || s[i] == '-') do i += 1
 		ok := i > 0 && i < len(s) && is_space(s[i])
@@ -415,9 +396,6 @@ print_pkg_texts :: proc(st: ^Pkg_Text_Stats) {
 		st.am_files, st.am_size, st.am_mesh, st.am_tex)
 }
 
-// ------------------------------------------------------------- .level_manifest
-// [1] / vacia / ;;;;; textures / nombres / vacia / ;;;;; meshes / nombres / vacia(final).
-// Cada nombre debe existir como asset real (espejo de tools/level_manifest_read.py).
 Manifest_Stats :: struct {
 	files, ok, tex, mesh, tex_ctl, mesh_ctl, sorted, unique: int,
 	used_t, used_m: map[string]bool,

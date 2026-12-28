@@ -1,7 +1,6 @@
 #+build !windows
 package oss
 
-// No registry outside Windows: Steam in its usual folders; GOG is not searched (its installers are Windows only).
 
 import "core:os"
 

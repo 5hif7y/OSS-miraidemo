@@ -1,9 +1,5 @@
 package oss
 
-// Locates the game install when OSS_Game.folder is empty and the project has no junction: Steam (the libraries of
-// libraryfolders.vdf, steamapps/common/Order of the Sinking Star) and GOG (the registry keys GOG.com\Games with their
-// "path"). Read only: nothing in the install is copied or changed. A folder is accepted when it holds
-// data/levels.package (what game_open reads) and sinking_star.exe (only checked to exist: it is never read).
 
 import "core:fmt"
 import "core:os"
@@ -15,7 +11,6 @@ install_valid :: proc(folder:string) -> bool {
     return folder!="" && os.exists(fmt.tprintf("%s/data/levels.package",folder)) && os.exists(fmt.tprintf("%s/sinking_star.exe",folder))
 }
 
-// The first install found (Steam, then GOG), or "" (temp allocator).
 install_find :: proc() -> string {
     for lib in steam_libraries() {
         f:=fmt.tprintf("%s/steamapps/common/%s",lib,GAME_FOLDER_NAME)
@@ -27,7 +22,6 @@ install_find :: proc() -> string {
     return ""
 }
 
-// The Steam libraries: the Steam folder and every "path" of steamapps/libraryfolders.vdf.
 steam_libraries :: proc() -> []string {
     libs:=make([dynamic]string,context.temp_allocator)
     steam:=registry_text(.Current_User,`Software\Valve\Steam`,"SteamPath")
@@ -36,7 +30,6 @@ steam_libraries :: proc() -> []string {
     append(&libs,steam)
     vdf,err:=os.read_entire_file_from_path(fmt.tprintf("%s/steamapps/libraryfolders.vdf",steam),context.temp_allocator)
     if err!=nil {return libs[:]}
-    // lines such as:		"path"		"D:\\SteamLibrary"
     for line in strings.split_lines(string(vdf),context.temp_allocator) {
         t:=strings.trim_space(line)
         if !strings.has_prefix(t,`"path"`) {continue}
