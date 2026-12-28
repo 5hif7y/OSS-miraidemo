@@ -1,0 +1,19 @@
+{
+  "scene": "oss/vanilla.scene",
+  "steps": [
+    {"name": "el nivel se carga", "method": "play.step", "params": {"for": 30}},
+    {"name": "el Nivel pasa a fix_exploit, con 3d_intro_heroes como nivel de vuelta", "method": "scene.write", "params": {"world": "Game", "entities": [
+      {"name": "Nivel", "components": {"OSS_Level": {"name": "fix_exploit", "back": "3d_intro_heroes"}}}]}},
+    {"name": "fix_exploit se carga", "method": "play.step", "params": {"for": 30}},
+    {"name": "en fix_exploit, sin ordenes", "method": "play.check", "params": {"conditions": [
+      {"entity": "Nivel", "field": "OSS_Status.active", "compare": "Equal", "number": 59768929},
+      {"entity": "Nivel", "field": "OSS_Status.moves", "compare": "Equal", "number": 0}]}},
+    {"name": "J, I, J: los personajes llegan a las salidas", "method": "play.step", "params": {"segments": [
+      {"for": 2, "keys": ["J"]}, {"for": 10}, {"for": 2, "keys": ["I"]}, {"for": 10}, {"for": 2, "keys": ["J"]}, {"for": 30}]}},
+    {"name": "el juego paso al nivel de vuelta: el activo de 3d_intro_heroes, sin ordenes, y sin problemas", "method": "play.check", "params": {"conditions": [
+      {"entity": "Nivel", "field": "OSS_Status.active", "compare": "Equal", "number": 95420430},
+      {"entity": "Nivel", "field": "OSS_Status.moves", "compare": "Equal", "number": 0},
+      {"entity": "Nivel", "field": "OSS_Status.done", "compare": "Equal", "number": 0},
+      {"no_problems": true}]}}
+  ]
+}

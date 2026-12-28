@@ -1,0 +1,90 @@
+// Rejilla de Settings tal como queda en el juego original tras cargar el nivel, en los niveles donde no coincide
+// con la del fichero (OSS-audit informe 109.4 y reports/artifacts/109-rejilla-de-ejecucion.tsv, sacada del volcado
+// del original). El orden de los personajes con turn_order -1 (x + (squares_y - 1 - y)*100) usa la de ejecucion:
+// con ella la lista de personajes coincide con el original en 993 de 994 niveles y el activo en 994 de 994.
+// De donde sale la de ejecucion esta sin explicar (no es la caja de paredes y entidades); hasta entonces, tabla.
+package oss
+
+Runtime_Squares :: struct {level: string, x, y: i64}
+
+RUNTIME_SQUARES :: [?]Runtime_Squares{
+    {"across_the_fence_vtrader_m_p",41,35},
+    {"all_together_now",29,29},
+    {"arcadia_surprise_big",13,13},
+    {"arcadia_surprise_big2",16,14},
+    {"arcadiav2_big",13,13},
+    {"archways_2_v2",16,11},
+    {"archways_4",15,9},
+    {"baby_steps_line",29,35},
+    {"bard_range3_with_intro",42,31},
+    {"beam_sisters",21,15},
+    {"bottom_adjust",46,37},
+    {"boxes_vs_crystals",19,9},
+    {"break_through_focused",32,29},
+    {"bug_spray",15,13},
+    {"button_clone_journey",33,44},
+    {"clone_adjust",13,13},
+    {"clone_adjust_mirror",29,44},
+    {"clone_adjust_two_rocks",14,14},
+    {"crystal_logistics",29,47},
+    {"double_tempo",27,9},
+    {"endpoint_object",25,57},
+    {"falloff_4",25,15},
+    {"fun_house",14,16},
+    {"gem_transport_2",29,37},
+    {"green_metamirror",50,26},
+    {"heroes2_13",11,7},
+    {"heroes2_9",7,11},
+    {"ingame_particles",59,34},
+    {"jenga_easier",13,10},
+    {"lily_switch_p",11,14},
+    {"lock_picky",13,9},
+    {"magic_shield",12,24},
+    {"metamirror_different_dir_2_alt",27,40},
+    {"metamirror_different_dir_alt",40,30},
+    {"metamirror_same_dir_v2",46,28},
+    {"mini_green_maze",38,27},
+    {"movable_button",16,31},
+    {"movable_buttons",39,47},
+    {"oneway_beam",17,9},
+    {"orange_doubleback",22,16},
+    {"orange_doubledoubleback",23,14},
+    {"plus_signs_v3",20,13},
+    {"pull_together",10,12},
+    {"pushback",9,13},
+    {"quad_torch_v1",39,25},
+    {"red_cross",29,44},
+    {"red_handed",14,10},
+    {"rover_advance_c_v2",46,56},
+    {"run_the_clock_alt",67,43},
+    {"safe_returns",27,41},
+    {"sender",11,11},
+    {"sender_simplified",14,9},
+    {"smash_or_dash_vs2",49,38},
+    {"snipperclips_0_square",19,13},
+    {"snipperclips_diagonal",19,13},
+    {"snipperclips_square",19,13},
+    {"stone_stopper_intro",32,24},
+    {"strategic_stack",29,33},
+    {"taking_the_lift",17,13},
+    {"the_spiral",44,29},
+    {"the_swappers",15,7},
+    {"through_the_table_e",17,19},
+    {"through_the_table_f",20,17},
+    {"top_green_purple_v3",44,35},
+    {"torcher",11,9},
+    {"two_metamirrors",30,44},
+    {"two_through_alt_2",54,33},
+    {"wizard_finesse_1",8,13},
+    {"wizard_finesse_2",7,13},
+    {"wizard_finesse_3",8,13},
+    {"worlds_collide_heroes_and_promesst",15,24},
+    {"worlds_collide_heroes_and_promesst_v2",15,20},
+    {"worlds_collide_heroes_and_promesst_v3",15,20},
+}
+
+// squares_y de ejecucion del nivel, o -1 si es la del fichero
+runtime_squares_y :: proc(level:string) -> i64 {
+    for r in RUNTIME_SQUARES {if r.level==level {return r.y}}
+    return -1
+}

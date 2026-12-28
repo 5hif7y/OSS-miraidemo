@@ -1,0 +1,38 @@
+{
+  "name": "oss_miraidemo",
+  "version": "0.1.0",
+  "identifier": "",
+  "icon": "",
+  "thumbnail": "",
+  "start_scene": "oss/vanilla.scene",
+  "plugins": [
+    "spawn",
+    "physics",
+    "locomotion",
+    "animation",
+    "abilities",
+    "destruct",
+    "multiplayer",
+    "playtest",
+    "ui_inspector",
+    "fog",
+    "t3",
+    "lens",
+    "oss"
+  ],
+  "sources": [],
+  "window": {
+    "title": "Order of the Sinking Star - Mirai demo",
+    "mode": "Maximized",
+    "width": 1280,
+    "height": 720
+  },
+  "build": {
+    "executable": "",
+    "optimization": "Minimal",
+    "debug": false,
+    "defines": [],
+    "compression": ""
+  },
+  "game_id": ""
+}

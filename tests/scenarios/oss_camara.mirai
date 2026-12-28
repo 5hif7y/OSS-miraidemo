@@ -1,0 +1,9 @@
+{
+  "scene": "oss/intro.scene",
+  "steps": [
+    {"name": "el nivel se carga", "method": "play.step", "params": {"for": 30}},
+    {"name": "la camara esta donde la Camera_Control principal de 3d_intro_heroes: (6,28, -14,99, 16,71) del juego = (6,28, 16,71, 14,99) en Mirai", "method": "play.check", "params": {"conditions": [
+      {"entity": "Camera", "field": "world_position.1", "compare": "Above", "value": 16.5},
+      {"entity": "Camera", "field": "world_position.2", "compare": "Above", "value": 14.8}]}}
+  ]
+}

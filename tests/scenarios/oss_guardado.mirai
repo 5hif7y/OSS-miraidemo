@@ -1,0 +1,18 @@
+{
+  "scene": "oss/vanilla.scene",
+  "steps": [
+    {"name": "el nivel se carga", "method": "play.step", "params": {"for": 30}},
+    {"name": "L: +x", "method": "play.step", "params": {"segments": [{"for": 2, "keys": ["L"]}, {"for": 10}]}},
+    {"name": "en (4,11,5)", "method": "play.check", "params": {"conditions": [
+      {"entity": "Nivel", "field": "OSS_Status.cell.0", "compare": "Equal", "number": 4}]}},
+    {"name": "F5 guarda el slot rapido", "method": "play.step", "params": {"segments": [{"for": 2, "keys": ["F5"]}, {"for": 20}]}},
+    {"name": "Z deshace", "method": "play.step", "params": {"segments": [{"for": 2, "keys": ["Z"]}, {"for": 10}]}},
+    {"name": "de vuelta en (3,11,5)", "method": "play.check", "params": {"conditions": [
+      {"entity": "Nivel", "field": "OSS_Status.cell.0", "compare": "Equal", "number": 3}]}},
+    {"name": "F9 carga el slot rapido", "method": "play.step", "params": {"segments": [{"for": 2, "keys": ["F9"]}, {"for": 60}]}},
+    {"name": "otra vez en (4,11,5), con una orden dada, y sin problemas", "method": "play.check", "params": {"conditions": [
+      {"entity": "Nivel", "field": "OSS_Status.cell.0", "compare": "Equal", "number": 4},
+      {"entity": "Nivel", "field": "OSS_Status.moves", "compare": "Equal", "number": 1},
+      {"no_problems": true}]}}
+  ]
+}

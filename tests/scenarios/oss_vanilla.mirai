@@ -1,0 +1,12 @@
+{
+  "scene": "oss/vanilla.scene",
+  "steps": [
+    {"name": "el nivel se carga", "method": "play.step", "params": {"for": 30}},
+    {"name": "el activo empieza en (3,11,5), como en el original, y no hay problemas", "method": "play.check", "params": {"conditions": [
+      {"entity": "Nivel", "field": "OSS_Status.active", "compare": "Equal", "number": 95420432},
+      {"entity": "Nivel", "field": "OSS_Status.cell.0", "compare": "Equal", "number": 3},
+      {"entity": "Nivel", "field": "OSS_Status.cell.1", "compare": "Equal", "number": 11},
+      {"entity": "Nivel", "field": "OSS_Status.cell.2", "compare": "Equal", "number": 5},
+      {"no_problems": true}]}}
+  ]
+}

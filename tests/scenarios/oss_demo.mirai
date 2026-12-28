@@ -1,0 +1,9 @@
+{
+  "scene": "oss/demo.scene",
+  "steps": [
+    {"name": "OSS_Demo da L a los 15 pasos fijos y otra L a los 45", "method": "play.step", "params": {"for": 50}},
+    {"name": "dos ordenes dadas: el activo de 3d_intro_heroes paso de (4,8,3) a (5,8,3); la segunda L choca", "method": "play.check", "params": {"conditions": [
+      {"entity": "Nivel", "field": "OSS_Status.moves", "compare": "Equal", "number": 2},
+      {"entity": "Nivel", "field": "OSS_Status.cell.0", "compare": "Equal", "number": 5}]}}
+  ]
+}

@@ -1,0 +1,28 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.hrtf binary
+*.pack binary
+# The asset kinds of the engine (asset.KINDS) and of its plugins (asset_kinds of each plugin.mirai).
+*.mesh binary
+*.tex binary
+*.mat binary
+*.scene binary
+*.anim binary
+*.skeleton binary
+*.sound binary
+*.sound_set binary
+*.ui text eol=lf
+*.font binary
+*.strings binary
+*.prompts binary
+*.records binary
+*.character binary
+*.fracture binary
+*.navmesh binary
+*.paint binary
+*.pcg binary
+*.physics_cache binary
+*.terrain binary
+*.particle binary
+*.prefab binary
+*.wav binary

@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "id": "5c8d4aef4bb7404db8c3e60aba82eebd",
+  "use": [
+    "menu/theme.ui"
+  ],
+  "styles": {},
+  "animations": {},
+  "nodes": [
+    {
+      "name": "sign",
+      "kind": "Box",
+      "style": "chip",
+      "width": 220,
+      "height": 70,
+      "direction": "column",
+      "padding": 10,
+      "gap": 4,
+      "children": [
+        {
+          "name": "message",
+          "kind": "Rich_Text",
+          "style": "chip_value",
+          "text": "{Status.message}"
+        },
+        {
+          "name": "hits",
+          "kind": "Text",
+          "style": "chip_label",
+          "text": "{Status.hits}"
+        }
+      ]
+    }
+  ]
+}

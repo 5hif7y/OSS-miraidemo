@@ -1,0 +1,14 @@
+{
+  "scene": "oss/vanilla.scene",
+  "steps": [
+    {"name": "el nivel se carga", "method": "play.step", "params": {"for": 30}},
+    {"name": "L: +x", "method": "play.step", "params": {"segments": [{"for": 2, "keys": ["L"]}, {"for": 10}]}},
+    {"name": "llega a (4,11,5), como la tabla del original", "method": "play.check", "params": {"conditions": [
+      {"entity": "Nivel", "field": "OSS_Status.moves", "compare": "Equal", "number": 1},
+      {"entity": "Nivel", "field": "OSS_Status.cell.0", "compare": "Equal", "number": 4}]}},
+    {"name": "Z deshace", "method": "play.step", "params": {"segments": [{"for": 2, "keys": ["Z"]}, {"for": 10}]}},
+    {"name": "vuelve a (3,11,5)", "method": "play.check", "params": {"conditions": [
+      {"entity": "Nivel", "field": "OSS_Status.cell.0", "compare": "Equal", "number": 3},
+      {"entity": "Nivel", "field": "OSS_Status.undos", "compare": "Equal", "number": 1}]}}
+  ]
+}

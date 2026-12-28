@@ -1,0 +1,16 @@
+{
+  "scene": "oss/demo2.scene",
+  "steps": [
+    {"name": "OSS_Demo da L a los 180 pasos fijos", "method": "play.step", "params": {"for": 179}},
+    {"name": "antes: la malla del activo en x = 4", "method": "play.check", "params": {"conditions": [
+      {"entity": "Nivel", "field": "OSS_Status.shown.0", "compare": "Below", "value": 4.05}]}},
+    {"name": "a mitad de la animacion", "method": "play.step", "params": {"for": 5}},
+    {"name": "la malla va entre 4 y 5", "method": "play.check", "params": {"conditions": [
+      {"entity": "Nivel", "field": "OSS_Status.cell.0", "compare": "Equal", "number": 5},
+      {"entity": "Nivel", "field": "OSS_Status.shown.0", "compare": "Above", "value": 4.1},
+      {"entity": "Nivel", "field": "OSS_Status.shown.0", "compare": "Below", "value": 4.9}]}},
+    {"name": "termina", "method": "play.step", "params": {"for": 10}},
+    {"name": "la malla llega a x = 5", "method": "play.check", "params": {"conditions": [
+      {"entity": "Nivel", "field": "OSS_Status.shown.0", "compare": "Above", "value": 4.95}]}}
+  ]
+}

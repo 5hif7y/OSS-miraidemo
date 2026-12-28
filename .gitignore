@@ -1,0 +1,10 @@
+.mirai/
+Order of the Sinking Star
+*.exe
+*.pdb
+
+# sonidos generados desde el juego instalado (tools/sonido/importar.py): audio del juego, no se versiona
+assets/oss/sonido/
+
+# generado por mirai a partir de shaders/*.slang (mirai check / build lo vuelve a escribir)
+game/shaders/shaders_gen.odin

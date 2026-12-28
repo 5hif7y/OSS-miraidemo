@@ -1,0 +1,3676 @@
+# Entity field layout of Order of the Sinking Star and the class defaults, normalized.
+# L type field tag size offset elem_tag elem_size count(-1: counted in the data)
+# D class undo|own field value (only nonzero values; floats as %.9g, the rest unsigned)
+# R class undo|own offset hex (nonzero bytes outside every field)
+# S class own_len (bytes of the class defaults from 0x330)
+L	Undoable_Entity_Data	position.x	1	4	0	-1	0	0
+L	Undoable_Entity_Data	position.y	1	4	4	-1	0	0
+L	Undoable_Entity_Data	position.z	1	4	8	-1	0	0
+L	Undoable_Entity_Data	scale.x	1	4	12	-1	0	0
+L	Undoable_Entity_Data	scale.y	1	4	16	-1	0	0
+L	Undoable_Entity_Data	scale.z	1	4	20	-1	0	0
+L	Undoable_Entity_Data	orientation.x	1	4	24	-1	0	0
+L	Undoable_Entity_Data	orientation.y	1	4	28	-1	0	0
+L	Undoable_Entity_Data	orientation.z	1	4	32	-1	0	0
+L	Undoable_Entity_Data	orientation.w	1	4	36	-1	0	0
+L	Undoable_Entity_Data	entity_flags	11	8	40	-1	0	0
+L	Undoable_Entity_Data	entity_name	3	16	48	-1	0	0
+L	Undoable_Entity_Data	group_id	18	4	64	-1	0	0
+L	Undoable_Entity_Data	theta_current	1	4	68	-1	0	0
+L	Undoable_Entity_Data	theta_target	1	4	72	-1	0	0
+L	Undoable_Entity_Data	XXX_Deprecated_bounding_radius	1	4	76	-1	0	0
+L	Undoable_Entity_Data	XXX_Deprecated_bounding_center.x	1	4	80	-1	0	0
+L	Undoable_Entity_Data	XXX_Deprecated_bounding_center.y	1	4	84	-1	0	0
+L	Undoable_Entity_Data	XXX_Deprecated_bounding_center.z	1	4	88	-1	0	0
+L	Undoable_Entity_Data	status_flags	11	2	92	-1	0	0
+L	Undoable_Entity_Data	z_when_falling_started	0	2	94	-1	0	0
+L	Undoable_Entity_Data	XXX_deprecated_use_tint_color_a	2	1	96	-1	0	0
+L	Undoable_Entity_Data	tint_color_a.x	1	4	100	-1	0	0
+L	Undoable_Entity_Data	tint_color_a.y	1	4	104	-1	0	0
+L	Undoable_Entity_Data	tint_color_a.z	1	4	108	-1	0	0
+L	Undoable_Entity_Data	tint_color_a.w	1	4	112	-1	0	0
+L	Undoable_Entity_Data	tint_color_b.x	1	4	116	-1	0	0
+L	Undoable_Entity_Data	tint_color_b.y	1	4	120	-1	0	0
+L	Undoable_Entity_Data	tint_color_b.z	1	4	124	-1	0	0
+L	Undoable_Entity_Data	tint_color_b.w	1	4	128	-1	0	0
+L	Undoable_Entity_Data	XXX_deprecated_z_when_falling_started	1	4	132	-1	0	0
+L	Undoable_Entity_Data	mesh	4	8	136	-1	0	0
+L	Undoable_Entity_Data	materials	8	16	144	4	8	-1
+L	Undoable_Entity_Data	visual_position.x	1	4	160	-1	0	0
+L	Undoable_Entity_Data	visual_position.y	1	4	164	-1	0	0
+L	Undoable_Entity_Data	visual_position.z	1	4	168	-1	0	0
+L	Undoable_Entity_Data	XXX_deprecated_force_high_lod	2	1	172	-1	0	0
+L	Activator	discovered	2	1	816	-1	0	0
+L	Activator	color_undiscovered.x	1	4	820	-1	0	0
+L	Activator	color_undiscovered.y	1	4	824	-1	0	0
+L	Activator	color_undiscovered.z	1	4	828	-1	0	0
+L	Activator	color_undiscovered.w	1	4	832	-1	0	0
+L	Activator	color_discovered.x	1	4	836	-1	0	0
+L	Activator	color_discovered.y	1	4	840	-1	0	0
+L	Activator	color_discovered.z	1	4	844	-1	0	0
+L	Activator	color_discovered.w	1	4	848	-1	0	0
+L	Activator	spawner_1	18	4	852	-1	0	0
+L	Activator	spawner_2	18	4	856	-1	0	0
+L	Activator	spawner_3	18	4	860	-1	0	0
+L	Activator	spawner_4	18	4	864	-1	0	0
+L	Activator	spawner_5	18	4	868	-1	0	0
+L	Activator	spawner_6	18	4	872	-1	0	0
+L	Activator	spawner_7	18	4	876	-1	0	0
+L	Activator	spawner_8	18	4	880	-1	0	0
+L	Activator	spawner_9	18	4	884	-1	0	0
+L	Activator	spawner_10	18	4	888	-1	0	0
+L	Activator	spawner_11	18	4	892	-1	0	0
+L	Activator	spawner_12	18	4	896	-1	0	0
+L	Activator	spawner_13	18	4	900	-1	0	0
+L	Activator	spawner_14	18	4	904	-1	0	0
+L	Activator	spawner_15	18	4	908	-1	0	0
+L	Activator	spawner_16	18	4	912	-1	0	0
+L	Activator	time_since_activated	1	4	916	-1	0	0
+L	Activator	activation_succeeded	2	1	920	-1	0	0
+L	Activator	discovered_t	1	4	924	-1	0	0
+L	Activator	bulb_t	1	4	928	-1	0	0
+L	Animating	animation_name	3	16	816	-1	0	0
+L	Animating	action_animation_name	3	16	832	-1	0	0
+L	Animating	action_delay_min	1	4	848	-1	0	0
+L	Animating	action_delay_max	1	4	852	-1	0	0
+L	Animating	action_blend_out_duration	1	4	856	-1	0	0
+L	Animating	action_num_variants	0	8	864	-1	0	0
+L	Animating	graph_name	3	16	872	-1	0	0
+L	Animating	starting_node	3	16	888	-1	0	0
+L	Animating	action_delay	1	4	904	-1	0	0
+L	Animating	playing_action_animation	2	1	908	-1	0	0
+L	Animating	animation_state.time_to_next_fidget	1	4	912	-1	0	0
+L	Animating	animation_state.animation_state.entity	4	8	920	-1	0	0
+L	Animating	animation_state.animation_state.node_index	0	8	928	-1	0	0
+L	Animating	animation_state.animation_state.animation_names	4	8	936	-1	0	0
+L	Animating	animation_state.animation_state.waiting_on_arc	4	8	944	-1	0	0
+L	Animating	animation_state.animation_state.switched_to_first_node	2	1	952	-1	0	0
+L	Animating	animation_state.animation_state.sent_decel_message	2	1	953	-1	0	0
+L	Animating	animation_state.animation_state.node_name	3	16	960	-1	0	0
+L	Animating	animation_state.sent_going_far	2	1	976	-1	0	0
+L	Animating	animation_state.sent_decel_message	2	1	977	-1	0	0
+L	Annihilator	expand_bounds	0	4	816	-1	0	0
+L	Annihilator	fade_entity_distance	1	4	820	-1	0	0
+L	Area_Pin	local_area_name	3	16	816	-1	0	0
+L	Area_Pin	local_area_image	4	8	832	-1	0	0
+L	Area_Pin	map_label_marker_id	18	4	840	-1	0	0
+L	Area_Pin	activated	2	1	844	-1	0	0
+L	Arrow	direction	11	1	816	-1	0	0
+L	Artifact	kind	11	8	816	-1	0	0
+L	Artifact	p3_wand_flags	11	4	824	-1	0	0
+L	Artifact	major	2	1	828	-1	0	0
+L	Artifact	cutscene_name	3	16	832	-1	0	0
+L	Audio_Marker	enter_event	3	16	816	-1	0	0
+L	Audio_Marker	exit_event	3	16	832	-1	0	0
+L	Audio_Marker	aux_bus	3	16	848	-1	0	0
+L	Audio_Marker	footstep_material	3	16	864	-1	0	0
+L	Audio_Marker	priority	1	4	880	-1	0	0
+L	Audio_Marker	props.box_extents.x	1	4	884	-1	0	0
+L	Audio_Marker	props.box_extents.y	1	4	888	-1	0	0
+L	Audio_Marker	props.box_extents.z	1	4	892	-1	0	0
+L	Audio_Marker	props.frame_thickness	1	4	896	-1	0	0
+L	Audio_Marker	props.segment_length_on	1	4	900	-1	0	0
+L	Audio_Marker	props.segment_length_off	1	4	904	-1	0	0
+L	Audio_Marker	props.inner_length	1	4	908	-1	0	0
+L	Audio_Marker	props._reserved	1	4	912	-1	0	0
+L	Baby_Dragon	staying	2	1	816	-1	0	0
+L	Baby_Dragon	did_eat_refusal	2	1	817	-1	0	0
+L	Baby_Dragon	reverse_timer	1	4	820	-1	0	0
+L	Baby_Dragon	speech_timer	1	4	824	-1	0	0
+L	Baby_Dragon	gems_stored	0	8	832	-1	0	0
+L	Baby_Dragon	baby_dragon_state	11	8	840	-1	0	0
+L	Baby_Dragon	baby_dragon_wait_time	1	4	848	-1	0	0
+L	Baby_Dragon	wander_spot_index	0	4	852	-1	0	0
+L	Baby_Dragon	sent_inactive	2	1	856	-1	0	0
+L	Baby_Dragon	random_state.low	0	8	864	-1	0	0
+L	Baby_Dragon	random_state.high	0	8	872	-1	0	0
+L	Baby_Dragon	animation_state.time_to_next_fidget	1	4	880	-1	0	0
+L	Baby_Dragon	animation_state.animation_state.entity	4	8	888	-1	0	0
+L	Baby_Dragon	animation_state.animation_state.node_index	0	8	896	-1	0	0
+L	Baby_Dragon	animation_state.animation_state.animation_names	4	8	904	-1	0	0
+L	Baby_Dragon	animation_state.animation_state.waiting_on_arc	4	8	912	-1	0	0
+L	Baby_Dragon	animation_state.animation_state.switched_to_first_node	2	1	920	-1	0	0
+L	Baby_Dragon	animation_state.animation_state.sent_decel_message	2	1	921	-1	0	0
+L	Baby_Dragon	animation_state.animation_state.node_name	3	16	928	-1	0	0
+L	Baby_Dragon	animation_state.sent_going_far	2	1	944	-1	0	0
+L	Baby_Dragon	animation_state.sent_decel_message	2	1	945	-1	0	0
+L	Boat	initial_talk_name	3	16	816	-1	0	0
+L	Boat	repeat_talk_name	3	16	832	-1	0	0
+L	Boat	did_initial_talk	2	1	848	-1	0	0
+L	Boat	identity	11	1	849	-1	0	0
+L	Camera_Control	bloom_intensity	1	4	816	-1	0	0
+L	Camera_Control	bloom_radius_scale	1	4	820	-1	0	0
+L	Camera_Control	bloom_cutoff	1	4	824	-1	0	0
+L	Camera_Control	bloom_spread	1	4	828	-1	0	0
+L	Camera_Control	fov_vertical	1	4	832	-1	0	0
+L	Camera_Control	z_near	1	4	836	-1	0	0
+L	Camera_Control	z_far	1	4	840	-1	0	0
+L	Camera_Control	position_id	18	4	844	-1	0	0
+L	Camera_Control	look_at_id	18	4	848	-1	0	0
+L	Camera_Control	scissor_aspect_ratio	1	4	852	-1	0	0
+L	Camera_Control	is_for_map_overview	2	1	856	-1	0	0
+L	Camera_Control	margin	1	4	860	-1	0	0
+L	Camera_Control	up_distance	1	4	864	-1	0	0
+L	Camera_Control	south_distance	1	4	868	-1	0	0
+L	Camera_Control	look_at_south_distance	1	4	872	-1	0	0
+L	Camera_Control	room_pan_rate	1	4	876	-1	0	0
+L	Camera_Control	minus_one_if_not_primary	0	8	880	-1	0	0
+L	Camera_Control	orthoness	1	4	888	-1	0	0
+L	Camera_Control	fov_expansion	1	4	892	-1	0	0
+L	Camera_Control	fog_blur	1	4	896	-1	0	0
+L	Camera_Control	adjust_to_explored_fog	2	1	900	-1	0	0
+L	Camera_Control	manual_exposure	2	1	901	-1	0	0
+L	Camera_Control	exposure_in_stops	1	4	904	-1	0	0
+L	Camera_Control	scene_luminance_range_min	1	4	908	-1	0	0
+L	Camera_Control	scene_luminance_range_max	1	4	912	-1	0	0
+L	Camera_Control	auto_exposure_tau	1	4	916	-1	0	0
+L	Camera_Control	auto_exposure_compensation	1	4	920	-1	0	0
+L	Camera_Control	auto_exposure_low_percent	1	4	924	-1	0	0
+L	Camera_Control	auto_exposure_high_percent	1	4	928	-1	0	0
+L	Camera_Control	auto_exposure_min_luminance	1	4	932	-1	0	0
+L	Camera_Control	auto_exposure_max_luminance	1	4	936	-1	0	0
+L	Camera_Control	tone_mapper_curve	11	8	944	-1	0	0
+L	Camera_Control	white_point	1	4	952	-1	0	0
+L	Camera_Control	scotopic_vision_scale	1	4	956	-1	0	0
+L	Camera_Control	scotopic_vision_color.x	1	4	960	-1	0	0
+L	Camera_Control	scotopic_vision_color.y	1	4	964	-1	0	0
+L	Camera_Control	scotopic_vision_color.z	1	4	968	-1	0	0
+L	Camera_Control	scotopic_vision_max_luminance	1	4	972	-1	0	0
+L	Camera_Control	vibrance_filter_scale	1	4	976	-1	0	0
+L	Camera_Control	color_filter.x	1	4	980	-1	0	0
+L	Camera_Control	color_filter.y	1	4	984	-1	0	0
+L	Camera_Control	color_filter.z	1	4	988	-1	0	0
+L	Camera_Control	saturation	1	4	992	-1	0	0
+L	Camera_Control	contrast	1	4	996	-1	0	0
+L	Camera_Control	shadow_color.x	1	4	1000	-1	0	0
+L	Camera_Control	shadow_color.y	1	4	1004	-1	0	0
+L	Camera_Control	shadow_color.z	1	4	1008	-1	0	0
+L	Camera_Control	midtone_color.x	1	4	1012	-1	0	0
+L	Camera_Control	midtone_color.y	1	4	1016	-1	0	0
+L	Camera_Control	midtone_color.z	1	4	1020	-1	0	0
+L	Camera_Control	highlight_color.x	1	4	1024	-1	0	0
+L	Camera_Control	highlight_color.y	1	4	1028	-1	0	0
+L	Camera_Control	highlight_color.z	1	4	1032	-1	0	0
+L	Camera_Control	shadow_offset.x	1	4	1036	-1	0	0
+L	Camera_Control	shadow_offset.y	1	4	1040	-1	0	0
+L	Camera_Control	shadow_offset.z	1	4	1044	-1	0	0
+L	Camera_Control	midtone_offset.x	1	4	1048	-1	0	0
+L	Camera_Control	midtone_offset.y	1	4	1052	-1	0	0
+L	Camera_Control	midtone_offset.z	1	4	1056	-1	0	0
+L	Camera_Control	highlight_offset.x	1	4	1060	-1	0	0
+L	Camera_Control	highlight_offset.y	1	4	1064	-1	0	0
+L	Camera_Control	highlight_offset.z	1	4	1068	-1	0	0
+L	Camera_Marker	priority	1	4	816	-1	0	0
+L	Camera_Marker	overhead_map_type	11	1	820	-1	0	0
+L	Camera_Marker	overhead_map_id	18	4	824	-1	0	0
+L	Camera_Marker	XXX_deprecated_overhead_map_margin	1	4	828	-1	0	0
+L	Camera_Marker	use_for_overhead	2	1	832	-1	0	0
+L	Camera_Marker	bloom_intensity	1	4	836	-1	0	0
+L	Camera_Marker	bloom_radius_scale	1	4	840	-1	0	0
+L	Camera_Marker	bloom_cutoff	1	4	844	-1	0	0
+L	Camera_Marker	bloom_spread	1	4	848	-1	0	0
+L	Camera_Marker	manual_exposure	2	1	852	-1	0	0
+L	Camera_Marker	exposure_in_stops	1	4	856	-1	0	0
+L	Camera_Marker	scene_luminance_range_min	1	4	860	-1	0	0
+L	Camera_Marker	scene_luminance_range_max	1	4	864	-1	0	0
+L	Camera_Marker	auto_exposure_tau	1	4	868	-1	0	0
+L	Camera_Marker	auto_exposure_compensation	1	4	872	-1	0	0
+L	Camera_Marker	auto_exposure_low_percent	1	4	876	-1	0	0
+L	Camera_Marker	auto_exposure_high_percent	1	4	880	-1	0	0
+L	Camera_Marker	auto_exposure_min_luminance	1	4	884	-1	0	0
+L	Camera_Marker	auto_exposure_max_luminance	1	4	888	-1	0	0
+L	Camera_Marker	tone_mapper_curve	11	8	896	-1	0	0
+L	Camera_Marker	white_point	1	4	904	-1	0	0
+L	Camera_Marker	scotopic_vision_scale	1	4	908	-1	0	0
+L	Camera_Marker	scotopic_vision_color.x	1	4	912	-1	0	0
+L	Camera_Marker	scotopic_vision_color.y	1	4	916	-1	0	0
+L	Camera_Marker	scotopic_vision_color.z	1	4	920	-1	0	0
+L	Camera_Marker	scotopic_vision_max_luminance	1	4	924	-1	0	0
+L	Camera_Marker	vibrance_filter_scale	1	4	928	-1	0	0
+L	Camera_Marker	color_filter.x	1	4	932	-1	0	0
+L	Camera_Marker	color_filter.y	1	4	936	-1	0	0
+L	Camera_Marker	color_filter.z	1	4	940	-1	0	0
+L	Camera_Marker	saturation	1	4	944	-1	0	0
+L	Camera_Marker	contrast	1	4	948	-1	0	0
+L	Camera_Marker	shadow_color.x	1	4	952	-1	0	0
+L	Camera_Marker	shadow_color.y	1	4	956	-1	0	0
+L	Camera_Marker	shadow_color.z	1	4	960	-1	0	0
+L	Camera_Marker	midtone_color.x	1	4	964	-1	0	0
+L	Camera_Marker	midtone_color.y	1	4	968	-1	0	0
+L	Camera_Marker	midtone_color.z	1	4	972	-1	0	0
+L	Camera_Marker	highlight_color.x	1	4	976	-1	0	0
+L	Camera_Marker	highlight_color.y	1	4	980	-1	0	0
+L	Camera_Marker	highlight_color.z	1	4	984	-1	0	0
+L	Camera_Marker	shadow_offset.x	1	4	988	-1	0	0
+L	Camera_Marker	shadow_offset.y	1	4	992	-1	0	0
+L	Camera_Marker	shadow_offset.z	1	4	996	-1	0	0
+L	Camera_Marker	midtone_offset.x	1	4	1000	-1	0	0
+L	Camera_Marker	midtone_offset.y	1	4	1004	-1	0	0
+L	Camera_Marker	midtone_offset.z	1	4	1008	-1	0	0
+L	Camera_Marker	highlight_offset.x	1	4	1012	-1	0	0
+L	Camera_Marker	highlight_offset.y	1	4	1016	-1	0	0
+L	Camera_Marker	highlight_offset.z	1	4	1020	-1	0	0
+L	Camera_Marker	props.box_extents.x	1	4	1024	-1	0	0
+L	Camera_Marker	props.box_extents.y	1	4	1028	-1	0	0
+L	Camera_Marker	props.box_extents.z	1	4	1032	-1	0	0
+L	Camera_Marker	props.frame_thickness	1	4	1036	-1	0	0
+L	Camera_Marker	props.segment_length_on	1	4	1040	-1	0	0
+L	Camera_Marker	props.segment_length_off	1	4	1044	-1	0	0
+L	Camera_Marker	props.inner_length	1	4	1048	-1	0	0
+L	Camera_Marker	props._reserved	1	4	1052	-1	0	0
+L	Checkpoint	triggered	2	1	816	-1	0	0
+L	Checkpoint	disabled	2	1	817	-1	0	0
+L	Checkpoint	kind	11	1	818	-1	0	0
+L	Checkpoint	trigger_type	11	1	819	-1	0	0
+L	Checkpoint	secondary_to	18	4	820	-1	0	0
+L	Checkpoint	draw_as_secondary	2	1	824	-1	0	0
+L	Checkpoint	hero_flags	0	2	826	-1	0	0
+L	Checkpoint	secret	2	1	828	-1	0	0
+L	Checkpoint	require_proc	11	1	829	-1	0	0
+L	Checkpoint	require_id1	18	4	832	-1	0	0
+L	Checkpoint	require_id2	18	4	836	-1	0	0
+L	Checkpoint	require_marker_id	18	4	840	-1	0	0
+L	Checkpoint	disable_proc	11	1	844	-1	0	0
+L	Checkpoint	disable_id1	18	4	848	-1	0	0
+L	Checkpoint	disable_id2	18	4	852	-1	0	0
+L	Checkpoint	disable_marker_id	18	4	856	-1	0	0
+L	Checkpoint	story	3	16	864	-1	0	0
+L	Checkpoint	story_delay	1	4	880	-1	0	0
+L	Checkpoint	particle_group_name	3	16	888	-1	0	0
+L	Checkpoint	lingering_particles_positions	8	16	904	7	12	-1
+L	Checkpoint	particles	8	40	920	4	8	-1
+L	Checkpoint	lingering_particles	8	40	960	4	8	-1
+L	Decal	opacity	1	4	816	-1	0	0
+L	Decal	emissive	1	4	820	-1	0	0
+L	Decal	atlas_frame	0	8	824	-1	0	0
+L	Decal	attributes.texture_id	0	4	832	-1	0	0
+L	Decal	attributes.normal_id	0	4	836	-1	0	0
+L	Decal	attributes.material_id	0	4	840	-1	0	0
+L	Decal	attributes.atlas_width	1	4	844	-1	0	0
+L	Decal	attributes.atlas_height	1	4	848	-1	0	0
+L	Door	open	2	1	816	-1	0	0
+L	Door	enabled_state	11	1	817	-1	0	0
+L	Door	switch_to_level_set	3	16	824	-1	0	0
+L	Door	target_level	3	16	840	-1	0	0
+L	Door	target_link	3	16	856	-1	0	0
+L	Door	already_did_switch	2	1	872	-1	0	0
+L	Door	glow_t_target	1	4	876	-1	0	0
+L	Door	color_inactive.x	1	4	880	-1	0	0
+L	Door	color_inactive.y	1	4	884	-1	0	0
+L	Door	color_inactive.z	1	4	888	-1	0	0
+L	Door	color_inactive.w	1	4	892	-1	0	0
+L	Door	color_active.x	1	4	896	-1	0	0
+L	Door	color_active.y	1	4	900	-1	0	0
+L	Door	color_active.z	1	4	904	-1	0	0
+L	Door	color_active.w	1	4	908	-1	0	0
+L	Door	xxx_deprecated_special_end1_exit_door	2	1	912	-1	0	0
+L	Door	special_door_type	11	1	913	-1	0	0
+L	Door	glow_t	1	4	916	-1	0	0
+L	Door	broken_t	1	4	920	-1	0	0
+L	Egg	egg_charges	0	8	816	-1	0	0
+L	Egg	played_bark	2	1	824	-1	0	0
+L	Elevator_Platform	bottom_owner	18	4	816	-1	0	0
+L	Elevator_Platform	top_owner	18	4	820	-1	0	0
+L	Elevator_Platform	seconds_per_square	1	4	824	-1	0	0
+L	Entity_Issued_Sound	volume_scale	1	4	816	-1	0	0
+L	Entity_Issued_Sound	rate_scale	1	4	820	-1	0	0
+L	Entity_Issued_Sound	inner_radius	1	4	824	-1	0	0
+L	Entity_Issued_Sound	outer_radius	1	4	828	-1	0	0
+L	Entity_Issued_Sound	flags	11	4	832	-1	0	0
+L	Entity_Issued_Sound	sound_category	11	4	836	-1	0	0
+L	Entity_Issued_Sound	sound_name	3	16	840	-1	0	0
+L	Entity_Issued_Sound	pre_play_silence	1	4	856	-1	0	0
+L	Entity_Issued_Sound	repeat_start_position	0	8	864	-1	0	0
+L	Entity_Issued_Sound	stereo_source_left.x	1	4	872	-1	0	0
+L	Entity_Issued_Sound	stereo_source_left.y	1	4	876	-1	0	0
+L	Entity_Issued_Sound	stereo_source_left.z	1	4	880	-1	0	0
+L	Entity_Issued_Sound	stereo_source_right.x	1	4	884	-1	0	0
+L	Entity_Issued_Sound	stereo_source_right.y	1	4	888	-1	0	0
+L	Entity_Issued_Sound	stereo_source_right.z	1	4	892	-1	0	0
+L	Entity_Issued_Sound	my_start_time	1	4	896	-1	0	0
+L	Entity_Issued_Sound	my_lifetime	1	4	900	-1	0	0
+L	Entity_Issued_Sound	source_entity_id	18	4	904	-1	0	0
+L	Entity_Issued_Sound	subtitles_section_name	3	16	912	-1	0	0
+L	Entity_Issued_Sound	subtitles_clip_duration	1	4	928	-1	0	0
+L	Entity_Issued_Sound	sound_data	4	8	936	-1	0	0
+L	Entity_Issued_Sound	my_played_time	1	4	944	-1	0	0
+L	Entity_Issued_Sound	time_to_which_events_have_been_handled	1	8	952	-1	0	0
+L	Entity_Issued_Sound	vo_info	4	8	960	-1	0	0
+L	Fence	blocking	2	1	816	-1	0	0
+L	Fence	is_floor	2	1	817	-1	0	0
+L	Fence	blocks_flat_things_above	2	1	818	-1	0	0
+L	Fence	is_solid_wall	2	1	819	-1	0	0
+L	Fence	belongs_to_tree	18	4	820	-1	0	0
+L	Fence	transmute_spawner_source_id	18	4	824	-1	0	0
+L	Flow_Updater	mode	11	1	816	-1	0	0
+L	Flow_Updater	first_move	2	1	817	-1	0	0
+L	Flow_Updater	direction	11	1	818	-1	0	0
+L	Flow_Updater	ocean_write_direction	11	1	819	-1	0	0
+L	Flow_Updater	soft_killed	2	1	820	-1	0	0
+L	Flow_Updater	river_polarity	11	1	821	-1	0	0
+L	Flow_Updater	wave_dir.x	1	4	824	-1	0	0
+L	Flow_Updater	wave_dir.y	1	4	828	-1	0	0
+L	Flow_Updater	wave_dir.z	1	4	832	-1	0	0
+L	Flow_Updater	wave_visuals_valid	2	1	836	-1	0	0
+L	Flow_Updater	particle_group_id	18	4	840	-1	0	0
+L	Fog	depth_fog_density	1	4	816	-1	0	0
+L	Fog	depth_fog_falloff	1	4	820	-1	0	0
+L	Fog	depth_fog_base_distance	1	4	824	-1	0	0
+L	Fog	depth_fog_start_distance	1	4	828	-1	0	0
+L	Fog	depth_fog_max_at_distance	1	4	832	-1	0	0
+L	Fog	depth_fog_max_camera_z	1	4	836	-1	0	0
+L	Fog	height_fog_density	1	4	840	-1	0	0
+L	Fog	height_fog_falloff	1	4	844	-1	0	0
+L	Fog	height_fog_base_height	1	4	848	-1	0	0
+L	Fog	height_fog_start_height	1	4	852	-1	0	0
+L	Fog	height_fog_end_height	1	4	856	-1	0	0
+L	Fog	height_fog_albedo.x	1	4	860	-1	0	0
+L	Fog	height_fog_albedo.y	1	4	864	-1	0	0
+L	Fog	height_fog_albedo.z	1	4	868	-1	0	0
+L	Fog	height_fog_albedo_scale	1	4	872	-1	0	0
+L	Fog	xxx_deprecated_global_noise_scale_factor	1	4	876	-1	0	0
+L	Fog	fog_max_distance	1	4	880	-1	0	0
+L	Fog	fog_min_distance	1	4	884	-1	0	0
+L	Fog	global_noise_median	1	4	888	-1	0	0
+L	Fog	global_noise_amplitude	1	4	892	-1	0	0
+L	Fog	primary_scale	1	4	896	-1	0	0
+L	Fog	secondary_scale	1	4	900	-1	0	0
+L	Fog	intensity	1	4	904	-1	0	0
+L	Fog	primary_speed	1	4	908	-1	0	0
+L	Fog	secondary_speed	1	4	912	-1	0	0
+L	Fog_Of_War	albedo.x	1	4	816	-1	0	0
+L	Fog_Of_War	albedo.y	1	4	820	-1	0	0
+L	Fog_Of_War	albedo.z	1	4	824	-1	0	0
+L	Fog_Of_War	extinction	1	4	828	-1	0	0
+L	Fog_Of_War	phase_parameter	1	4	832	-1	0	0
+L	Fog_Of_War	edge_falloff_type	11	1	836	-1	0	0
+L	Fog_Of_War	edge_falloff_thickness	1	4	840	-1	0	0
+L	Fog_Of_War	edge_falloff_offset	1	4	844	-1	0	0
+L	Fog_Of_War	turbulence_scale	1	4	848	-1	0	0
+L	Fog_Of_War	overhead_turbulence_scale	1	4	852	-1	0	0
+L	Fog_Of_War	singlescatter_amount	1	4	856	-1	0	0
+L	Fog_Of_War	multiscatter_amount	1	4	860	-1	0	0
+L	Fog_Of_War	noise_scale_factor	1	4	864	-1	0	0
+L	Fog_Of_War	weather_tint	2	1	868	-1	0	0
+L	Fog_Of_War	use_gradient	2	1	869	-1	0	0
+L	Fog_Of_War	gradient_albedo.x	1	4	872	-1	0	0
+L	Fog_Of_War	gradient_albedo.y	1	4	876	-1	0	0
+L	Fog_Of_War	gradient_albedo.z	1	4	880	-1	0	0
+L	Fog_Of_War	create_overhang	2	1	884	-1	0	0
+L	Fog_Of_War	only_overhang_no_fog	2	1	885	-1	0	0
+L	Fog_Of_War	always_draw_overhang_in_overhead_map_view	2	1	886	-1	0	0
+L	Fog_Of_War	overhang_is_for_statics_only	2	1	887	-1	0	0
+L	Fog_Of_War	primary	2	1	888	-1	0	0
+L	Fog_Of_War	props.box_extents.x	1	4	892	-1	0	0
+L	Fog_Of_War	props.box_extents.y	1	4	896	-1	0	0
+L	Fog_Of_War	props.box_extents.z	1	4	900	-1	0	0
+L	Fog_Of_War	props.frame_thickness	1	4	904	-1	0	0
+L	Fog_Of_War	props.segment_length_on	1	4	908	-1	0	0
+L	Fog_Of_War	props.segment_length_off	1	4	912	-1	0	0
+L	Fog_Of_War	props.inner_length	1	4	916	-1	0	0
+L	Fog_Of_War	props._reserved	1	4	920	-1	0	0
+L	Fog_Of_War	clear_as_part_of_room	2	1	924	-1	0	0
+L	Fog_Of_War	ascent	1	4	928	-1	0	0
+L	Fog_Of_War	descent	1	4	932	-1	0	0
+L	Fog_Of_War	overhead_ascent	1	4	936	-1	0	0
+L	Fog_Of_War	overhead_flatness_midpoint	1	4	940	-1	0	0
+L	Fog_Of_War	region_states	8	40	944	11	1	-1
+L	Fog_Of_War	xxx_deprecated_cleared_bounds.min.x	1	4	984	-1	0	0
+L	Fog_Of_War	xxx_deprecated_cleared_bounds.min.y	1	4	988	-1	0	0
+L	Fog_Of_War	xxx_deprecated_cleared_bounds.min.z	1	4	992	-1	0	0
+L	Fog_Of_War	xxx_deprecated_cleared_bounds.max.x	1	4	996	-1	0	0
+L	Fog_Of_War	xxx_deprecated_cleared_bounds.max.y	1	4	1000	-1	0	0
+L	Fog_Of_War	xxx_deprecated_cleared_bounds.max.z	1	4	1004	-1	0	0
+L	Fog_Of_War	xxx_deprecated_primary_scale	1	4	1008	-1	0	0
+L	Fog_Of_War	xxx_deprecated_secondary_scale	1	4	1012	-1	0	0
+L	Fog_Of_War	xxx_deprecated_intensity	1	4	1016	-1	0	0
+L	Fog_Of_War	xxx_deprecated_primary_speed	1	4	1020	-1	0	0
+L	Fog_Of_War	xxx_deprecated_secondary_speed	1	4	1024	-1	0	0
+L	Fog_Of_War	regions	8	40	1032	7	32	-1
+L	Fog_Of_War	secondary_clear_position.x	1	4	1072	-1	0	0
+L	Fog_Of_War	secondary_clear_position.y	1	4	1076	-1	0	0
+L	Fog_Of_War	secondary_clear_alpha	1	4	1080	-1	0	0
+L	Fog_Of_War	secondary_clear_prev_alpha	1	4	1084	-1	0	0
+L	Fog_Of_War_Clear	radius	1	4	816	-1	0	0
+L	Fog_Of_War_Clear	clear_neighboring_screen	11	1	820	-1	0	0
+L	Fog_Of_War_Clear	cleared_on_load	2	1	821	-1	0	0
+L	Fog_Of_War_Clear	manually_cleared	2	1	822	-1	0	0
+L	Fog_Of_War_Clear	xxx_deprecated_manual_clear_time	1	8	824	-1	0	0
+L	Fog_Of_War_Clear	manual_clear_duration	1	4	832	-1	0	0
+L	Fog_Of_War_Clear	manually_cleared_t	1	4	836	-1	0	0
+L	Fog_Of_War_Z	ascent	1	4	816	-1	0	0
+L	Fog_Of_War_Z	descent	1	4	820	-1	0	0
+L	Fog_Of_War_Z	horizontal_expansion	1	4	824	-1	0	0
+L	Fog_Volume	edge_falloff_type	11	1	816	-1	0	0
+L	Fog_Volume	edge_falloff_thickness	1	4	820	-1	0	0
+L	Fog_Volume	albedo.x	1	4	824	-1	0	0
+L	Fog_Volume	albedo.y	1	4	828	-1	0	0
+L	Fog_Volume	albedo.z	1	4	832	-1	0	0
+L	Fog_Volume	albedo_scale	1	4	836	-1	0	0
+L	Fog_Volume	extinction	1	4	840	-1	0	0
+L	Fog_Volume	emissive.x	1	4	844	-1	0	0
+L	Fog_Volume	emissive.y	1	4	848	-1	0	0
+L	Fog_Volume	emissive.z	1	4	852	-1	0	0
+L	Fog_Volume	emissive_lux	1	4	856	-1	0	0
+L	Fog_Volume	phase_parameter	1	4	860	-1	0	0
+L	Fog_Volume	fade_overhang_offset_z	1	4	864	-1	0	0
+L	Fog_Volume	props.box_extents.x	1	4	868	-1	0	0
+L	Fog_Volume	props.box_extents.y	1	4	872	-1	0	0
+L	Fog_Volume	props.box_extents.z	1	4	876	-1	0	0
+L	Fog_Volume	props.frame_thickness	1	4	880	-1	0	0
+L	Fog_Volume	props.segment_length_on	1	4	884	-1	0	0
+L	Fog_Volume	props.segment_length_off	1	4	888	-1	0	0
+L	Fog_Volume	props.inner_length	1	4	892	-1	0	0
+L	Fog_Volume	props._reserved	1	4	896	-1	0	0
+L	Freezer	color_frozen.x	1	4	816	-1	0	0
+L	Freezer	color_frozen.y	1	4	820	-1	0	0
+L	Freezer	color_frozen.z	1	4	824	-1	0	0
+L	Freezer	color_frozen.w	1	4	828	-1	0	0
+L	Freezer	color_unfrozen.x	1	4	832	-1	0	0
+L	Freezer	color_unfrozen.y	1	4	836	-1	0	0
+L	Freezer	color_unfrozen.z	1	4	840	-1	0	0
+L	Freezer	color_unfrozen.w	1	4	844	-1	0	0
+L	Freezer	unfrozen	2	1	848	-1	0	0
+L	Freezer	fast_unfreeze	2	1	849	-1	0	0
+L	Freezer	unlock_is_or_gate	2	1	850	-1	0	0
+L	Freezer	unlocked_by_id	18	4	852	-1	0	0
+L	Freezer	unlocked_by_id2	18	4	856	-1	0	0
+L	Freezer	unlocked_by_id3	18	4	860	-1	0	0
+L	Freezer	unlocked_by_id4	18	4	864	-1	0	0
+L	Freezer	partial_solve_count	0	4	868	-1	0	0
+L	Freezer	disappear_to_nothing	2	1	872	-1	0	0
+L	Freezer	judge_unlock_level	0	1	873	-1	0	0
+L	Freezer	hide_requirements	2	1	874	-1	0	0
+L	Freezer	dont_save_in_campaign_state	2	1	875	-1	0	0
+L	Friendly_Dragon	breadcrumbs_are_active	2	1	816	-1	0	0
+L	Friendly_Dragon	sent_inactive	2	1	817	-1	0	0
+L	Friendly_Dragon	action_type	11	1	818	-1	0	0
+L	Friendly_Dragon	beam_color	11	8	824	-1	0	0
+L	Friendly_Dragon	following_id	18	4	832	-1	0	0
+L	Friendly_Dragon	transmute_spawner_source_id	18	4	836	-1	0	0
+L	Friendly_Dragon	num_gem_takes_spoken_for	0	2	840	-1	0	0
+L	Friendly_Dragon	contextual_bark_index	0	1	842	-1	0	0
+L	Friendly_Dragon	animation_state.time_to_next_fidget	1	4	848	-1	0	0
+L	Friendly_Dragon	animation_state.animation_state.entity	4	8	856	-1	0	0
+L	Friendly_Dragon	animation_state.animation_state.node_index	0	8	864	-1	0	0
+L	Friendly_Dragon	animation_state.animation_state.animation_names	4	8	872	-1	0	0
+L	Friendly_Dragon	animation_state.animation_state.waiting_on_arc	4	8	880	-1	0	0
+L	Friendly_Dragon	animation_state.animation_state.switched_to_first_node	2	1	888	-1	0	0
+L	Friendly_Dragon	animation_state.animation_state.sent_decel_message	2	1	889	-1	0	0
+L	Friendly_Dragon	animation_state.animation_state.node_name	3	16	896	-1	0	0
+L	Friendly_Dragon	animation_state.sent_going_far	2	1	912	-1	0	0
+L	Friendly_Dragon	animation_state.sent_decel_message	2	1	913	-1	0	0
+L	Friendly_Dragon	beam_a.color	11	8	920	-1	0	0
+L	Friendly_Dragon	beam_a.direction.x	1	4	928	-1	0	0
+L	Friendly_Dragon	beam_a.direction.y	1	4	932	-1	0	0
+L	Friendly_Dragon	beam_a.direction.z	1	4	936	-1	0	0
+L	Friendly_Dragon	beam_a.powered	2	1	940	-1	0	0
+L	Friendly_Dragon	beam_a.power_changed	2	1	941	-1	0	0
+L	Friendly_Dragon	beam_a.on_t	1	4	944	-1	0	0
+L	Friendly_Dragon	beam_a.on_t_plus_extra	1	4	948	-1	0	0
+L	Friendly_Dragon	beam_a.originating_entity	4	8	952	-1	0	0
+L	Friendly_Dragon	beam_a.activity_t	1	4	960	-1	0	0
+L	Friendly_Dragon	beam_a.use_t	1	4	964	-1	0	0
+L	Friendly_Dragon	beam_a.use_t_target	1	4	968	-1	0	0
+L	Friendly_Dragon	beam_a.use_direction	1	4	972	-1	0	0
+L	Friendly_Dragon	beam_a.position_samples	8	40	976	7	32	-1
+L	Friendly_Dragon	beam_a.dragon_segments	8	40	1016	7	36	-1
+L	Friendly_Dragon	beam_a.nudged_position.x	1	4	1056	-1	0	0
+L	Friendly_Dragon	beam_a.nudged_position.y	1	4	1060	-1	0	0
+L	Friendly_Dragon	beam_a.nudged_position.z	1	4	1064	-1	0	0
+L	Friendly_Dragon	beam_a.nudged_orientation.x	1	4	1068	-1	0	0
+L	Friendly_Dragon	beam_a.nudged_orientation.y	1	4	1072	-1	0	0
+L	Friendly_Dragon	beam_a.nudged_orientation.z	1	4	1076	-1	0	0
+L	Friendly_Dragon	beam_a.nudged_orientation.w	1	4	1080	-1	0	0
+L	Friendly_Dragon	beam_a.visual_beam_segments	8	40	1088	7	120	-1
+L	Friendly_Dragon	beam_a.total_length	1	4	1128	-1	0	0
+L	Friendly_Dragon	beam_a.inside_terrain_base_color_factor_override	1	4	1132	-1	0	0
+L	Friendly_Dragon	beam_a.inside_terrain_ring_density_factor_override	1	4	1136	-1	0	0
+L	Friendly_Dragon	beam_a.result.entities_hit	8	40	1144	7	32	-1
+L	Friendly_Dragon	beam_a.result.num_steps	0	4	1184	-1	0	0
+L	Friendly_Dragon	beam_a.result.first_valid_position.x	1	4	1188	-1	0	0
+L	Friendly_Dragon	beam_a.result.first_valid_position.y	1	4	1192	-1	0	0
+L	Friendly_Dragon	beam_a.result.first_valid_position.z	1	4	1196	-1	0	0
+L	Friendly_Dragon	beam_a.result.last_valid_position.x	1	4	1200	-1	0	0
+L	Friendly_Dragon	beam_a.result.last_valid_position.y	1	4	1204	-1	0	0
+L	Friendly_Dragon	beam_a.result.last_valid_position.z	1	4	1208	-1	0	0
+L	Friendly_Dragon	beam_a.result.outgoing_direction.x	1	4	1212	-1	0	0
+L	Friendly_Dragon	beam_a.result.outgoing_direction.y	1	4	1216	-1	0	0
+L	Friendly_Dragon	beam_a.result.outgoing_direction.z	1	4	1220	-1	0	0
+L	Friendly_Dragon	beam_a.result.hit_egg	4	8	1224	-1	0	0
+L	Friendly_Dragon	beam_a.result.ended_due_to_out_of_bounds	2	1	1232	-1	0	0
+L	Friendly_Dragon	beam_b.color	11	8	1240	-1	0	0
+L	Friendly_Dragon	beam_b.direction.x	1	4	1248	-1	0	0
+L	Friendly_Dragon	beam_b.direction.y	1	4	1252	-1	0	0
+L	Friendly_Dragon	beam_b.direction.z	1	4	1256	-1	0	0
+L	Friendly_Dragon	beam_b.powered	2	1	1260	-1	0	0
+L	Friendly_Dragon	beam_b.power_changed	2	1	1261	-1	0	0
+L	Friendly_Dragon	beam_b.on_t	1	4	1264	-1	0	0
+L	Friendly_Dragon	beam_b.on_t_plus_extra	1	4	1268	-1	0	0
+L	Friendly_Dragon	beam_b.originating_entity	4	8	1272	-1	0	0
+L	Friendly_Dragon	beam_b.activity_t	1	4	1280	-1	0	0
+L	Friendly_Dragon	beam_b.use_t	1	4	1284	-1	0	0
+L	Friendly_Dragon	beam_b.use_t_target	1	4	1288	-1	0	0
+L	Friendly_Dragon	beam_b.use_direction	1	4	1292	-1	0	0
+L	Friendly_Dragon	beam_b.position_samples	8	40	1296	7	32	-1
+L	Friendly_Dragon	beam_b.dragon_segments	8	40	1336	7	36	-1
+L	Friendly_Dragon	beam_b.nudged_position.x	1	4	1376	-1	0	0
+L	Friendly_Dragon	beam_b.nudged_position.y	1	4	1380	-1	0	0
+L	Friendly_Dragon	beam_b.nudged_position.z	1	4	1384	-1	0	0
+L	Friendly_Dragon	beam_b.nudged_orientation.x	1	4	1388	-1	0	0
+L	Friendly_Dragon	beam_b.nudged_orientation.y	1	4	1392	-1	0	0
+L	Friendly_Dragon	beam_b.nudged_orientation.z	1	4	1396	-1	0	0
+L	Friendly_Dragon	beam_b.nudged_orientation.w	1	4	1400	-1	0	0
+L	Friendly_Dragon	beam_b.visual_beam_segments	8	40	1408	7	120	-1
+L	Friendly_Dragon	beam_b.total_length	1	4	1448	-1	0	0
+L	Friendly_Dragon	beam_b.inside_terrain_base_color_factor_override	1	4	1452	-1	0	0
+L	Friendly_Dragon	beam_b.inside_terrain_ring_density_factor_override	1	4	1456	-1	0	0
+L	Friendly_Dragon	beam_b.result.entities_hit	8	40	1464	7	32	-1
+L	Friendly_Dragon	beam_b.result.num_steps	0	4	1504	-1	0	0
+L	Friendly_Dragon	beam_b.result.first_valid_position.x	1	4	1508	-1	0	0
+L	Friendly_Dragon	beam_b.result.first_valid_position.y	1	4	1512	-1	0	0
+L	Friendly_Dragon	beam_b.result.first_valid_position.z	1	4	1516	-1	0	0
+L	Friendly_Dragon	beam_b.result.last_valid_position.x	1	4	1520	-1	0	0
+L	Friendly_Dragon	beam_b.result.last_valid_position.y	1	4	1524	-1	0	0
+L	Friendly_Dragon	beam_b.result.last_valid_position.z	1	4	1528	-1	0	0
+L	Friendly_Dragon	beam_b.result.outgoing_direction.x	1	4	1532	-1	0	0
+L	Friendly_Dragon	beam_b.result.outgoing_direction.y	1	4	1536	-1	0	0
+L	Friendly_Dragon	beam_b.result.outgoing_direction.z	1	4	1540	-1	0	0
+L	Friendly_Dragon	beam_b.result.hit_egg	4	8	1544	-1	0	0
+L	Friendly_Dragon	beam_b.result.ended_due_to_out_of_bounds	2	1	1552	-1	0	0
+L	Friendly_Dragon	beam_c.color	11	8	1560	-1	0	0
+L	Friendly_Dragon	beam_c.direction.x	1	4	1568	-1	0	0
+L	Friendly_Dragon	beam_c.direction.y	1	4	1572	-1	0	0
+L	Friendly_Dragon	beam_c.direction.z	1	4	1576	-1	0	0
+L	Friendly_Dragon	beam_c.powered	2	1	1580	-1	0	0
+L	Friendly_Dragon	beam_c.power_changed	2	1	1581	-1	0	0
+L	Friendly_Dragon	beam_c.on_t	1	4	1584	-1	0	0
+L	Friendly_Dragon	beam_c.on_t_plus_extra	1	4	1588	-1	0	0
+L	Friendly_Dragon	beam_c.originating_entity	4	8	1592	-1	0	0
+L	Friendly_Dragon	beam_c.activity_t	1	4	1600	-1	0	0
+L	Friendly_Dragon	beam_c.use_t	1	4	1604	-1	0	0
+L	Friendly_Dragon	beam_c.use_t_target	1	4	1608	-1	0	0
+L	Friendly_Dragon	beam_c.use_direction	1	4	1612	-1	0	0
+L	Friendly_Dragon	beam_c.position_samples	8	40	1616	7	32	-1
+L	Friendly_Dragon	beam_c.dragon_segments	8	40	1656	7	36	-1
+L	Friendly_Dragon	beam_c.nudged_position.x	1	4	1696	-1	0	0
+L	Friendly_Dragon	beam_c.nudged_position.y	1	4	1700	-1	0	0
+L	Friendly_Dragon	beam_c.nudged_position.z	1	4	1704	-1	0	0
+L	Friendly_Dragon	beam_c.nudged_orientation.x	1	4	1708	-1	0	0
+L	Friendly_Dragon	beam_c.nudged_orientation.y	1	4	1712	-1	0	0
+L	Friendly_Dragon	beam_c.nudged_orientation.z	1	4	1716	-1	0	0
+L	Friendly_Dragon	beam_c.nudged_orientation.w	1	4	1720	-1	0	0
+L	Friendly_Dragon	beam_c.visual_beam_segments	8	40	1728	7	120	-1
+L	Friendly_Dragon	beam_c.total_length	1	4	1768	-1	0	0
+L	Friendly_Dragon	beam_c.inside_terrain_base_color_factor_override	1	4	1772	-1	0	0
+L	Friendly_Dragon	beam_c.inside_terrain_ring_density_factor_override	1	4	1776	-1	0	0
+L	Friendly_Dragon	beam_c.result.entities_hit	8	40	1784	7	32	-1
+L	Friendly_Dragon	beam_c.result.num_steps	0	4	1824	-1	0	0
+L	Friendly_Dragon	beam_c.result.first_valid_position.x	1	4	1828	-1	0	0
+L	Friendly_Dragon	beam_c.result.first_valid_position.y	1	4	1832	-1	0	0
+L	Friendly_Dragon	beam_c.result.first_valid_position.z	1	4	1836	-1	0	0
+L	Friendly_Dragon	beam_c.result.last_valid_position.x	1	4	1840	-1	0	0
+L	Friendly_Dragon	beam_c.result.last_valid_position.y	1	4	1844	-1	0	0
+L	Friendly_Dragon	beam_c.result.last_valid_position.z	1	4	1848	-1	0	0
+L	Friendly_Dragon	beam_c.result.outgoing_direction.x	1	4	1852	-1	0	0
+L	Friendly_Dragon	beam_c.result.outgoing_direction.y	1	4	1856	-1	0	0
+L	Friendly_Dragon	beam_c.result.outgoing_direction.z	1	4	1860	-1	0	0
+L	Friendly_Dragon	beam_c.result.hit_egg	4	8	1864	-1	0	0
+L	Friendly_Dragon	beam_c.result.ended_due_to_out_of_bounds	2	1	1872	-1	0	0
+L	Friendly_Dragon	beam_d.color	11	8	1880	-1	0	0
+L	Friendly_Dragon	beam_d.direction.x	1	4	1888	-1	0	0
+L	Friendly_Dragon	beam_d.direction.y	1	4	1892	-1	0	0
+L	Friendly_Dragon	beam_d.direction.z	1	4	1896	-1	0	0
+L	Friendly_Dragon	beam_d.powered	2	1	1900	-1	0	0
+L	Friendly_Dragon	beam_d.power_changed	2	1	1901	-1	0	0
+L	Friendly_Dragon	beam_d.on_t	1	4	1904	-1	0	0
+L	Friendly_Dragon	beam_d.on_t_plus_extra	1	4	1908	-1	0	0
+L	Friendly_Dragon	beam_d.originating_entity	4	8	1912	-1	0	0
+L	Friendly_Dragon	beam_d.activity_t	1	4	1920	-1	0	0
+L	Friendly_Dragon	beam_d.use_t	1	4	1924	-1	0	0
+L	Friendly_Dragon	beam_d.use_t_target	1	4	1928	-1	0	0
+L	Friendly_Dragon	beam_d.use_direction	1	4	1932	-1	0	0
+L	Friendly_Dragon	beam_d.position_samples	8	40	1936	7	32	-1
+L	Friendly_Dragon	beam_d.dragon_segments	8	40	1976	7	36	-1
+L	Friendly_Dragon	beam_d.nudged_position.x	1	4	2016	-1	0	0
+L	Friendly_Dragon	beam_d.nudged_position.y	1	4	2020	-1	0	0
+L	Friendly_Dragon	beam_d.nudged_position.z	1	4	2024	-1	0	0
+L	Friendly_Dragon	beam_d.nudged_orientation.x	1	4	2028	-1	0	0
+L	Friendly_Dragon	beam_d.nudged_orientation.y	1	4	2032	-1	0	0
+L	Friendly_Dragon	beam_d.nudged_orientation.z	1	4	2036	-1	0	0
+L	Friendly_Dragon	beam_d.nudged_orientation.w	1	4	2040	-1	0	0
+L	Friendly_Dragon	beam_d.visual_beam_segments	8	40	2048	7	120	-1
+L	Friendly_Dragon	beam_d.total_length	1	4	2088	-1	0	0
+L	Friendly_Dragon	beam_d.inside_terrain_base_color_factor_override	1	4	2092	-1	0	0
+L	Friendly_Dragon	beam_d.inside_terrain_ring_density_factor_override	1	4	2096	-1	0	0
+L	Friendly_Dragon	beam_d.result.entities_hit	8	40	2104	7	32	-1
+L	Friendly_Dragon	beam_d.result.num_steps	0	4	2144	-1	0	0
+L	Friendly_Dragon	beam_d.result.first_valid_position.x	1	4	2148	-1	0	0
+L	Friendly_Dragon	beam_d.result.first_valid_position.y	1	4	2152	-1	0	0
+L	Friendly_Dragon	beam_d.result.first_valid_position.z	1	4	2156	-1	0	0
+L	Friendly_Dragon	beam_d.result.last_valid_position.x	1	4	2160	-1	0	0
+L	Friendly_Dragon	beam_d.result.last_valid_position.y	1	4	2164	-1	0	0
+L	Friendly_Dragon	beam_d.result.last_valid_position.z	1	4	2168	-1	0	0
+L	Friendly_Dragon	beam_d.result.outgoing_direction.x	1	4	2172	-1	0	0
+L	Friendly_Dragon	beam_d.result.outgoing_direction.y	1	4	2176	-1	0	0
+L	Friendly_Dragon	beam_d.result.outgoing_direction.z	1	4	2180	-1	0	0
+L	Friendly_Dragon	beam_d.result.hit_egg	4	8	2184	-1	0	0
+L	Friendly_Dragon	beam_d.result.ended_due_to_out_of_bounds	2	1	2192	-1	0	0
+L	Gate	flavor	0	8	816	-1	0	0
+L	Gate	open	2	1	824	-1	0	0
+L	Gate	is_monster_gate	2	1	825	-1	0	0
+L	Gate	silent	2	1	826	-1	0	0
+L	Gate	notted	2	1	827	-1	0	0
+L	Gate	sideways	2	1	828	-1	0	0
+L	Gate	negate_direction	2	1	829	-1	0	0
+L	Gate	XXX_deprecated_anchor_position.x	1	4	832	-1	0	0
+L	Gate	XXX_deprecated_anchor_position.y	1	4	836	-1	0	0
+L	Gate	XXX_deprecated_anchor_position.z	1	4	840	-1	0	0
+L	Gate	XXX_deprecated_desired_open	2	1	844	-1	0	0
+L	Gate	force_field_color.x	1	4	848	-1	0	0
+L	Gate	force_field_color.y	1	4	852	-1	0	0
+L	Gate	force_field_color.z	1	4	856	-1	0	0
+L	Gate	force_field_color.w	1	4	860	-1	0	0
+L	Gate	force_field_brightness	1	4	864	-1	0	0
+L	Gate	height	1	4	868	-1	0	0
+L	Gate	XXX_Deprecated_force_field_material_id	0	4	872	-1	0	0
+L	Gate	open_t	1	4	876	-1	0	0
+L	Gate	room_index	0	4	880	-1	0	0
+L	Gate	open_particles	8	40	888	18	4	-1
+L	Gate	closed_particles	8	40	928	18	4	-1
+L	Gate	adjacent_gates	11	1	968	-1	0	0
+L	Gate	ocean	4	8	976	-1	0	0
+L	Gate	force_field_color_output.x	1	4	984	-1	0	0
+L	Gate	force_field_color_output.y	1	4	988	-1	0	0
+L	Gate	force_field_color_output.z	1	4	992	-1	0	0
+L	Gate	force_field_color_output.w	1	4	996	-1	0	0
+L	Gem	sink_depth	1	4	816	-1	0	0
+L	Gem	dirtiness	11	1	820	-1	0	0
+L	Gem	power_flags	11	1	821	-1	0	0
+L	Gem	on_t	1	4	824	-1	0	0
+L	Gem	room_on_t	1	4	828	-1	0	0
+L	Gem	lift_t	1	4	832	-1	0	0
+L	Gem	attached_to_entity_id	18	4	836	-1	0	0
+L	Gem	created_t	1	4	840	-1	0	0
+L	Gem	created_t_target	1	4	844	-1	0	0
+L	Gem	placed_t	1	4	848	-1	0	0
+L	Gem	placed_t_target	1	4	852	-1	0	0
+L	Gem	inventory_index	0	4	856	-1	0	0
+L	Gem	ready_to_take_t_target	1	4	860	-1	0	0
+L	Gem	sunk_in_water_t	1	4	864	-1	0	0
+L	Gem	sunk_in_water_t_target	1	4	868	-1	0	0
+L	Gem	last_pos_ready_to_take.x	1	4	872	-1	0	0
+L	Gem	last_pos_ready_to_take.y	1	4	876	-1	0	0
+L	Gem	last_pos_ready_to_take.z	1	4	880	-1	0	0
+L	Gem	ready_to_take_t	1	4	884	-1	0	0
+L	Gem	power_spin_theta	1	4	888	-1	0	0
+L	Gem	going_into_inventory_t	1	4	892	-1	0	0
+L	Gem	going_out_of_inventory_t	1	4	896	-1	0	0
+L	Gem	gii_start_position.x	1	4	900	-1	0	0
+L	Gem	gii_start_position.y	1	4	904	-1	0	0
+L	Gem	gii_start_position.z	1	4	908	-1	0	0
+L	Gem	gii_start_orientation.x	1	4	912	-1	0	0
+L	Gem	gii_start_orientation.y	1	4	916	-1	0	0
+L	Gem	gii_start_orientation.z	1	4	920	-1	0	0
+L	Gem	gii_start_orientation.w	1	4	924	-1	0	0
+L	Gem	gii_start_scale.x	1	4	928	-1	0	0
+L	Gem	gii_start_scale.y	1	4	932	-1	0	0
+L	Gem	gii_start_scale.z	1	4	936	-1	0	0
+L	Gem	goi_start_position.x	1	4	940	-1	0	0
+L	Gem	goi_start_position.y	1	4	944	-1	0	0
+L	Gem	goi_start_position.z	1	4	948	-1	0	0
+L	Gem	goi_start_orientation.x	1	4	952	-1	0	0
+L	Gem	goi_start_orientation.y	1	4	956	-1	0	0
+L	Gem	goi_start_orientation.z	1	4	960	-1	0	0
+L	Gem	goi_start_orientation.w	1	4	964	-1	0	0
+L	Gem	goi_start_scale.x	1	4	968	-1	0	0
+L	Gem	goi_start_scale.y	1	4	972	-1	0	0
+L	Gem	goi_start_scale.z	1	4	976	-1	0	0
+L	Gem	goi_apex_at_drop_time.x	1	4	980	-1	0	0
+L	Gem	goi_apex_at_drop_time.y	1	4	984	-1	0	0
+L	Gem	goi_apex_at_drop_time.z	1	4	988	-1	0	0
+L	Gem	room_powered	2	1	992	-1	0	0
+L	Gem	was_powering_slot	2	1	993	-1	0	0
+L	Gem	merge_fail_t	1	4	996	-1	0	0
+L	Gem_Slot	flags	11	4	816	-1	0	0
+L	Gem_Slot	on_t	1	4	820	-1	0	0
+L	Gem_Slot	room_on_t	1	4	824	-1	0	0
+L	Gem_Slot	room_powered	2	1	828	-1	0	0
+L	Global_Effects_Settings	transmute_guy_lifetime	1	4	816	-1	0	0
+L	Global_Effects_Settings	transmute_from_guy_lifetime	1	4	820	-1	0	0
+L	Global_Effects_Settings	transmute_guy_size_curve.min	1	4	824	-1	0	0
+L	Global_Effects_Settings	transmute_guy_size_curve.max	1	4	828	-1	0	0
+L	Global_Effects_Settings	transmute_guy_size_curve.keyframes	8	16	832	7	8	-1
+L	Global_Effects_Settings	transmute_guy_size_curve.interpolation_type	0	4	848	-1	0	0
+L	Global_Effects_Settings	transmute_guy_emissive_curve.min	1	4	856	-1	0	0
+L	Global_Effects_Settings	transmute_guy_emissive_curve.max	1	4	860	-1	0	0
+L	Global_Effects_Settings	transmute_guy_emissive_curve.keyframes	8	16	864	7	8	-1
+L	Global_Effects_Settings	transmute_guy_emissive_curve.interpolation_type	0	4	880	-1	0	0
+L	Global_Effects_Settings	transmute_from_guy_size_curve.min	1	4	888	-1	0	0
+L	Global_Effects_Settings	transmute_from_guy_size_curve.max	1	4	892	-1	0	0
+L	Global_Effects_Settings	transmute_from_guy_size_curve.keyframes	8	16	896	7	8	-1
+L	Global_Effects_Settings	transmute_from_guy_size_curve.interpolation_type	0	4	912	-1	0	0
+L	Global_Effects_Settings	transmute_from_guy_emissive_curve.min	1	4	920	-1	0	0
+L	Global_Effects_Settings	transmute_from_guy_emissive_curve.max	1	4	924	-1	0	0
+L	Global_Effects_Settings	transmute_from_guy_emissive_curve.keyframes	8	16	928	7	8	-1
+L	Global_Effects_Settings	transmute_from_guy_emissive_curve.interpolation_type	0	4	944	-1	0	0
+L	Global_Effects_Settings	transmute_guy_rock_out_lifetime	1	4	952	-1	0	0
+L	Global_Effects_Settings	transmute_guy_rock_out_size_curve.min	1	4	960	-1	0	0
+L	Global_Effects_Settings	transmute_guy_rock_out_size_curve.max	1	4	964	-1	0	0
+L	Global_Effects_Settings	transmute_guy_rock_out_size_curve.keyframes	8	16	968	7	8	-1
+L	Global_Effects_Settings	transmute_guy_rock_out_size_curve.interpolation_type	0	4	984	-1	0	0
+L	Global_Effects_Settings	transmute_guy_rock_out_emissive_curve.min	1	4	992	-1	0	0
+L	Global_Effects_Settings	transmute_guy_rock_out_emissive_curve.max	1	4	996	-1	0	0
+L	Global_Effects_Settings	transmute_guy_rock_out_emissive_curve.keyframes	8	16	1000	7	8	-1
+L	Global_Effects_Settings	transmute_guy_rock_out_emissive_curve.interpolation_type	0	4	1016	-1	0	0
+L	Global_Effects_Settings	transmute_outgoing_lifetime	1	4	1024	-1	0	0
+L	Global_Effects_Settings	transmute_incoming_lifetime	1	4	1028	-1	0	0
+L	Global_Effects_Settings	transmute_outgoing_size_curve.min	1	4	1032	-1	0	0
+L	Global_Effects_Settings	transmute_outgoing_size_curve.max	1	4	1036	-1	0	0
+L	Global_Effects_Settings	transmute_outgoing_size_curve.keyframes	8	16	1040	7	8	-1
+L	Global_Effects_Settings	transmute_outgoing_size_curve.interpolation_type	0	4	1056	-1	0	0
+L	Global_Effects_Settings	transmute_outgoing_emissive_curve.min	1	4	1064	-1	0	0
+L	Global_Effects_Settings	transmute_outgoing_emissive_curve.max	1	4	1068	-1	0	0
+L	Global_Effects_Settings	transmute_outgoing_emissive_curve.keyframes	8	16	1072	7	8	-1
+L	Global_Effects_Settings	transmute_outgoing_emissive_curve.interpolation_type	0	4	1088	-1	0	0
+L	Global_Effects_Settings	transmute_incoming_size_curve.min	1	4	1096	-1	0	0
+L	Global_Effects_Settings	transmute_incoming_size_curve.max	1	4	1100	-1	0	0
+L	Global_Effects_Settings	transmute_incoming_size_curve.keyframes	8	16	1104	7	8	-1
+L	Global_Effects_Settings	transmute_incoming_size_curve.interpolation_type	0	4	1120	-1	0	0
+L	Global_Effects_Settings	transmute_incoming_emissive_curve.min	1	4	1128	-1	0	0
+L	Global_Effects_Settings	transmute_incoming_emissive_curve.max	1	4	1132	-1	0	0
+L	Global_Effects_Settings	transmute_incoming_emissive_curve.keyframes	8	16	1136	7	8	-1
+L	Global_Effects_Settings	transmute_incoming_emissive_curve.interpolation_type	0	4	1152	-1	0	0
+L	Global_Effects_Settings	dust_spawn_time	1	4	1160	-1	0	0
+L	Global_Effects_Settings	gate_closed_emissive	1	4	1164	-1	0	0
+L	Global_Effects_Settings	breath_point_light_color_a.x	1	4	1168	-1	0	0
+L	Global_Effects_Settings	breath_point_light_color_a.y	1	4	1172	-1	0	0
+L	Global_Effects_Settings	breath_point_light_color_a.z	1	4	1176	-1	0	0
+L	Global_Effects_Settings	breath_point_light_color_b.x	1	4	1180	-1	0	0
+L	Global_Effects_Settings	breath_point_light_color_b.y	1	4	1184	-1	0	0
+L	Global_Effects_Settings	breath_point_light_color_b.z	1	4	1188	-1	0	0
+L	Global_Effects_Settings	breath_point_light_outer_radius	1	4	1192	-1	0	0
+L	Global_Effects_Settings	breath_point_light_brightness	1	4	1196	-1	0	0
+L	Global_Effects_Settings	breath_point_light_tube_radius	1	4	1200	-1	0	0
+L	Global_Effects_Settings	breath_point_light_glare_reduction	1	4	1204	-1	0	0
+L	Global_Effects_Settings	breath_point_light_relative_to_ec	2	1	1208	-1	0	0
+L	Global_Effects_Settings	breath_point_light_fade_in_seconds	1	4	1212	-1	0	0
+L	Global_Effects_Settings	breath_point_light_fade_out_seconds	1	4	1216	-1	0	0
+L	Global_Effects_Settings	breath_point_light_pulse_frequency	1	4	1220	-1	0	0
+L	Global_Effects_Settings	breath_point_light_noise_frequency	1	4	1224	-1	0	0
+L	Global_Effects_Settings	breath_point_light_noise_weight	1	4	1228	-1	0	0
+L	Glyph_Radical	corner.x	1	4	816	-1	0	0
+L	Glyph_Radical	corner.y	1	4	820	-1	0	0
+L	Glyph_Radical	extents.x	1	4	824	-1	0	0
+L	Glyph_Radical	extents.y	1	4	828	-1	0	0
+L	Group	transform_group	2	1	816	-1	0	0
+L	Group	locked	2	1	817	-1	0	0
+L	Group	delete_on_undo	2	1	818	-1	0	0
+L	Group	spawner_morph	2	1	819	-1	0	0
+L	Group	controls_particles	2	1	820	-1	0	0
+L	Group	particle_rest_time	1	4	824	-1	0	0
+L	Group	is_existence_group	2	1	828	-1	0	0
+L	Group	clone_existence	2	1	829	-1	0	0
+L	Group	exists_by_default	2	1	830	-1	0	0
+L	Group	skip_fade_animations	2	1	831	-1	0	0
+L	Group	show_in_editor	2	1	832	-1	0	0
+L	Group	is_prelude_group	2	1	833	-1	0	0
+L	Group	exists	2	1	834	-1	0	0
+L	Group	unexist_this_id	18	4	836	-1	0	0
+L	Group	unexist_this_id2	18	4	840	-1	0	0
+L	Group	unexist_this_id3	18	4	844	-1	0	0
+L	Group	demo_existence	11	1	848	-1	0	0
+L	Group	bind_to_layer	11	1	849	-1	0	0
+L	Group	particle_rest_elapsed	1	4	852	-1	0	0
+L	Group	elements	8	40	856	18	4	-1
+L	Group	elements_updated	2	1	896	-1	0	0
+L	Group	cached_exists_status	2	1	897	-1	0	0
+L	Group	existence_group_elements_relative_positions.count	0	8	904	-1	0	0
+L	Group	existence_group_elements_relative_positions.allocated	0	8	912	-1	0	0
+L	Group	existence_group_elements_relative_positions.slots_filled	0	8	920	-1	0	0
+L	Group	existence_group_elements_relative_positions.entries	8	16	944	7	40	-1
+L	Group	cloned_prototypes	8	40	960	4	8	-1
+L	Group	delete_after_fade	2	1	1000	-1	0	0
+L	Guy	velocity.x	1	4	816	-1	0	0
+L	Guy	velocity.y	1	4	820	-1	0	0
+L	Guy	velocity.z	1	4	824	-1	0	0
+L	Guy	XXX_deprecated_treasures_in_inventory	0	4	828	-1	0	0
+L	Guy	skill_flags	11	4	832	-1	0	0
+L	Guy	inventory_flags	11	4	836	-1	0	0
+L	Guy	pre_move_position.x	1	4	840	-1	0	0
+L	Guy	pre_move_position.y	1	4	844	-1	0	0
+L	Guy	pre_move_position.z	1	4	848	-1	0	0
+L	Guy	gemsuit_blocked_theta_target	1	4	852	-1	0	0
+L	Guy	dead_t	1	4	856	-1	0	0
+L	Guy	turn_order	0	4	860	-1	0	0
+L	Guy	turn_order_id	18	4	864	-1	0	0
+L	Guy	silhouette_intensity	1	4	868	-1	0	0
+L	Guy	initial_bark	3	16	872	-1	0	0
+L	Guy	initial_bark_delay	1	4	888	-1	0	0
+L	Guy	initial_bark_countdown	1	4	892	-1	0	0
+L	Guy	win_bark	3	16	896	-1	0	0
+L	Guy	one_time_bark_flags	11	8	912	-1	0	0
+L	Guy	transmute_spawner_source_id	18	4	920	-1	0	0
+L	Guy	colors_struct.active_counts	8	10	928	0	1	10
+L	Guy	colors_struct.active_ts	8	40	940	1	4	10
+L	Guy	colors_struct.t_sum	1	4	980	-1	0	0
+L	Guy	colors_struct.endpoint_info	8	456	984	7	76	6
+L	Guy	colors_struct.num_endpoint_info	0	8	1440	-1	0	0
+L	Guy	colors_struct.active_beam_ids	8	40	1448	18	4	-1
+L	Guy	animation_state.time_to_next_fidget	1	4	1488	-1	0	0
+L	Guy	animation_state.animation_state.entity	4	8	1496	-1	0	0
+L	Guy	animation_state.animation_state.node_index	0	8	1504	-1	0	0
+L	Guy	animation_state.animation_state.animation_names	4	8	1512	-1	0	0
+L	Guy	animation_state.animation_state.waiting_on_arc	4	8	1520	-1	0	0
+L	Guy	animation_state.animation_state.switched_to_first_node	2	1	1528	-1	0	0
+L	Guy	animation_state.animation_state.sent_decel_message	2	1	1529	-1	0	0
+L	Guy	animation_state.animation_state.node_name	3	16	1536	-1	0	0
+L	Guy	animation_state.sent_going_far	2	1	1552	-1	0	0
+L	Guy	animation_state.sent_decel_message	2	1	1553	-1	0	0
+L	Guy	protected_fade_t	1	4	1560	-1	0	0
+L	Guy	smash_fade_t	1	4	1564	-1	0	0
+L	Guy	unlock_fade_t	1	4	1568	-1	0	0
+L	Guy	add_silhouette_t	1	4	1572	-1	0	0
+L	Guy	wiggling	2	1	1576	-1	0	0
+L	Guy	wiggle_t	1	4	1580	-1	0	0
+L	Guy	pre_wiggle_orientation.x	1	4	1584	-1	0	0
+L	Guy	pre_wiggle_orientation.y	1	4	1588	-1	0	0
+L	Guy	pre_wiggle_orientation.z	1	4	1592	-1	0	0
+L	Guy	pre_wiggle_orientation.w	1	4	1596	-1	0	0
+L	Guy	pre_protected	2	1	1600	-1	0	0
+L	Guy	protected	2	1	1601	-1	0	0
+L	Guy	was_protected	2	1	1602	-1	0	0
+L	Guy	last_strong_beam_level	0	1	1603	-1	0	0
+L	Hedron	switches_to_signal_unlock	8	40	816	18	4	-1
+L	Hedron	time_until_unlock	1	4	856	-1	0	0
+L	Hedron	time_until_switches_signal_unlock	1	4	860	-1	0	0
+L	Hedron	active_states	8	240	864	7	16	15
+L	Impeller	found	2	1	816	-1	0	0
+L	Inanimate	overhead_map_flags	11	1	816	-1	0	0
+L	Inanimate	draw_materials	8	40	824	4	8	-1
+L	Inanimate	visible_in_reflection	2	1	864	-1	0	0
+L	Judge	code	3	16	816	-1	0	0
+L	Judge	state_int0	0	8	832	-1	0	0
+L	Judge	state_int1	0	8	840	-1	0	0
+L	Judge	timer	1	4	848	-1	0	0
+L	Judge	does_end3_terrain_movement	2	1	852	-1	0	0
+L	Judge	return_to_prelude	2	1	853	-1	0	0
+L	Judge	end3_played_level	2	1	854	-1	0	0
+L	Judge	XXX_deprecated_end3_freezers_thawed	2	1	855	-1	0	0
+L	Level_Connector	extension_of	18	4	816	-1	0	0
+L	Level_Entry	level_name	3	16	816	-1	0	0
+L	Level_Entry	XXX_deprecated_glow_t_target	1	4	832	-1	0	0
+L	Level_Entry	XXX_deprecated_enabled_t_target	1	4	836	-1	0	0
+L	Level_Entry	XXX_deprecated_solved_t_target	1	4	840	-1	0	0
+L	Level_Entry	enabled_t_target	1	4	844	-1	0	0
+L	Level_Entry	solved_t_target	1	4	848	-1	0	0
+L	Level_Entry	glow_t_target	1	4	852	-1	0	0
+L	Level_Entry	color_disabled.x	1	4	856	-1	0	0
+L	Level_Entry	color_disabled.y	1	4	860	-1	0	0
+L	Level_Entry	color_disabled.z	1	4	864	-1	0	0
+L	Level_Entry	color_disabled.w	1	4	868	-1	0	0
+L	Level_Entry	color_inactive.x	1	4	872	-1	0	0
+L	Level_Entry	color_inactive.y	1	4	876	-1	0	0
+L	Level_Entry	color_inactive.z	1	4	880	-1	0	0
+L	Level_Entry	color_inactive.w	1	4	884	-1	0	0
+L	Level_Entry	color_active.x	1	4	888	-1	0	0
+L	Level_Entry	color_active.y	1	4	892	-1	0	0
+L	Level_Entry	color_active.z	1	4	896	-1	0	0
+L	Level_Entry	color_active.w	1	4	900	-1	0	0
+L	Level_Entry	color_solved.x	1	4	904	-1	0	0
+L	Level_Entry	color_solved.y	1	4	908	-1	0	0
+L	Level_Entry	color_solved.z	1	4	912	-1	0	0
+L	Level_Entry	color_solved.w	1	4	916	-1	0	0
+L	Level_Entry	color_solved_active.x	1	4	920	-1	0	0
+L	Level_Entry	color_solved_active.y	1	4	924	-1	0	0
+L	Level_Entry	color_solved_active.z	1	4	928	-1	0	0
+L	Level_Entry	color_solved_active.w	1	4	932	-1	0	0
+L	Level_Entry	size	1	4	936	-1	0	0
+L	Level_Entry	style	11	1	940	-1	0	0
+L	Level_Entry	unlock_is_or_gate	2	1	941	-1	0	0
+L	Level_Entry	unlocked_by_id	18	4	944	-1	0	0
+L	Level_Entry	unlocked_by_id2	18	4	948	-1	0	0
+L	Level_Entry	unlocked_by_id3	18	4	952	-1	0	0
+L	Level_Entry	tower_flags	11	2	956	-1	0	0
+L	Level_Entry	dropdown	2	1	958	-1	0	0
+L	Level_Entry	achievement	11	1	959	-1	0	0
+L	Level_Entry	demo_phase	11	1	960	-1	0	0
+L	Level_Entry	currently_broken	2	1	961	-1	0	0
+L	Level_Entry	currently_disfavored	2	1	962	-1	0	0
+L	Level_Entry	can_move	2	1	963	-1	0	0
+L	Level_Entry	riding_on_id	18	4	964	-1	0	0
+L	Level_Entry	context_type	11	4	968	-1	0	0
+L	Level_Entry	context_details	3	16	976	-1	0	0
+L	Level_Entry	glow_t	1	4	992	-1	0	0
+L	Level_Entry	solved_t	1	4	996	-1	0	0
+L	Level_Entry	enabled_t	1	4	1000	-1	0	0
+L	Level_Entry	post_load_enabled_t_target	1	4	1004	-1	0	0
+L	Level_State	light_colors_entered	0	4	816	-1	0	0
+L	Level_State	light_colors_used	0	4	820	-1	0	0
+L	Level_State	got_to_skipping_stones_target	2	1	824	-1	0	0
+L	Level_State	prompt_after_restart_enabled	2	1	825	-1	0	0
+L	Level_State	whirlpool_counter	0	8	832	-1	0	0
+L	Level_State	misc_flags	11	4	840	-1	0	0
+L	Level_State	max_gems_for_autosave	0	4	844	-1	0	0
+L	Level_State	last_taken_gem_id_for_autosave	18	4	848	-1	0	0
+L	Level_State	skipping_stones_treasure_flags	0	1	852	-1	0	0
+L	Light_Probe	debug_color.x	1	4	816	-1	0	0
+L	Light_Probe	debug_color.y	1	4	820	-1	0	0
+L	Light_Probe	debug_color.z	1	4	824	-1	0	0
+L	Light_Probe	radius	1	4	828	-1	0	0
+L	Light_Probe	moved	2	1	832	-1	0	0
+L	Light_Probe	last_moved	1	8	840	-1	0	0
+L	Light_Probe	array_index	0	4	848	-1	0	0
+L	Light_Probe	dirty	2	1	852	-1	0	0
+L	Lily	moving_direction	11	1	816	-1	0	0
+L	Lily	kick_direction	11	1	817	-1	0	0
+L	Lily	XXX_deprecated_skip_particles	2	1	818	-1	0	0
+L	Lily	movement_group	3	16	824	-1	0	0
+L	Lily	nonmoving	2	1	840	-1	0	0
+L	Lily	kickoff_delay_start_time	1	4	844	-1	0	0
+L	Lily	sway_animation_t	1	4	848	-1	0	0
+L	Lily	active_area_sound_flags_updated	2	1	852	-1	0	0
+L	Lily	on_current_screen	2	1	853	-1	0	0
+L	Marker	script_name	3	16	816	-1	0	0
+L	Marker	script_target_entity_id	18	4	832	-1	0	0
+L	Marker	boolean_argument	2	1	836	-1	0	0
+L	Marker	XXX_deprecated_player_blocking	2	1	837	-1	0	0
+L	Marker	is_point_marker	2	1	838	-1	0	0
+L	Marker	bark_flags	11	1	839	-1	0	0
+L	Marker	visuals_id	18	4	840	-1	0	0
+L	Marker	float_parameter	1	4	844	-1	0	0
+L	Marker	string_parameter	3	16	848	-1	0	0
+L	Marker	props.box_extents.x	1	4	864	-1	0	0
+L	Marker	props.box_extents.y	1	4	868	-1	0	0
+L	Marker	props.box_extents.z	1	4	872	-1	0	0
+L	Marker	props.frame_thickness	1	4	876	-1	0	0
+L	Marker	props.segment_length_on	1	4	880	-1	0	0
+L	Marker	props.segment_length_off	1	4	884	-1	0	0
+L	Marker	props.inner_length	1	4	888	-1	0	0
+L	Marker	props._reserved	1	4	892	-1	0	0
+L	Mirror	is_magic	2	1	816	-1	0	0
+L	Mirror	is_vertical	2	1	817	-1	0	0
+L	Mirror	is_vertical_downward	2	1	818	-1	0	0
+L	Mirror	mirrorable	2	1	819	-1	0	0
+L	Mirror	transmute_spawner_source_id	18	4	820	-1	0	0
+L	Mirror	most_recent_mirage	4	8	824	-1	0	0
+L	Mirror	preemptive_mirage	4	8	832	-1	0	0
+L	Mirror	colors_struct.active_counts	8	10	840	0	1	10
+L	Mirror	colors_struct.active_ts	8	40	852	1	4	10
+L	Mirror	colors_struct.t_sum	1	4	892	-1	0	0
+L	Mirror	colors_struct.endpoint_info	8	456	896	7	76	6
+L	Mirror	colors_struct.num_endpoint_info	0	8	1352	-1	0	0
+L	Mirror	colors_struct.active_beam_ids	8	40	1360	18	4	-1
+L	Mirror	lit_t	1	4	1400	-1	0	0
+L	Mirror	mirror_flash_elapsed	1	4	1404	-1	0	0
+L	Mirror	flash_t	1	4	1408	-1	0	0
+L	Mirror	in_wall_t	1	4	1412	-1	0	0
+L	Mirror	charmed_t	1	4	1416	-1	0	0
+L	Monster	constant_flags	11	1	816	-1	0	0
+L	Monster	dead_t	1	4	820	-1	0	0
+L	Monster	primary_enemy_id	18	4	824	-1	0	0
+L	Monster	id_i_killed	18	4	828	-1	0	0
+L	Monster	emitted_fire_length	0	4	832	-1	0	0
+L	Monster	kill_timer	0	4	836	-1	0	0
+L	Monster	kill_position.x	1	4	840	-1	0	0
+L	Monster	kill_position.y	1	4	844	-1	0	0
+L	Monster	kill_position.z	1	4	848	-1	0	0
+L	Monster	accessory_mask	0	4	852	-1	0	0
+L	Monster	last_attack_target	18	4	856	-1	0	0
+L	Monster	num_attacks_on_last_target	0	1	860	-1	0	0
+L	Monster	transmute_spawner_source_id	18	4	864	-1	0	0
+L	Monster	default_transmute_tint_color.x	1	4	868	-1	0	0
+L	Monster	default_transmute_tint_color.y	1	4	872	-1	0	0
+L	Monster	default_transmute_tint_color.z	1	4	876	-1	0	0
+L	Monster	default_transmute_tint_color.w	1	4	880	-1	0	0
+L	Monster	colors_struct.active_counts	8	10	888	0	1	10
+L	Monster	colors_struct.active_ts	8	40	900	1	4	10
+L	Monster	colors_struct.t_sum	1	4	940	-1	0	0
+L	Monster	colors_struct.endpoint_info	8	456	944	7	76	6
+L	Monster	colors_struct.num_endpoint_info	0	8	1400	-1	0	0
+L	Monster	colors_struct.active_beam_ids	8	40	1408	18	4	-1
+L	Monster	animation_state.time_to_next_fidget	1	4	1448	-1	0	0
+L	Monster	animation_state.animation_state.entity	4	8	1456	-1	0	0
+L	Monster	animation_state.animation_state.node_index	0	8	1464	-1	0	0
+L	Monster	animation_state.animation_state.animation_names	4	8	1472	-1	0	0
+L	Monster	animation_state.animation_state.waiting_on_arc	4	8	1480	-1	0	0
+L	Monster	animation_state.animation_state.switched_to_first_node	2	1	1488	-1	0	0
+L	Monster	animation_state.animation_state.sent_decel_message	2	1	1489	-1	0	0
+L	Monster	animation_state.animation_state.node_name	3	16	1496	-1	0	0
+L	Monster	animation_state.sent_going_far	2	1	1512	-1	0	0
+L	Monster	animation_state.sent_decel_message	2	1	1513	-1	0	0
+L	Monster	active_dragon_particles	8	40	1520	18	4	-1
+L	Monster	inactive_dragon_particles	8	40	1560	18	4	-1
+L	Monster	relative_enemy_look_at_angle	1	4	1600	-1	0	0
+L	Monster	idle_animation_reset_pos	1	4	1604	-1	0	0
+L	Monster	in_wall_t	1	4	1608	-1	0	0
+L	Monster	was_in_wall_cache	2	1	1612	-1	0	0
+L	Note	text	3	16	816	-1	0	0
+L	Note	header	3	16	832	-1	0	0
+L	Note	tags	11	4	848	-1	0	0
+L	Npc	animated	2	1	816	-1	0	0
+L	Npc	loud_disappear_sound	2	1	817	-1	0	0
+L	Npc	animation_state.time_to_next_fidget	1	4	824	-1	0	0
+L	Npc	animation_state.animation_state.entity	4	8	832	-1	0	0
+L	Npc	animation_state.animation_state.node_index	0	8	840	-1	0	0
+L	Npc	animation_state.animation_state.animation_names	4	8	848	-1	0	0
+L	Npc	animation_state.animation_state.waiting_on_arc	4	8	856	-1	0	0
+L	Npc	animation_state.animation_state.switched_to_first_node	2	1	864	-1	0	0
+L	Npc	animation_state.animation_state.sent_decel_message	2	1	865	-1	0	0
+L	Npc	animation_state.animation_state.node_name	3	16	872	-1	0	0
+L	Npc	animation_state.sent_going_far	2	1	888	-1	0	0
+L	Npc	animation_state.sent_decel_message	2	1	889	-1	0	0
+L	Npc	sent_message	2	1	896	-1	0	0
+L	Ocean_Map	grid.squares_x	0	8	816	-1	0	0
+L	Ocean_Map	grid.squares_y	0	8	824	-1	0	0
+L	Ocean_Map	grid.num_squares	0	8	832	-1	0	0
+L	Ocean_Map	grid.wrapping	2	1	840	-1	0	0
+L	Ocean_Map	grid.corner.x	0	4	844	-1	0	0
+L	Ocean_Map	grid.corner.y	0	4	848	-1	0	0
+L	Ocean_Map	grid.corner.z	0	4	852	-1	0	0
+L	Ocean_Map	kind	11	1	856	-1	0	0
+L	Ocean_Map	sink	1	4	860	-1	0	0
+L	Ocean_Map	use_reduced_reflection_scene	2	1	864	-1	0	0
+L	Ocean_Map	shore_texture	4	8	872	-1	0	0
+L	Ocean_Map	wants_fluid_simulation	2	1	880	-1	0	0
+L	Ocean_Map	planar_reflection	1	4	884	-1	0	0
+L	Ocean_Map	refract_strength	1	4	888	-1	0	0
+L	Ocean_Map	murkiness	1	4	892	-1	0	0
+L	Ocean_Map	deep_color.x	1	4	896	-1	0	0
+L	Ocean_Map	deep_color.y	1	4	900	-1	0	0
+L	Ocean_Map	deep_color.z	1	4	904	-1	0	0
+L	Ocean_Map	deep_color_nits	1	4	908	-1	0	0
+L	Ocean_Map	detect_holes	2	1	912	-1	0	0
+L	Ocean_Map	grid_height_scale	1	4	916	-1	0	0
+L	Ocean_Map	grid_foam_scale	1	4	920	-1	0	0
+L	Ocean_Map	grid_foam_step_function.x	1	4	924	-1	0	0
+L	Ocean_Map	grid_foam_step_function.y	1	4	928	-1	0	0
+L	Ocean_Map	ocean_values	8	16	936	0	1	-1
+L	Ocean_Map	edge_flipbook	4	8	952	-1	0	0
+L	Ocean_Map	edge_fps	1	4	960	-1	0	0
+L	Ocean_Map	ripples_flipbook	4	8	968	-1	0	0
+L	Ocean_Map	ripples_fps	1	4	976	-1	0	0
+L	Ocean_Map	gridlines_fps	1	4	980	-1	0	0
+L	Ocean_Map	size.low	1	4	984	-1	0	0
+L	Ocean_Map	size.high	1	4	988	-1	0	0
+L	Ocean_Map	size.control	11	8	992	-1	0	0
+L	Ocean_Map	growth_rate.low	1	4	1000	-1	0	0
+L	Ocean_Map	growth_rate.high	1	4	1004	-1	0	0
+L	Ocean_Map	growth_rate.control	11	8	1008	-1	0	0
+L	Ocean_Map	lifetime.low	1	4	1016	-1	0	0
+L	Ocean_Map	lifetime.high	1	4	1020	-1	0	0
+L	Ocean_Map	lifetime.control	11	8	1024	-1	0	0
+L	Ocean_Map	fade_in_seconds.low	1	4	1032	-1	0	0
+L	Ocean_Map	fade_in_seconds.high	1	4	1036	-1	0	0
+L	Ocean_Map	fade_in_seconds.control	11	8	1040	-1	0	0
+L	Ocean_Map	fade_out_seconds.low	1	4	1048	-1	0	0
+L	Ocean_Map	fade_out_seconds.high	1	4	1052	-1	0	0
+L	Ocean_Map	fade_out_seconds.control	11	8	1056	-1	0	0
+L	Ocean_Map	speed_scale.low	1	4	1064	-1	0	0
+L	Ocean_Map	speed_scale.high	1	4	1068	-1	0	0
+L	Ocean_Map	speed_scale.control	11	8	1072	-1	0	0
+L	Ocean_Map	particles_size.low	1	4	1080	-1	0	0
+L	Ocean_Map	particles_size.high	1	4	1084	-1	0	0
+L	Ocean_Map	particles_size.control	11	8	1088	-1	0	0
+L	Ocean_Map	color0.x	1	4	1096	-1	0	0
+L	Ocean_Map	color0.y	1	4	1100	-1	0	0
+L	Ocean_Map	color0.z	1	4	1104	-1	0	0
+L	Ocean_Map	color0.w	1	4	1108	-1	0	0
+L	Ocean_Map	color1.x	1	4	1112	-1	0	0
+L	Ocean_Map	color1.y	1	4	1116	-1	0	0
+L	Ocean_Map	color1.z	1	4	1120	-1	0	0
+L	Ocean_Map	color1.w	1	4	1124	-1	0	0
+L	Ocean_Map	blend_to_tint_map	1	4	1128	-1	0	0
+L	Ocean_Map	opacity	1	4	1132	-1	0	0
+L	Ocean_Map	particle_texture	4	8	1136	-1	0	0
+L	Ocean_Map	particles_per_square	0	4	1144	-1	0	0
+L	Ocean_Map	bubbles_opacity	1	4	1148	-1	0	0
+L	Ocean_Map	bubbles_size.low	1	4	1152	-1	0	0
+L	Ocean_Map	bubbles_size.high	1	4	1156	-1	0	0
+L	Ocean_Map	bubbles_size.control	11	8	1160	-1	0	0
+L	Ocean_Map	splashes_size.low	1	4	1168	-1	0	0
+L	Ocean_Map	splashes_size.high	1	4	1172	-1	0	0
+L	Ocean_Map	splashes_size.control	11	8	1176	-1	0	0
+L	Ocean_Map	mist_size.low	1	4	1184	-1	0	0
+L	Ocean_Map	mist_size.high	1	4	1188	-1	0	0
+L	Ocean_Map	mist_size.control	11	8	1192	-1	0	0
+L	Ocean_Map	bubbles_particles_per_square	0	4	1200	-1	0	0
+L	Ocean_Map	mist_particles_per_square	0	4	1204	-1	0	0
+L	Ocean_Map	splash_particles_per_square	0	4	1208	-1	0	0
+L	Ocean_Map	ocean_state.initialized	2	1	1216	-1	0	0
+L	Ocean_Map	ocean_state.ambient_height_index	0	4	1220	-1	0	0
+L	Ocean_Map	ocean_state.reflection_index	0	4	1224	-1	0	0
+L	Ocean_Map	ocean_state.active_spectrums	0	8	1232	-1	0	0
+L	Ocean_Map	ocean_state.discard_plane_index	0	8	1240	-1	0	0
+L	Outline_Override	disable_outline	2	1	816	-1	0	0
+L	Outline_Override	override_material	4	8	824	-1	0	0
+L	Outline_Override	enable_color_override	2	1	832	-1	0	0
+L	Outline_Override	override_color.x	1	4	836	-1	0	0
+L	Outline_Override	override_color.y	1	4	840	-1	0	0
+L	Outline_Override	override_color.z	1	4	844	-1	0	0
+L	Outline_Override	affected_entities	8	40	848	18	4	-1
+L	Overworld_Unlock	bark_name	3	16	816	-1	0	0
+L	Overworld_Unlock	activated	2	1	832	-1	0	0
+L	Particle_Force	type	11	8	816	-1	0	0
+L	Particle_Force	radius	1	4	824	-1	0	0
+L	Particle_Force	force.low	1	4	832	-1	0	0
+L	Particle_Force	force.high	1	4	836	-1	0	0
+L	Particle_Force	force.control	11	8	840	-1	0	0
+L	Particle_Force	loop	2	1	848	-1	0	0
+L	Particle_Force	property1.low	1	4	856	-1	0	0
+L	Particle_Force	property1.high	1	4	860	-1	0	0
+L	Particle_Force	property1.control	11	8	864	-1	0	0
+L	Particle_Force	XXX_deprecated_affected_particle_sources	8	40	872	0	4	-1
+L	Particle_Source	fadein_period	1	4	816	-1	0	0
+L	Particle_Source	fadeout_period	1	4	820	-1	0	0
+L	Particle_Source	particles_per_second	1	4	824	-1	0	0
+L	Particle_Source	emitter_lifetime	1	4	828	-1	0	0
+L	Particle_Source	pre_delay	1	4	832	-1	0	0
+L	Particle_Source	time_passage_rate	1	4	836	-1	0	0
+L	Particle_Source	speed.low	1	4	840	-1	0	0
+L	Particle_Source	speed.high	1	4	844	-1	0	0
+L	Particle_Source	speed.control	11	8	848	-1	0	0
+L	Particle_Source	graph_speed	2	1	856	-1	0	0
+L	Particle_Source	speed_over_time_graph.min	1	4	864	-1	0	0
+L	Particle_Source	speed_over_time_graph.max	1	4	868	-1	0	0
+L	Particle_Source	speed_over_time_graph.keyframes	8	16	872	7	8	-1
+L	Particle_Source	speed_over_time_graph.interpolation_type	0	4	888	-1	0	0
+L	Particle_Source	size.low	1	4	896	-1	0	0
+L	Particle_Source	size.high	1	4	900	-1	0	0
+L	Particle_Source	size.control	11	8	904	-1	0	0
+L	Particle_Source	growth.low	1	4	912	-1	0	0
+L	Particle_Source	growth.high	1	4	916	-1	0	0
+L	Particle_Source	growth.control	11	8	920	-1	0	0
+L	Particle_Source	permanent	2	1	928	-1	0	0
+L	Particle_Source	lifetime.low	1	4	936	-1	0	0
+L	Particle_Source	lifetime.high	1	4	940	-1	0	0
+L	Particle_Source	lifetime.control	11	8	944	-1	0	0
+L	Particle_Source	pivot_offset.x	1	4	952	-1	0	0
+L	Particle_Source	pivot_offset.y	1	4	956	-1	0	0
+L	Particle_Source	pivot_offset.z	1	4	960	-1	0	0
+L	Particle_Source	camera_dist_modifier	1	4	964	-1	0	0
+L	Particle_Source	theta.low	1	4	968	-1	0	0
+L	Particle_Source	theta.high	1	4	972	-1	0	0
+L	Particle_Source	theta.control	11	8	976	-1	0	0
+L	Particle_Source	roll.low	1	4	984	-1	0	0
+L	Particle_Source	roll.high	1	4	988	-1	0	0
+L	Particle_Source	roll.control	11	8	992	-1	0	0
+L	Particle_Source	pitch.low	1	4	1000	-1	0	0
+L	Particle_Source	pitch.high	1	4	1004	-1	0	0
+L	Particle_Source	pitch.control	11	8	1008	-1	0	0
+L	Particle_Source	spin_or_stretch.low	1	4	1016	-1	0	0
+L	Particle_Source	spin_or_stretch.high	1	4	1020	-1	0	0
+L	Particle_Source	spin_or_stretch.control	11	8	1024	-1	0	0
+L	Particle_Source	scale_x_over_time_graph.min	1	4	1032	-1	0	0
+L	Particle_Source	scale_x_over_time_graph.max	1	4	1036	-1	0	0
+L	Particle_Source	scale_x_over_time_graph.keyframes	8	16	1040	7	8	-1
+L	Particle_Source	scale_x_over_time_graph.interpolation_type	0	4	1056	-1	0	0
+L	Particle_Source	scale_y_over_time_graph.min	1	4	1064	-1	0	0
+L	Particle_Source	scale_y_over_time_graph.max	1	4	1068	-1	0	0
+L	Particle_Source	scale_y_over_time_graph.keyframes	8	16	1072	7	8	-1
+L	Particle_Source	scale_y_over_time_graph.interpolation_type	0	4	1088	-1	0	0
+L	Particle_Source	scale_z_over_time_graph.min	1	4	1096	-1	0	0
+L	Particle_Source	scale_z_over_time_graph.max	1	4	1100	-1	0	0
+L	Particle_Source	scale_z_over_time_graph.keyframes	8	16	1104	7	8	-1
+L	Particle_Source	scale_z_over_time_graph.interpolation_type	0	4	1120	-1	0	0
+L	Particle_Source	use_uniform_scale	2	1	1128	-1	0	0
+L	Particle_Source	use_scale_xy	2	1	1129	-1	0	0
+L	Particle_Source	always_face_camera	2	1	1130	-1	0	0
+L	Particle_Source	lock_rotation_when_entity_is_rotated	2	1	1131	-1	0	0
+L	Particle_Source	spin_roll.low	1	4	1136	-1	0	0
+L	Particle_Source	spin_roll.high	1	4	1140	-1	0	0
+L	Particle_Source	spin_roll.control	11	8	1144	-1	0	0
+L	Particle_Source	spin_pitch.low	1	4	1152	-1	0	0
+L	Particle_Source	spin_pitch.high	1	4	1156	-1	0	0
+L	Particle_Source	spin_pitch.control	11	8	1160	-1	0	0
+L	Particle_Source	XXX_deprecated_extra.low	1	4	1168	-1	0	0
+L	Particle_Source	XXX_deprecated_extra.high	1	4	1172	-1	0	0
+L	Particle_Source	XXX_deprecated_extra.control	11	8	1176	-1	0	0
+L	Particle_Source	v_theta.low	1	4	1184	-1	0	0
+L	Particle_Source	v_theta.high	1	4	1188	-1	0	0
+L	Particle_Source	v_theta.control	11	8	1192	-1	0	0
+L	Particle_Source	v_phi.low	1	4	1200	-1	0	0
+L	Particle_Source	v_phi.high	1	4	1204	-1	0	0
+L	Particle_Source	v_phi.control	11	8	1208	-1	0	0
+L	Particle_Source	color0.x	1	4	1216	-1	0	0
+L	Particle_Source	color0.y	1	4	1220	-1	0	0
+L	Particle_Source	color0.z	1	4	1224	-1	0	0
+L	Particle_Source	color0.w	1	4	1228	-1	0	0
+L	Particle_Source	color1.x	1	4	1232	-1	0	0
+L	Particle_Source	color1.y	1	4	1236	-1	0	0
+L	Particle_Source	color1.z	1	4	1240	-1	0	0
+L	Particle_Source	color1.w	1	4	1244	-1	0	0
+L	Particle_Source	elapsed	1	4	1248	-1	0	0
+L	Particle_Source	remainder	1	4	1252	-1	0	0
+L	Particle_Source	producing	2	1	1256	-1	0	0
+L	Particle_Source	spawn_proc_arg0	1	4	1260	-1	0	0
+L	Particle_Source	spawn_proc_iarg0	0	8	1264	-1	0	0
+L	Particle_Source	spawn_proc_iarg1	0	8	1272	-1	0	0
+L	Particle_Source	prewarm_sim_count	0	8	1280	-1	0	0
+L	Particle_Source	needs_prewarming	2	1	1288	-1	0	0
+L	Particle_Source	source_id	18	4	1292	-1	0	0
+L	Particle_Source	opacity	1	4	1296	-1	0	0
+L	Particle_Source	graph_opacity	2	1	1300	-1	0	0
+L	Particle_Source	opacity_over_time_graph.min	1	4	1304	-1	0	0
+L	Particle_Source	opacity_over_time_graph.max	1	4	1308	-1	0	0
+L	Particle_Source	opacity_over_time_graph.keyframes	8	16	1312	7	8	-1
+L	Particle_Source	opacity_over_time_graph.interpolation_type	0	4	1328	-1	0	0
+L	Particle_Source	XXX_deprecated_brightness	1	4	1336	-1	0	0
+L	Particle_Source	XXX_deprecated_gravity	1	4	1340	-1	0	0
+L	Particle_Source	XXX_deprecated_gravity_dir.x	1	4	1344	-1	0	0
+L	Particle_Source	XXX_deprecated_gravity_dir.y	1	4	1348	-1	0	0
+L	Particle_Source	XXX_deprecated_gravity_dir.z	1	4	1352	-1	0	0
+L	Particle_Source	force_x.low	1	4	1360	-1	0	0
+L	Particle_Source	force_x.high	1	4	1364	-1	0	0
+L	Particle_Source	force_x.control	11	8	1368	-1	0	0
+L	Particle_Source	force_y.low	1	4	1376	-1	0	0
+L	Particle_Source	force_y.high	1	4	1380	-1	0	0
+L	Particle_Source	force_y.control	11	8	1384	-1	0	0
+L	Particle_Source	force_z.low	1	4	1392	-1	0	0
+L	Particle_Source	force_z.high	1	4	1396	-1	0	0
+L	Particle_Source	force_z.control	11	8	1400	-1	0	0
+L	Particle_Source	XXX_deprecated_drag	1	4	1408	-1	0	0
+L	Particle_Source	drag_range.low	1	4	1416	-1	0	0
+L	Particle_Source	drag_range.high	1	4	1420	-1	0	0
+L	Particle_Source	drag_range.control	11	8	1424	-1	0	0
+L	Particle_Source	ang_drag.low	1	4	1432	-1	0	0
+L	Particle_Source	ang_drag.high	1	4	1436	-1	0	0
+L	Particle_Source	ang_drag.control	11	8	1440	-1	0	0
+L	Particle_Source	stretch	2	1	1448	-1	0	0
+L	Particle_Source	force_render_above_water	2	1	1449	-1	0	0
+L	Particle_Source	worldspace	2	1	1450	-1	0	0
+L	Particle_Source	XXX_deprecated_gpu_simulate_material	4	8	1456	-1	0	0
+L	Particle_Source	XXX_deprecated_gpu_spawn_material	4	8	1464	-1	0	0
+L	Particle_Source	XXX_deprecated_gpu_particle_mesh	4	8	1472	-1	0	0
+L	Particle_Source	color_a.x	1	4	1480	-1	0	0
+L	Particle_Source	color_a.y	1	4	1484	-1	0	0
+L	Particle_Source	color_a.z	1	4	1488	-1	0	0
+L	Particle_Source	color_a.w	1	4	1492	-1	0	0
+L	Particle_Source	color_b.x	1	4	1496	-1	0	0
+L	Particle_Source	color_b.y	1	4	1500	-1	0	0
+L	Particle_Source	color_b.z	1	4	1504	-1	0	0
+L	Particle_Source	color_b.w	1	4	1508	-1	0	0
+L	Particle_Source	constant_a	1	4	1512	-1	0	0
+L	Particle_Source	constant_b	1	4	1516	-1	0	0
+L	Particle_Source	source_geometry	11	8	1520	-1	0	0
+L	Particle_Source	radius.low	1	4	1528	-1	0	0
+L	Particle_Source	radius.high	1	4	1532	-1	0	0
+L	Particle_Source	radius.control	11	8	1536	-1	0	0
+L	Particle_Source	particle_index	0	4	1544	-1	0	0
+L	Particle_Source	randomize_start_frame	2	1	1548	-1	0	0
+L	Particle_Source	particle_index_last	0	4	1552	-1	0	0
+L	Particle_Source	delete_on_undo	2	1	1556	-1	0	0
+L	Particle_Source	batch_drawcall_by_material	2	1	1557	-1	0	0
+L	Particle_Source	XXX_deprecated_animate	2	1	1558	-1	0	0
+L	Particle_Source	blend_frames	2	1	1559	-1	0	0
+L	Particle_Source	XXX_deprecated_animation_fps	1	4	1560	-1	0	0
+L	Particle_Source	XXX_deprecated_graph_frame	2	1	1564	-1	0	0
+L	Particle_Source	anim_frame_over_time_graph.min	1	4	1568	-1	0	0
+L	Particle_Source	anim_frame_over_time_graph.max	1	4	1572	-1	0	0
+L	Particle_Source	anim_frame_over_time_graph.keyframes	8	16	1576	7	8	-1
+L	Particle_Source	anim_frame_over_time_graph.interpolation_type	0	4	1592	-1	0	0
+L	Particle_Source	animation_mode	11	8	1600	-1	0	0
+L	Particle_Source	animation_fps_range.low	1	4	1608	-1	0	0
+L	Particle_Source	animation_fps_range.high	1	4	1612	-1	0	0
+L	Particle_Source	animation_fps_range.control	11	8	1616	-1	0	0
+L	Particle_Source	animation_looping	2	1	1624	-1	0	0
+L	Particle_Source	XXX_deprecated_frame_width	1	4	1628	-1	0	0
+L	Particle_Source	XXX_deprecated_frame_height	1	4	1632	-1	0	0
+L	Particle_Source	num_frames	0	4	1636	-1	0	0
+L	Particle_Source	render_texture	4	8	1640	-1	0	0
+L	Particle_Source	ignore_render_tex_alpha	2	1	1648	-1	0	0
+L	Particle_Source	orient_towards_velocity	2	1	1649	-1	0	0
+L	Particle_Source	disable_point_lights	2	1	1650	-1	0	0
+L	Particle_Source	depth_sorting_bias	0	8	1656	-1	0	0
+L	Particle_Source	apply_wind	2	1	1664	-1	0	0
+L	Particle_Source	wind_drag	1	4	1668	-1	0	0
+L	Particle_Source	wind_triggered	2	1	1672	-1	0	0
+L	Particle_Source	wind_trigger_speed	1	4	1676	-1	0	0
+L	Particle_Source	soft_blend	1	4	1680	-1	0	0
+L	Particle_Source	invert_soft_blend	2	1	1684	-1	0	0
+L	Particle_Source	additive_blend_factor	1	4	1688	-1	0	0
+L	Particle_Source	particle_emissive	1	4	1692	-1	0	0
+L	Particle_Source	graph_emissive	2	1	1696	-1	0	0
+L	Particle_Source	emissive_over_time_graph.min	1	4	1704	-1	0	0
+L	Particle_Source	emissive_over_time_graph.max	1	4	1708	-1	0	0
+L	Particle_Source	emissive_over_time_graph.keyframes	8	16	1712	7	8	-1
+L	Particle_Source	emissive_over_time_graph.interpolation_type	0	4	1728	-1	0	0
+L	Particle_Source	emissive_use_ev100_units	2	1	1736	-1	0	0
+L	Particle_Source	emissive_relative_to_ec	2	1	1737	-1	0	0
+L	Particle_Source	XXX_deprecated_has_normal_texture	2	1	1738	-1	0	0
+L	Particle_Source	normal_texture	4	8	1744	-1	0	0
+L	Particle_Source	mask_clip	1	4	1752	-1	0	0
+L	Particle_Source	normal_strength	1	4	1756	-1	0	0
+L	Particle_Source	roughness	1	4	1760	-1	0	0
+L	Particle_Source	roughness_texture	4	8	1768	-1	0	0
+L	Particle_Source	metalness	1	4	1776	-1	0	0
+L	Particle_Source	emission_arc	1	4	1780	-1	0	0
+L	Particle_Source	base_height	1	4	1784	-1	0	0
+L	Particle_Source	align_vel_to_surface_normal	2	1	1788	-1	0	0
+L	Particle_Source	use_color_gradient	2	1	1789	-1	0	0
+L	Particle_Source	color_gradient_keyframes	8	16	1792	7	20	-1
+L	Particle_Source	XXX_deprecated_randomize_velocity	2	1	1808	-1	0	0
+L	Particle_Source	XXX_deprecated_randomized_vel_pulse_frequency	1	4	1812	-1	0	0
+L	Particle_Source	XXX_deprecated_randomized_vel_noise_frequency	1	4	1816	-1	0	0
+L	Particle_Source	XXX_deprecated_randomized_vel_noise_weight	1	4	1820	-1	0	0
+L	Particle_Source	XXX_deprecated_randomized_vel_speed.low	1	4	1824	-1	0	0
+L	Particle_Source	XXX_deprecated_randomized_vel_speed.high	1	4	1828	-1	0	0
+L	Particle_Source	XXX_deprecated_randomized_vel_speed.control	11	8	1832	-1	0	0
+L	Particle_Source	XXX_deprecated_randomized_vel_dir_theta.low	1	4	1840	-1	0	0
+L	Particle_Source	XXX_deprecated_randomized_vel_dir_theta.high	1	4	1844	-1	0	0
+L	Particle_Source	XXX_deprecated_randomized_vel_dir_theta.control	11	8	1848	-1	0	0
+L	Particle_Source	XXX_deprecated_randomized_vel_dir_phi.low	1	4	1856	-1	0	0
+L	Particle_Source	XXX_deprecated_randomized_vel_dir_phi.high	1	4	1860	-1	0	0
+L	Particle_Source	XXX_deprecated_randomized_vel_dir_phi.control	11	8	1864	-1	0	0
+L	Particle_Source	enable_turbulence	2	1	1872	-1	0	0
+L	Particle_Source	XXX_deprecated_turbulence_intensity	1	4	1876	-1	0	0
+L	Particle_Source	graph_turb_intensity	2	1	1880	-1	0	0
+L	Particle_Source	turb_intensity_over_time_graph.min	1	4	1888	-1	0	0
+L	Particle_Source	turb_intensity_over_time_graph.max	1	4	1892	-1	0	0
+L	Particle_Source	turb_intensity_over_time_graph.keyframes	8	16	1896	7	8	-1
+L	Particle_Source	turb_intensity_over_time_graph.interpolation_type	0	4	1912	-1	0	0
+L	Particle_Source	turb_intensity_modifier.low	1	4	1920	-1	0	0
+L	Particle_Source	turb_intensity_modifier.high	1	4	1924	-1	0	0
+L	Particle_Source	turb_intensity_modifier.control	11	8	1928	-1	0	0
+L	Particle_Source	turbulence_intensity	1	4	1936	-1	0	0
+L	Particle_Source	turbulence_frequency	1	4	1940	-1	0	0
+L	Particle_Source	turbulence_scroll_speed.x	1	4	1944	-1	0	0
+L	Particle_Source	turbulence_scroll_speed.y	1	4	1948	-1	0	0
+L	Particle_Source	turbulence_scroll_speed.z	1	4	1952	-1	0	0
+L	Particle_Source	disable_depth_test	2	1	1956	-1	0	0
+L	Particle_Source	enable_burst	2	1	1957	-1	0	0
+L	Particle_Source	burst_count	0	8	1960	-1	0	0
+L	Particle_Source	nr_of_particles_per_burst.low	1	4	1968	-1	0	0
+L	Particle_Source	nr_of_particles_per_burst.high	1	4	1972	-1	0	0
+L	Particle_Source	nr_of_particles_per_burst.control	11	8	1976	-1	0	0
+L	Particle_Source	time_between_bursts.low	1	4	1984	-1	0	0
+L	Particle_Source	time_between_bursts.high	1	4	1988	-1	0	0
+L	Particle_Source	time_between_bursts.control	11	8	1992	-1	0	0
+L	Particle_Source	XXX_deprecated_burst_frequency.low	1	4	2000	-1	0	0
+L	Particle_Source	XXX_deprecated_burst_frequency.high	1	4	2004	-1	0	0
+L	Particle_Source	XXX_deprecated_burst_frequency.control	11	8	2008	-1	0	0
+L	Particle_Source	XXX_deprecated_burst_duration.low	1	4	2016	-1	0	0
+L	Particle_Source	XXX_deprecated_burst_duration.high	1	4	2020	-1	0	0
+L	Particle_Source	XXX_deprecated_burst_duration.control	11	8	2024	-1	0	0
+L	Particle_Source	XXX_deprecated_burst_particle_emission_graph.min	1	4	2032	-1	0	0
+L	Particle_Source	XXX_deprecated_burst_particle_emission_graph.max	1	4	2036	-1	0	0
+L	Particle_Source	XXX_deprecated_burst_particle_emission_graph.keyframes	8	16	2040	7	8	-1
+L	Particle_Source	XXX_deprecated_burst_particle_emission_graph.interpolation_type	0	4	2056	-1	0	0
+L	Particle_Source	XXX_deprecated_burst_particle_emission_rand_offset.low	1	4	2064	-1	0	0
+L	Particle_Source	XXX_deprecated_burst_particle_emission_rand_offset.high	1	4	2068	-1	0	0
+L	Particle_Source	XXX_deprecated_burst_particle_emission_rand_offset.control	11	8	2072	-1	0	0
+L	Particle_Source	prewarm	2	1	2080	-1	0	0
+L	Particle_Source	stick_to_source_id	2	1	2081	-1	0	0
+L	Particle_Source	use_chromatic	2	1	2082	-1	0	0
+L	Particle_Source	dispersion_strength	1	4	2084	-1	0	0
+L	Particle_Source	blur	1	4	2088	-1	0	0
+L	Particle_Source	color_variation	1	4	2092	-1	0	0
+L	Particle_Source	color_variation_shift	1	4	2096	-1	0	0
+L	Particle_Source	color_variation_invert	2	1	2100	-1	0	0
+L	Particle_Source	props.box_extents.x	1	4	2104	-1	0	0
+L	Particle_Source	props.box_extents.y	1	4	2108	-1	0	0
+L	Particle_Source	props.box_extents.z	1	4	2112	-1	0	0
+L	Particle_Source	props.frame_thickness	1	4	2116	-1	0	0
+L	Particle_Source	props.segment_length_on	1	4	2120	-1	0	0
+L	Particle_Source	props.segment_length_off	1	4	2124	-1	0	0
+L	Particle_Source	props.inner_length	1	4	2128	-1	0	0
+L	Particle_Source	props._reserved	1	4	2132	-1	0	0
+L	Particle_Source	affected_by	8	40	2136	18	4	-1
+L	Particle_Source	gs.main_buffer.count	0	8	2176	-1	0	0
+L	Particle_Source	gs.main_buffer.allocated	0	8	2184	-1	0	0
+L	Particle_Source	gs.main_buffer.ensured_count	0	8	2192	-1	0	0
+L	Particle_Source	gs.main_buffer.next	4	8	2200	-1	0	0
+L	Particle_Source	gs.alive_indices	8	176	2448	7	88	2
+L	Particle_Source	gs.dead_indices.buffer	4	8	2624	-1	0	0
+L	Particle_Source	gs.dead_indices.offset	0	8	2632	-1	0	0
+L	Particle_Source	gs.dead_indices.stride	0	4	2640	-1	0	0
+L	Particle_Source	gs.dead_indices.size	0	4	2644	-1	0	0
+L	Particle_Source	gs.dead_indices.cpu_descriptor.handle.cpu_handle.ptr	0	8	2648	-1	0	0
+L	Particle_Source	gs.dead_indices.cpu_descriptor.handle.gpu_handle.ptr	0	8	2656	-1	0	0
+L	Particle_Source	gs.dead_indices.cpu_descriptor.handle.count	0	4	2664	-1	0	0
+L	Particle_Source	gs.dead_indices.cpu_descriptor.handle.index	0	4	2668	-1	0	0
+L	Particle_Source	gs.dead_indices.cpu_descriptor.handle.owner_heap	4	8	2672	-1	0	0
+L	Particle_Source	gs.dead_indices.descriptor.handle.cpu_handle.ptr	0	8	2680	-1	0	0
+L	Particle_Source	gs.dead_indices.descriptor.handle.gpu_handle.ptr	0	8	2688	-1	0	0
+L	Particle_Source	gs.dead_indices.descriptor.handle.count	0	4	2696	-1	0	0
+L	Particle_Source	gs.dead_indices.descriptor.handle.index	0	4	2700	-1	0	0
+L	Particle_Source	gs.dead_indices.descriptor.handle.owner_heap	4	8	2704	-1	0	0
+L	Particle_Source	gs.hot_state_buffer.buffer	4	8	2712	-1	0	0
+L	Particle_Source	gs.hot_state_buffer.offset	0	8	2720	-1	0	0
+L	Particle_Source	gs.hot_state_buffer.stride	0	4	2728	-1	0	0
+L	Particle_Source	gs.hot_state_buffer.size	0	4	2732	-1	0	0
+L	Particle_Source	gs.hot_state_buffer.cpu_descriptor.handle.cpu_handle.ptr	0	8	2736	-1	0	0
+L	Particle_Source	gs.hot_state_buffer.cpu_descriptor.handle.gpu_handle.ptr	0	8	2744	-1	0	0
+L	Particle_Source	gs.hot_state_buffer.cpu_descriptor.handle.count	0	4	2752	-1	0	0
+L	Particle_Source	gs.hot_state_buffer.cpu_descriptor.handle.index	0	4	2756	-1	0	0
+L	Particle_Source	gs.hot_state_buffer.cpu_descriptor.handle.owner_heap	4	8	2760	-1	0	0
+L	Particle_Source	gs.hot_state_buffer.descriptor.handle.cpu_handle.ptr	0	8	2768	-1	0	0
+L	Particle_Source	gs.hot_state_buffer.descriptor.handle.gpu_handle.ptr	0	8	2776	-1	0	0
+L	Particle_Source	gs.hot_state_buffer.descriptor.handle.count	0	4	2784	-1	0	0
+L	Particle_Source	gs.hot_state_buffer.descriptor.handle.index	0	4	2788	-1	0	0
+L	Particle_Source	gs.hot_state_buffer.descriptor.handle.owner_heap	4	8	2792	-1	0	0
+L	Particle_Source	gs.cold_state_buffer.buffer	4	8	2800	-1	0	0
+L	Particle_Source	gs.cold_state_buffer.offset	0	8	2808	-1	0	0
+L	Particle_Source	gs.cold_state_buffer.stride	0	4	2816	-1	0	0
+L	Particle_Source	gs.cold_state_buffer.size	0	4	2820	-1	0	0
+L	Particle_Source	gs.cold_state_buffer.cpu_descriptor.handle.cpu_handle.ptr	0	8	2824	-1	0	0
+L	Particle_Source	gs.cold_state_buffer.cpu_descriptor.handle.gpu_handle.ptr	0	8	2832	-1	0	0
+L	Particle_Source	gs.cold_state_buffer.cpu_descriptor.handle.count	0	4	2840	-1	0	0
+L	Particle_Source	gs.cold_state_buffer.cpu_descriptor.handle.index	0	4	2844	-1	0	0
+L	Particle_Source	gs.cold_state_buffer.cpu_descriptor.handle.owner_heap	4	8	2848	-1	0	0
+L	Particle_Source	gs.cold_state_buffer.descriptor.handle.cpu_handle.ptr	0	8	2856	-1	0	0
+L	Particle_Source	gs.cold_state_buffer.descriptor.handle.gpu_handle.ptr	0	8	2864	-1	0	0
+L	Particle_Source	gs.cold_state_buffer.descriptor.handle.count	0	4	2872	-1	0	0
+L	Particle_Source	gs.cold_state_buffer.descriptor.handle.index	0	4	2876	-1	0	0
+L	Particle_Source	gs.cold_state_buffer.descriptor.handle.owner_heap	4	8	2880	-1	0	0
+L	Particle_Source	gs.particle_life_count.buffer	4	8	2888	-1	0	0
+L	Particle_Source	gs.particle_life_count.offset	0	8	2896	-1	0	0
+L	Particle_Source	gs.particle_life_count.stride	0	4	2904	-1	0	0
+L	Particle_Source	gs.particle_life_count.size	0	4	2908	-1	0	0
+L	Particle_Source	gs.particle_life_count.cpu_descriptor.handle.cpu_handle.ptr	0	8	2912	-1	0	0
+L	Particle_Source	gs.particle_life_count.cpu_descriptor.handle.gpu_handle.ptr	0	8	2920	-1	0	0
+L	Particle_Source	gs.particle_life_count.cpu_descriptor.handle.count	0	4	2928	-1	0	0
+L	Particle_Source	gs.particle_life_count.cpu_descriptor.handle.index	0	4	2932	-1	0	0
+L	Particle_Source	gs.particle_life_count.cpu_descriptor.handle.owner_heap	4	8	2936	-1	0	0
+L	Particle_Source	gs.particle_life_count.descriptor.handle.cpu_handle.ptr	0	8	2944	-1	0	0
+L	Particle_Source	gs.particle_life_count.descriptor.handle.gpu_handle.ptr	0	8	2952	-1	0	0
+L	Particle_Source	gs.particle_life_count.descriptor.handle.count	0	4	2960	-1	0	0
+L	Particle_Source	gs.particle_life_count.descriptor.handle.index	0	4	2964	-1	0	0
+L	Particle_Source	gs.particle_life_count.descriptor.handle.owner_heap	4	8	2968	-1	0	0
+L	Particle_Source	gs.particle_params.buffer	4	8	2976	-1	0	0
+L	Particle_Source	gs.particle_params.offset	0	8	2984	-1	0	0
+L	Particle_Source	gs.particle_params.stride	0	4	2992	-1	0	0
+L	Particle_Source	gs.particle_params.size	0	4	2996	-1	0	0
+L	Particle_Source	gs.particle_params.cpu_descriptor.handle.cpu_handle.ptr	0	8	3000	-1	0	0
+L	Particle_Source	gs.particle_params.cpu_descriptor.handle.gpu_handle.ptr	0	8	3008	-1	0	0
+L	Particle_Source	gs.particle_params.cpu_descriptor.handle.count	0	4	3016	-1	0	0
+L	Particle_Source	gs.particle_params.cpu_descriptor.handle.index	0	4	3020	-1	0	0
+L	Particle_Source	gs.particle_params.cpu_descriptor.handle.owner_heap	4	8	3024	-1	0	0
+L	Particle_Source	gs.particle_params.descriptor.handle.cpu_handle.ptr	0	8	3032	-1	0	0
+L	Particle_Source	gs.particle_params.descriptor.handle.gpu_handle.ptr	0	8	3040	-1	0	0
+L	Particle_Source	gs.particle_params.descriptor.handle.count	0	4	3048	-1	0	0
+L	Particle_Source	gs.particle_params.descriptor.handle.index	0	4	3052	-1	0	0
+L	Particle_Source	gs.particle_params.descriptor.handle.owner_heap	4	8	3056	-1	0	0
+L	Particle_Source	gs.alive_indices_pre_sim	4	8	3064	-1	0	0
+L	Particle_Source	gs.alive_indices_post_sim	4	8	3072	-1	0	0
+L	Particle_Source	gs.draw_argument.buffer	4	8	3080	-1	0	0
+L	Particle_Source	gs.draw_argument.offset	0	8	3088	-1	0	0
+L	Particle_Source	gs.draw_argument.stride	0	4	3096	-1	0	0
+L	Particle_Source	gs.draw_argument.size	0	4	3100	-1	0	0
+L	Particle_Source	gs.draw_argument.cpu_descriptor.handle.cpu_handle.ptr	0	8	3104	-1	0	0
+L	Particle_Source	gs.draw_argument.cpu_descriptor.handle.gpu_handle.ptr	0	8	3112	-1	0	0
+L	Particle_Source	gs.draw_argument.cpu_descriptor.handle.count	0	4	3120	-1	0	0
+L	Particle_Source	gs.draw_argument.cpu_descriptor.handle.index	0	4	3124	-1	0	0
+L	Particle_Source	gs.draw_argument.cpu_descriptor.handle.owner_heap	4	8	3128	-1	0	0
+L	Particle_Source	gs.draw_argument.descriptor.handle.cpu_handle.ptr	0	8	3136	-1	0	0
+L	Particle_Source	gs.draw_argument.descriptor.handle.gpu_handle.ptr	0	8	3144	-1	0	0
+L	Particle_Source	gs.draw_argument.descriptor.handle.count	0	4	3152	-1	0	0
+L	Particle_Source	gs.draw_argument.descriptor.handle.index	0	4	3156	-1	0	0
+L	Particle_Source	gs.draw_argument.descriptor.handle.owner_heap	4	8	3160	-1	0	0
+L	Particle_Source	gs.vertices.buffer	4	8	3168	-1	0	0
+L	Particle_Source	gs.vertices.offset	0	8	3176	-1	0	0
+L	Particle_Source	gs.vertices.stride	0	4	3184	-1	0	0
+L	Particle_Source	gs.vertices.size	0	4	3188	-1	0	0
+L	Particle_Source	gs.vertices.cpu_descriptor.handle.cpu_handle.ptr	0	8	3192	-1	0	0
+L	Particle_Source	gs.vertices.cpu_descriptor.handle.gpu_handle.ptr	0	8	3200	-1	0	0
+L	Particle_Source	gs.vertices.cpu_descriptor.handle.count	0	4	3208	-1	0	0
+L	Particle_Source	gs.vertices.cpu_descriptor.handle.index	0	4	3212	-1	0	0
+L	Particle_Source	gs.vertices.cpu_descriptor.handle.owner_heap	4	8	3216	-1	0	0
+L	Particle_Source	gs.vertices.descriptor.handle.cpu_handle.ptr	0	8	3224	-1	0	0
+L	Particle_Source	gs.vertices.descriptor.handle.gpu_handle.ptr	0	8	3232	-1	0	0
+L	Particle_Source	gs.vertices.descriptor.handle.count	0	4	3240	-1	0	0
+L	Particle_Source	gs.vertices.descriptor.handle.index	0	4	3244	-1	0	0
+L	Particle_Source	gs.vertices.descriptor.handle.owner_heap	4	8	3248	-1	0	0
+L	Particle_Source	gs.vertex_node	4	8	3256	-1	0	0
+L	Particle_Source	gs.vertex_size	0	4	3264	-1	0	0
+L	Particle_Source	gs.allocated_particles	0	8	3272	-1	0	0
+L	Particle_Source	gs.total_size	0	4	3280	-1	0	0
+L	Particle_Source	type	11	8	3296	-1	0	0
+L	Particle_Source	originating_source	18	4	3304	-1	0	0
+L	Particle_Source	override_max_particle_count	0	8	3312	-1	0	0
+L	Particle_Source	editor_dt_multiplier	1	4	3320	-1	0	0
+L	Particle_Source	run_render_step	2	1	3324	-1	0	0
+L	Particle_Source	next_burst_time	1	8	3328	-1	0	0
+L	Particle_Source	remaining_bursts_inclusive	0	8	3336	-1	0	0
+L	Particle_Source	color_gradient_texture	4	8	3344	-1	0	0
+L	Particle_Source	opacity_over_time_graph_texture	4	8	3352	-1	0	0
+L	Particle_Source	emissive_over_time_graph_texture	4	8	3360	-1	0	0
+L	Particle_Source	speed_over_time_graph_texture	4	8	3368	-1	0	0
+L	Particle_Source	scale_x_over_time_graph_texture	4	8	3376	-1	0	0
+L	Particle_Source	scale_y_over_time_graph_texture	4	8	3384	-1	0	0
+L	Particle_Source	anim_frame_over_time_graph_texture	4	8	3392	-1	0	0
+L	Particle_Source	turb_intensity_over_time_graph_texture	4	8	3400	-1	0	0
+L	Particle_Source	color_override.x	1	4	3408	-1	0	0
+L	Particle_Source	color_override.y	1	4	3412	-1	0	0
+L	Particle_Source	color_override.z	1	4	3416	-1	0	0
+L	Particle_Source	color_override.w	1	4	3420	-1	0	0
+L	Particle_Source	keep_alive_when_not_producing	2	1	3424	-1	0	0
+L	Particle_Source	do_params_update	2	1	3425	-1	0	0
+L	Particle_Source	entity_c_id	0	4	3428	-1	0	0
+L	Particle_Source	initial_buffer_factor	0	4	3432	-1	0	0
+L	Particle_Source	simulated_frame_index	0	8	3440	-1	0	0
+L	Per_Screen_Audio	sfx_tag	3	16	816	-1	0	0
+L	Per_Screen_Audio	aux_bus	3	16	832	-1	0	0
+L	Per_Screen_Audio	footstep_material	3	16	848	-1	0	0
+L	Per_Screen_Audio	enter_event	3	16	864	-1	0	0
+L	Per_Screen_Audio	music_tag	3	16	880	-1	0	0
+L	Per_Screen_Audio	reset_sound_time_on_first_enter	2	1	896	-1	0	0
+L	Per_Screen_Audio	sound_time_has_been_reset	2	1	897	-1	0	0
+L	Playtest_Note	username	3	16	816	-1	0	0
+L	Playtest_Note	time_string	3	16	832	-1	0	0
+L	Playtest_Note	text	3	16	848	-1	0	0
+L	Point_Light	type	11	8	816	-1	0	0
+L	Point_Light	brightness_units	11	1	824	-1	0	0
+L	Point_Light	brightness	1	4	828	-1	0	0
+L	Point_Light	pulse_frequency	1	4	832	-1	0	0
+L	Point_Light	noise_frequency	1	4	836	-1	0	0
+L	Point_Light	noise_weight	1	4	840	-1	0	0
+L	Point_Light	sync_with_id	18	4	844	-1	0	0
+L	Point_Light	casts_omni_shadows	2	1	848	-1	0	0
+L	Point_Light	casts_volumetric_shadows	2	1	849	-1	0	0
+L	Point_Light	volumetric_scattering_intensity	1	4	852	-1	0	0
+L	Point_Light	shadow_softness	1	4	856	-1	0	0
+L	Point_Light	contact_hardening_shadows	2	1	860	-1	0	0
+L	Point_Light	tube_radius	1	4	864	-1	0	0
+L	Point_Light	tube_length	1	4	868	-1	0	0
+L	Point_Light	glare_reduction	1	4	872	-1	0	0
+L	Point_Light	outer_radius	1	4	876	-1	0	0
+L	Point_Light	inner_angle	1	4	880	-1	0	0
+L	Point_Light	outer_angle	1	4	884	-1	0	0
+L	Point_Light	shadow_map_index	0	8	888	-1	0	0
+L	Point_Light	volumetric_shadow_map_index	0	8	896	-1	0	0
+L	Point_Light	near_plane	1	4	904	-1	0	0
+L	Point_Light	far_plane	1	4	908	-1	0	0
+L	Point_Light	relative_to_ec	2	1	912	-1	0	0
+L	Point_Light	delete_on_undo	2	1	913	-1	0	0
+L	Point_Light	source_id	18	4	916	-1	0	0
+L	Point_Light	fade_in_start	1	8	920	-1	0	0
+L	Point_Light	fade_out_start	1	8	928	-1	0	0
+L	Point_Light	fade_duration	1	4	936	-1	0	0
+L	Procedurally_Animating	bobbing_x.period	1	4	816	-1	0	0
+L	Procedurally_Animating	bobbing_x.period_alt	1	4	820	-1	0	0
+L	Procedurally_Animating	bobbing_x.amplitude	1	4	824	-1	0	0
+L	Procedurally_Animating	bobbing_x.amplitude_alt	1	4	828	-1	0	0
+L	Procedurally_Animating	bobbing_y.period	1	4	832	-1	0	0
+L	Procedurally_Animating	bobbing_y.period_alt	1	4	836	-1	0	0
+L	Procedurally_Animating	bobbing_y.amplitude	1	4	840	-1	0	0
+L	Procedurally_Animating	bobbing_y.amplitude_alt	1	4	844	-1	0	0
+L	Procedurally_Animating	bobbing_z.period	1	4	848	-1	0	0
+L	Procedurally_Animating	bobbing_z.period_alt	1	4	852	-1	0	0
+L	Procedurally_Animating	bobbing_z.amplitude	1	4	856	-1	0	0
+L	Procedurally_Animating	bobbing_z.amplitude_alt	1	4	860	-1	0	0
+L	Procedurally_Animating	swaying_x.period	1	4	864	-1	0	0
+L	Procedurally_Animating	swaying_x.period_alt	1	4	868	-1	0	0
+L	Procedurally_Animating	swaying_x.amplitude	1	4	872	-1	0	0
+L	Procedurally_Animating	swaying_x.amplitude_alt	1	4	876	-1	0	0
+L	Procedurally_Animating	swaying_y.period	1	4	880	-1	0	0
+L	Procedurally_Animating	swaying_y.period_alt	1	4	884	-1	0	0
+L	Procedurally_Animating	swaying_y.amplitude	1	4	888	-1	0	0
+L	Procedurally_Animating	swaying_y.amplitude_alt	1	4	892	-1	0	0
+L	Procedurally_Animating	swaying_z.period	1	4	896	-1	0	0
+L	Procedurally_Animating	swaying_z.period_alt	1	4	900	-1	0	0
+L	Procedurally_Animating	swaying_z.amplitude	1	4	904	-1	0	0
+L	Procedurally_Animating	swaying_z.amplitude_alt	1	4	908	-1	0	0
+L	Procedurally_Animating	spinning_x_period	1	4	912	-1	0	0
+L	Procedurally_Animating	spinning_y_period	1	4	916	-1	0	0
+L	Procedurally_Animating	spinning_z_period	1	4	920	-1	0	0
+L	Procedurally_Animating	overhead_map_flags	11	1	924	-1	0	0
+L	Procedurally_Animating	bobbing_x_state.delta	1	4	928	-1	0	0
+L	Procedurally_Animating	bobbing_x_state.going_down	2	1	932	-1	0	0
+L	Procedurally_Animating	bobbing_x_state.period	1	4	936	-1	0	0
+L	Procedurally_Animating	bobbing_x_state.amplitude_start	1	4	940	-1	0	0
+L	Procedurally_Animating	bobbing_x_state.amplitude_end	1	4	944	-1	0	0
+L	Procedurally_Animating	bobbing_y_state.delta	1	4	948	-1	0	0
+L	Procedurally_Animating	bobbing_y_state.going_down	2	1	952	-1	0	0
+L	Procedurally_Animating	bobbing_y_state.period	1	4	956	-1	0	0
+L	Procedurally_Animating	bobbing_y_state.amplitude_start	1	4	960	-1	0	0
+L	Procedurally_Animating	bobbing_y_state.amplitude_end	1	4	964	-1	0	0
+L	Procedurally_Animating	bobbing_z_state.delta	1	4	968	-1	0	0
+L	Procedurally_Animating	bobbing_z_state.going_down	2	1	972	-1	0	0
+L	Procedurally_Animating	bobbing_z_state.period	1	4	976	-1	0	0
+L	Procedurally_Animating	bobbing_z_state.amplitude_start	1	4	980	-1	0	0
+L	Procedurally_Animating	bobbing_z_state.amplitude_end	1	4	984	-1	0	0
+L	Procedurally_Animating	swaying_x_state.delta	1	4	988	-1	0	0
+L	Procedurally_Animating	swaying_x_state.going_down	2	1	992	-1	0	0
+L	Procedurally_Animating	swaying_x_state.period	1	4	996	-1	0	0
+L	Procedurally_Animating	swaying_x_state.amplitude_start	1	4	1000	-1	0	0
+L	Procedurally_Animating	swaying_x_state.amplitude_end	1	4	1004	-1	0	0
+L	Procedurally_Animating	swaying_y_state.delta	1	4	1008	-1	0	0
+L	Procedurally_Animating	swaying_y_state.going_down	2	1	1012	-1	0	0
+L	Procedurally_Animating	swaying_y_state.period	1	4	1016	-1	0	0
+L	Procedurally_Animating	swaying_y_state.amplitude_start	1	4	1020	-1	0	0
+L	Procedurally_Animating	swaying_y_state.amplitude_end	1	4	1024	-1	0	0
+L	Procedurally_Animating	swaying_z_state.delta	1	4	1028	-1	0	0
+L	Procedurally_Animating	swaying_z_state.going_down	2	1	1032	-1	0	0
+L	Procedurally_Animating	swaying_z_state.period	1	4	1036	-1	0	0
+L	Procedurally_Animating	swaying_z_state.amplitude_start	1	4	1040	-1	0	0
+L	Procedurally_Animating	swaying_z_state.amplitude_end	1	4	1044	-1	0	0
+L	Procedurally_Animating	spinning_t.x	1	4	1048	-1	0	0
+L	Procedurally_Animating	spinning_t.y	1	4	1052	-1	0	0
+L	Procedurally_Animating	spinning_t.z	1	4	1056	-1	0	0
+L	Promesst_Light	color	11	8	816	-1	0	0
+L	Promesst_Light	powered	2	1	824	-1	0	0
+L	Promesst_Light	randomized_delay_capacity	1	4	828	-1	0	0
+L	Promesst_Light	number_of_lifeforms_powered	0	4	832	-1	0	0
+L	Promesst_Light	reflected_vertically	2	1	836	-1	0	0
+L	Promesst_Light	vertical_down	2	1	837	-1	0	0
+L	Promesst_Light	vertical_up	2	1	838	-1	0	0
+L	Promesst_Light	additive_intensity_factor	1	4	840	-1	0	0
+L	Promesst_Light	backing_intensity_factor	1	4	844	-1	0	0
+L	Promesst_Light	very_z_visibility_factor	1	4	848	-1	0	0
+L	Promesst_Light	fade_out_depth	1	4	852	-1	0	0
+L	Promesst_Light	fade_in_depth	1	4	856	-1	0	0
+L	Promesst_Light	beam.color	11	8	864	-1	0	0
+L	Promesst_Light	beam.direction.x	1	4	872	-1	0	0
+L	Promesst_Light	beam.direction.y	1	4	876	-1	0	0
+L	Promesst_Light	beam.direction.z	1	4	880	-1	0	0
+L	Promesst_Light	beam.powered	2	1	884	-1	0	0
+L	Promesst_Light	beam.power_changed	2	1	885	-1	0	0
+L	Promesst_Light	beam.on_t	1	4	888	-1	0	0
+L	Promesst_Light	beam.on_t_plus_extra	1	4	892	-1	0	0
+L	Promesst_Light	beam.originating_entity	4	8	896	-1	0	0
+L	Promesst_Light	beam.activity_t	1	4	904	-1	0	0
+L	Promesst_Light	beam.use_t	1	4	908	-1	0	0
+L	Promesst_Light	beam.use_t_target	1	4	912	-1	0	0
+L	Promesst_Light	beam.use_direction	1	4	916	-1	0	0
+L	Promesst_Light	beam.position_samples	8	40	920	7	32	-1
+L	Promesst_Light	beam.dragon_segments	8	40	960	7	36	-1
+L	Promesst_Light	beam.nudged_position.x	1	4	1000	-1	0	0
+L	Promesst_Light	beam.nudged_position.y	1	4	1004	-1	0	0
+L	Promesst_Light	beam.nudged_position.z	1	4	1008	-1	0	0
+L	Promesst_Light	beam.nudged_orientation.x	1	4	1012	-1	0	0
+L	Promesst_Light	beam.nudged_orientation.y	1	4	1016	-1	0	0
+L	Promesst_Light	beam.nudged_orientation.z	1	4	1020	-1	0	0
+L	Promesst_Light	beam.nudged_orientation.w	1	4	1024	-1	0	0
+L	Promesst_Light	beam.visual_beam_segments	8	40	1032	7	120	-1
+L	Promesst_Light	beam.total_length	1	4	1072	-1	0	0
+L	Promesst_Light	beam.inside_terrain_base_color_factor_override	1	4	1076	-1	0	0
+L	Promesst_Light	beam.inside_terrain_ring_density_factor_override	1	4	1080	-1	0	0
+L	Promesst_Light	beam.result.entities_hit	8	40	1088	7	32	-1
+L	Promesst_Light	beam.result.num_steps	0	4	1128	-1	0	0
+L	Promesst_Light	beam.result.first_valid_position.x	1	4	1132	-1	0	0
+L	Promesst_Light	beam.result.first_valid_position.y	1	4	1136	-1	0	0
+L	Promesst_Light	beam.result.first_valid_position.z	1	4	1140	-1	0	0
+L	Promesst_Light	beam.result.last_valid_position.x	1	4	1144	-1	0	0
+L	Promesst_Light	beam.result.last_valid_position.y	1	4	1148	-1	0	0
+L	Promesst_Light	beam.result.last_valid_position.z	1	4	1152	-1	0	0
+L	Promesst_Light	beam.result.outgoing_direction.x	1	4	1156	-1	0	0
+L	Promesst_Light	beam.result.outgoing_direction.y	1	4	1160	-1	0	0
+L	Promesst_Light	beam.result.outgoing_direction.z	1	4	1164	-1	0	0
+L	Promesst_Light	beam.result.hit_egg	4	8	1168	-1	0	0
+L	Promesst_Light	beam.result.ended_due_to_out_of_bounds	2	1	1176	-1	0	0
+L	Ripples	height	1	4	816	-1	0	0
+L	Ripples	num_sprites	0	4	820	-1	0	0
+L	Ripples	image	4	8	824	-1	0	0
+L	Ripples	size.low	1	4	832	-1	0	0
+L	Ripples	size.high	1	4	836	-1	0	0
+L	Ripples	size.control	11	8	840	-1	0	0
+L	Ripples	growth_rate.low	1	4	848	-1	0	0
+L	Ripples	growth_rate.high	1	4	852	-1	0	0
+L	Ripples	growth_rate.control	11	8	856	-1	0	0
+L	Ripples	lifetime.low	1	4	864	-1	0	0
+L	Ripples	lifetime.high	1	4	868	-1	0	0
+L	Ripples	lifetime.control	11	8	872	-1	0	0
+L	Ripples	fade_in_seconds.low	1	4	880	-1	0	0
+L	Ripples	fade_in_seconds.high	1	4	884	-1	0	0
+L	Ripples	fade_in_seconds.control	11	8	888	-1	0	0
+L	Ripples	fade_out_seconds.low	1	4	896	-1	0	0
+L	Ripples	fade_out_seconds.high	1	4	900	-1	0	0
+L	Ripples	fade_out_seconds.control	11	8	904	-1	0	0
+L	Ripples	motion_arc.low	1	4	912	-1	0	0
+L	Ripples	motion_arc.high	1	4	916	-1	0	0
+L	Ripples	motion_arc.control	11	8	920	-1	0	0
+L	Ripples	speed.low	1	4	928	-1	0	0
+L	Ripples	speed.high	1	4	932	-1	0	0
+L	Ripples	speed.control	11	8	936	-1	0	0
+L	Ripples	props.box_extents.x	1	4	944	-1	0	0
+L	Ripples	props.box_extents.y	1	4	948	-1	0	0
+L	Ripples	props.box_extents.z	1	4	952	-1	0	0
+L	Ripples	props.frame_thickness	1	4	956	-1	0	0
+L	Ripples	props.segment_length_on	1	4	960	-1	0	0
+L	Ripples	props.segment_length_off	1	4	964	-1	0	0
+L	Ripples	props.inner_length	1	4	968	-1	0	0
+L	Ripples	props._reserved	1	4	972	-1	0	0
+L	Ripples	splashes	8	8192	976	7	64	128
+L	Rock	speed_mod	11	1	816	-1	0	0
+L	Rock	properties	11	2	818	-1	0	0
+L	Rock	move_theta	1	4	820	-1	0	0
+L	Rock	num_out_of_bounds_skips	0	8	824	-1	0	0
+L	Rock	transmuted_from_entity_type	11	1	832	-1	0	0
+L	Rock	transmute_stashed_tint_color_a.x	1	4	836	-1	0	0
+L	Rock	transmute_stashed_tint_color_a.y	1	4	840	-1	0	0
+L	Rock	transmute_stashed_tint_color_a.z	1	4	844	-1	0	0
+L	Rock	transmute_stashed_tint_color_a.w	1	4	848	-1	0	0
+L	Rock	transmute_stashed_tint_color_b.x	1	4	852	-1	0	0
+L	Rock	transmute_stashed_tint_color_b.y	1	4	856	-1	0	0
+L	Rock	transmute_stashed_tint_color_b.z	1	4	860	-1	0	0
+L	Rock	transmute_stashed_tint_color_b.w	1	4	864	-1	0	0
+L	Rock	transmute_stashed_root_color_a0.x	1	4	868	-1	0	0
+L	Rock	transmute_stashed_root_color_a0.y	1	4	872	-1	0	0
+L	Rock	transmute_stashed_root_color_a0.z	1	4	876	-1	0	0
+L	Rock	transmute_stashed_root_color_a0.w	1	4	880	-1	0	0
+L	Rock	transmute_stashed_root_color_a1.x	1	4	884	-1	0	0
+L	Rock	transmute_stashed_root_color_a1.y	1	4	888	-1	0	0
+L	Rock	transmute_stashed_root_color_a1.z	1	4	892	-1	0	0
+L	Rock	transmute_stashed_root_color_a1.w	1	4	896	-1	0	0
+L	Rock	transmute_stashed_mesh	4	8	904	-1	0	0
+L	Rock	transmute_stashed_skill_flags	11	4	912	-1	0	0
+L	Rock	transmute_stashed_inventory_flags	11	4	916	-1	0	0
+L	Rock	transmute_stashed_turn_order_id	18	4	920	-1	0	0
+L	Rock	transmute_spawner_source_id	18	4	924	-1	0	0
+L	Rock	time_started_skipping	1	8	928	-1	0	0
+L	Rock	flipping_t	1	4	936	-1	0	0
+L	Rock	flipping_axis.x	1	4	940	-1	0	0
+L	Rock	flipping_axis.y	1	4	944	-1	0	0
+L	Rock	flipping_axis.z	1	4	948	-1	0	0
+L	Rock	blend_skipping_z	1	4	952	-1	0	0
+L	Rock	charmed_t	1	4	956	-1	0	0
+L	Rock	in_wall_t	1	4	960	-1	0	0
+L	Rock	was_in_wall_cache	2	1	964	-1	0	0
+L	Rock	colors_struct.active_counts	8	10	968	0	1	10
+L	Rock	colors_struct.active_ts	8	40	980	1	4	10
+L	Rock	colors_struct.t_sum	1	4	1020	-1	0	0
+L	Rock	colors_struct.endpoint_info	8	456	1024	7	76	6
+L	Rock	colors_struct.num_endpoint_info	0	8	1480	-1	0	0
+L	Rock	colors_struct.active_beam_ids	8	40	1488	18	4	-1
+L	Rover	mirrorable	2	1	816	-1	0	0
+L	Rover	stalled	2	1	817	-1	0	0
+L	Rover	was_stalled	2	1	818	-1	0	0
+L	Rover	forward	2	1	819	-1	0	0
+L	Rover	transmute_spawner_source_id	18	4	820	-1	0	0
+L	Rover	colors_struct.active_counts	8	10	824	0	1	10
+L	Rover	colors_struct.active_ts	8	40	836	1	4	10
+L	Rover	colors_struct.t_sum	1	4	876	-1	0	0
+L	Rover	colors_struct.endpoint_info	8	456	880	7	76	6
+L	Rover	colors_struct.num_endpoint_info	0	8	1336	-1	0	0
+L	Rover	colors_struct.active_beam_ids	8	40	1344	18	4	-1
+L	Rover	forward_lights_t	1	4	1384	-1	0	0
+L	Rover	reverse_lights_t	1	4	1388	-1	0	0
+L	Rover	stalled_lights_t	1	4	1392	-1	0	0
+L	Rover	forward_lights_color.x	1	4	1396	-1	0	0
+L	Rover	forward_lights_color.y	1	4	1400	-1	0	0
+L	Rover	forward_lights_color.z	1	4	1404	-1	0	0
+L	Rover	forward_lights_color.w	1	4	1408	-1	0	0
+L	Rover	reverse_lights_color.x	1	4	1412	-1	0	0
+L	Rover	reverse_lights_color.y	1	4	1416	-1	0	0
+L	Rover	reverse_lights_color.z	1	4	1420	-1	0	0
+L	Rover	reverse_lights_color.w	1	4	1424	-1	0	0
+L	Rover	stalled_lights_color.x	1	4	1428	-1	0	0
+L	Rover	stalled_lights_color.y	1	4	1432	-1	0	0
+L	Rover	stalled_lights_color.z	1	4	1436	-1	0	0
+L	Rover	stalled_lights_color.w	1	4	1440	-1	0	0
+L	Rover	active_area_sound_flags_updated	2	1	1444	-1	0	0
+L	Rover	on_current_screen	2	1	1445	-1	0	0
+L	Rover	in_wall_t	1	4	1448	-1	0	0
+L	Rubble	rubble_type	11	1	816	-1	0	0
+L	Rubble	source_entity_id	18	4	820	-1	0	0
+L	Settings	grid.squares_x	0	8	816	-1	0	0
+L	Settings	grid.squares_y	0	8	824	-1	0	0
+L	Settings	grid.num_squares	0	8	832	-1	0	0
+L	Settings	grid.wrapping	2	1	840	-1	0	0
+L	Settings	grid.corner.x	0	4	844	-1	0	0
+L	Settings	grid.corner.y	0	4	848	-1	0	0
+L	Settings	grid.corner.z	0	4	852	-1	0	0
+L	Settings	squares_z	0	4	856	-1	0	0
+L	Settings	fog_present	2	1	860	-1	0	0
+L	Settings	do_spotlight	2	1	861	-1	0	0
+L	Settings	XXX_deprecated_do_mirror_prompt_when_moving	2	1	862	-1	0	0
+L	Settings	prompt_flags	11	2	864	-1	0	0
+L	Settings	time_per_rover_update	1	4	868	-1	0	0
+L	Settings	time_per_lily_update	1	4	872	-1	0	0
+L	Settings	time_per_skip	1	4	876	-1	0	0
+L	Settings	lily_kickoff_time	1	4	880	-1	0	0
+L	Settings	falling_rate	1	4	884	-1	0	0
+L	Settings	stationary_endpoint_fall_duration	1	4	888	-1	0	0
+L	Settings	running_speed_limit	1	4	892	-1	0	0
+L	Settings	menu_title_color.x	1	4	896	-1	0	0
+L	Settings	menu_title_color.y	1	4	900	-1	0	0
+L	Settings	menu_title_color.z	1	4	904	-1	0	0
+L	Settings	menu_title_color.w	1	4	908	-1	0	0
+L	Settings	menu_item_color.x	1	4	912	-1	0	0
+L	Settings	menu_item_color.y	1	4	916	-1	0	0
+L	Settings	menu_item_color.z	1	4	920	-1	0	0
+L	Settings	menu_item_color.w	1	4	924	-1	0	0
+L	Settings	can_walk_into_water	2	1	928	-1	0	0
+L	Settings	prevent_walking_into_annihilator	2	1	929	-1	0	0
+L	Settings	per_screen_camera	2	1	930	-1	0	0
+L	Settings	allow_wizard_swap_from_below	2	1	931	-1	0	0
+L	Settings	allow_mirror_teleport_from_below	2	1	932	-1	0	0
+L	Settings	falling_blocks_player	2	1	933	-1	0	0
+L	Settings	squares_per_screen_x	0	4	936	-1	0	0
+L	Settings	squares_per_screen_y	0	4	940	-1	0	0
+L	Settings	room_margin_x	0	4	944	-1	0	0
+L	Settings	room_margin_y	0	4	948	-1	0	0
+L	Settings	per_screen_camera_corner.x	0	4	952	-1	0	0
+L	Settings	per_screen_camera_corner.y	0	4	956	-1	0	0
+L	Settings	XXX_Deprecated_sun_id_underground	18	4	960	-1	0	0
+L	Settings	XXX_Deprecated_sun_id_onground	18	4	964	-1	0	0
+L	Settings	XXX_Deprecated_sun_id_skyground	18	4	968	-1	0	0
+L	Settings	has_lower_layer	2	1	972	-1	0	0
+L	Settings	has_upper_layer	2	1	973	-1	0	0
+L	Settings	ground_z0	1	4	976	-1	0	0
+L	Settings	underground_z0	1	4	980	-1	0	0
+L	Settings	underground_barrier	1	4	984	-1	0	0
+L	Settings	skyground_z0	1	4	988	-1	0	0
+L	Settings	skyground_barrier	1	4	992	-1	0	0
+L	Settings	underground_grid_overlay_z_offset	1	4	996	-1	0	0
+L	Settings	disable_double_beam_falling	2	1	1000	-1	0	0
+L	Settings	control_prompt_hook	3	16	1008	-1	0	0
+L	Settings	has_prelude	2	1	1024	-1	0	0
+L	Settings	XXX_Deprecated_is_end2_finale	2	1	1025	-1	0	0
+L	Settings	designers	3	16	1032	-1	0	0
+L	Settings	intro_distance_override	1	4	1048	-1	0	0
+L	Settings	intro_time_override	1	4	1052	-1	0	0
+L	Settings	intro_fov_override	1	4	1056	-1	0	0
+L	Settings	outro_distance_override	1	4	1060	-1	0	0
+L	Settings	outro_time_override	1	4	1064	-1	0	0
+L	Settings	XXX_deprecated_is_overworld	2	1	1068	-1	0	0
+L	Settings	special_level	11	1	1069	-1	0	0
+L	Settings	disable_local_area_map	2	1	1070	-1	0	0
+L	Settings	force_wrapping_override_despite_per_screen	2	1	1071	-1	0	0
+L	Settings	wrapping_override	11	1	1072	-1	0	0
+L	Settings	fast_travel_corner.x	0	4	1076	-1	0	0
+L	Settings	fast_travel_corner.y	0	4	1080	-1	0	0
+L	Settings	fast_travel_extents.x	0	4	1084	-1	0	0
+L	Settings	fast_travel_extents.y	0	4	1088	-1	0	0
+L	Settings	primary_view_reenablement_marker	18	4	1092	-1	0	0
+L	Settings	draw_gems_hud	2	1	1096	-1	0	0
+L	Settings	mirror_beam_radius_factor	1	4	1100	-1	0	0
+L	Settings	mirror_beam_intensity_factor	1	4	1104	-1	0	0
+L	Settings	mirror_mirage_intensity_factor	1	4	1108	-1	0	0
+L	Settings	promesst_beam_intensity_factor	1	4	1112	-1	0	0
+L	Settings	identity_teleport_factor	1	4	1116	-1	0	0
+L	Settings	underground_room_highlight_dimming_factor	1	4	1120	-1	0	0
+L	Settings	lily_ambient_motion_factor	1	4	1124	-1	0	0
+L	Settings	bard_aura_intensity_factor	1	4	1128	-1	0	0
+L	Settings	room_power_effect_intensity_factor	1	4	1132	-1	0	0
+L	Settings	shadow_cascade_count	0	1	1136	-1	0	0
+L	Settings	shadow_cascade_split_type	11	1	1137	-1	0	0
+L	Settings	shadow_cascade_split_percentages	8	12	1140	1	4	3
+L	Settings	shadow_cascade_blend_factor	1	4	1152	-1	0	0
+L	Settings	shadow_max_visible_distance	1	4	1156	-1	0	0
+L	Settings	shadow_max_cast_distance	1	4	1160	-1	0	0
+L	Settings	safe_zone_fov_tweak	1	4	1164	-1	0	0
+L	Settings	lock_grid	2	1	1168	-1	0	0
+L	Settings	story_tag	3	16	1176	-1	0	0
+L	Settings	intro_cutscene	3	16	1192	-1	0	0
+L	Settings	outro_cutscene	3	16	1208	-1	0	0
+L	Settings	story_proc	3	16	1224	-1	0	0
+L	Settings	story_proc_arg_string	3	16	1240	-1	0	0
+L	Settings	story_proc_arg_int	0	8	1256	-1	0	0
+L	Settings	default_footstep_material	3	16	1264	-1	0	0
+L	Settings	default_aux_bus	3	16	1280	-1	0	0
+L	Settings	sound_level_name	3	16	1296	-1	0	0
+L	Settings	level_data_version	0	8	1312	-1	0	0
+L	Shadow_Decal	texture	4	8	816	-1	0	0
+L	Sign	line1	3	16	816	-1	0	0
+L	Sign	line2	3	16	832	-1	0	0
+L	Sign	line3	3	16	848	-1	0	0
+L	Sign	image	4	8	864	-1	0	0
+L	Sign	image_y_scale	1	4	872	-1	0	0
+L	Sign	line_stride_factor	1	4	876	-1	0	0
+L	Sign	display_hook	11	2	880	-1	0	0
+L	Sign	color.x	1	4	884	-1	0	0
+L	Sign	color.y	1	4	888	-1	0	0
+L	Sign	color.z	1	4	892	-1	0	0
+L	Sign	color.w	1	4	896	-1	0	0
+L	Sign	y1	1	4	900	-1	0	0
+L	Sign	y2	1	4	904	-1	0	0
+L	Sign	text_y	1	4	908	-1	0	0
+L	Sign	unlock_freezers_with_rank	0	1	912	-1	0	0
+L	Sign	gold_room_connection_unlocker	2	1	913	-1	0	0
+L	Sign	rank_satisfied	2	1	914	-1	0	0
+L	Sign	tower_id	18	4	916	-1	0	0
+L	Sign	demo_phase	11	1	920	-1	0	0
+L	Sign	turn_away_bark	3	16	928	-1	0	0
+L	Sign	turn_away_bark_played	2	1	944	-1	0	0
+L	Sign	look_at_bark	3	16	952	-1	0	0
+L	Sign	look_at_bark_played	2	1	968	-1	0	0
+L	Sky	visible_in_game	2	1	816	-1	0	0
+L	Sky	brightness_units	11	1	817	-1	0	0
+L	Sky	brightness	1	4	820	-1	0	0
+L	Spawner	spawned_entity_id	18	4	816	-1	0	0
+L	Spawner	skill_flags	11	4	820	-1	0	0
+L	Spawner	ignore_switches	2	1	824	-1	0	0
+L	Spawner	gate_resetter	2	1	825	-1	0	0
+L	Spawner	hardcoded_entity_id	18	4	828	-1	0	0
+L	Spawner	ocean_resetter	18	4	832	-1	0	0
+L	Spawner	my_entity_is_flat	2	1	836	-1	0	0
+L	Spawner	mirage_brightness	1	4	840	-1	0	0
+L	Spawner	prototype_entity_to_clone	4	8	848	-1	0	0
+L	Spawner	mirage_on_t	1	4	856	-1	0	0
+L	Spawner	mirage_intensity	1	4	860	-1	0	0
+L	Spawner	activator_1	18	4	864	-1	0	0
+L	Spawner	activator_2	18	4	868	-1	0	0
+L	Spawner	active_t	1	4	872	-1	0	0
+L	Spawner	mirage_is_blocked	2	1	876	-1	0	0
+L	Stairs	other_end_id	18	4	816	-1	0	0
+L	Stairs	platform_id	18	4	820	-1	0	0
+L	Statue	animation	3	16	816	-1	0	0
+L	Statue	animation_time	1	4	832	-1	0	0
+L	Statue	visibility_mask	0	4	836	-1	0	0
+L	Statue	animation_state.time_to_next_fidget	1	4	840	-1	0	0
+L	Statue	animation_state.animation_state.entity	4	8	848	-1	0	0
+L	Statue	animation_state.animation_state.node_index	0	8	856	-1	0	0
+L	Statue	animation_state.animation_state.animation_names	4	8	864	-1	0	0
+L	Statue	animation_state.animation_state.waiting_on_arc	4	8	872	-1	0	0
+L	Statue	animation_state.animation_state.switched_to_first_node	2	1	880	-1	0	0
+L	Statue	animation_state.animation_state.sent_decel_message	2	1	881	-1	0	0
+L	Statue	animation_state.animation_state.node_name	3	16	888	-1	0	0
+L	Statue	animation_state.sent_going_far	2	1	904	-1	0	0
+L	Statue	animation_state.sent_decel_message	2	1	905	-1	0	0
+L	Statue	sent_message	2	1	912	-1	0	0
+L	Sun	sun_color.x	1	4	816	-1	0	0
+L	Sun	sun_color.y	1	4	820	-1	0	0
+L	Sun	sun_color.z	1	4	824	-1	0	0
+L	Sun	sun_brightness_units	11	1	828	-1	0	0
+L	Sun	sun_brightness	1	4	832	-1	0	0
+L	Sun	sun_volumetric_scattering_intensity	1	4	836	-1	0	0
+L	Sun	shadow_softness	1	4	840	-1	0	0
+L	Switch	flavor	0	8	816	-1	0	0
+L	Switch	existence_group	18	4	824	-1	0	0
+L	Switch	pressed	2	1	828	-1	0	0
+L	Switch	special_type	11	1	829	-1	0	0
+L	Teleporter	target_id	18	4	816	-1	0	0
+L	Teleporter	teleporter_type	11	1	820	-1	0	0
+L	Teleporter	enabled_t_target	1	4	824	-1	0	0
+L	Teleporter	also_discover	18	4	828	-1	0	0
+L	Teleporter	also_discover2	18	4	832	-1	0	0
+L	Teleporter	also_exist_this_group_id	18	4	836	-1	0	0
+L	Teleporter	discovered	2	1	840	-1	0	0
+L	Teleporter	gold_room_endpoint	2	1	841	-1	0	0
+L	Teleporter	color_undiscovered.x	1	4	844	-1	0	0
+L	Teleporter	color_undiscovered.y	1	4	848	-1	0	0
+L	Teleporter	color_undiscovered.z	1	4	852	-1	0	0
+L	Teleporter	color_undiscovered.w	1	4	856	-1	0	0
+L	Teleporter	color_discovered.x	1	4	860	-1	0	0
+L	Teleporter	color_discovered.y	1	4	864	-1	0	0
+L	Teleporter	color_discovered.z	1	4	868	-1	0	0
+L	Teleporter	color_discovered.w	1	4	872	-1	0	0
+L	Teleporter	XXX_deprecated_tranche	0	1	876	-1	0	0
+L	Teleporter	enabled_t	1	4	880	-1	0	0
+L	Teleporter	discovered_t	1	4	884	-1	0	0
+L	Temporary_Splash	magnitude	1	4	816	-1	0	0
+L	Temporary_Splash	thickness_scale	1	4	820	-1	0	0
+L	Temporary_Splash	elapsed	1	4	824	-1	0	0
+L	Temporary_Splash	duration	1	4	828	-1	0	0
+L	Temporary_Splash	random_state.low	0	8	832	-1	0	0
+L	Temporary_Splash	random_state.high	0	8	840	-1	0	0
+L	Tower	tower_flags	11	2	816	-1	0	0
+L	Tower	teleporter_id	18	4	820	-1	0	0
+L	Tower	activated	2	1	824	-1	0	0
+L	Tower	activated_t	1	4	828	-1	0	0
+L	Tower	levels_required	0	2	832	-1	0	0
+L	Tower	status_bitmap	4	8	840	-1	0	0
+L	Tower	status_bitmap_gold	4	8	848	-1	0	0
+L	Tower	total_normal_levels	0	4	856	-1	0	0
+L	Tower	solved_normal_levels	0	4	860	-1	0	0
+L	Tower	total_dropdown_levels	0	4	864	-1	0	0
+L	Tower	solved_dropdown_levels	0	4	868	-1	0	0
+L	Treasure	treasure_index	0	1	816	-1	0	0
+L	Treasure	found	2	1	817	-1	0	0
+L	Treasure_Display	treasure_index	0	1	816	-1	0	0
+L	Treasure_Display	mesh_if_unacquired	4	8	824	-1	0	0
+L	Treasure_Display	mesh_if_acquired	4	8	832	-1	0	0
+L	Treasure_Display	treasure_mesh_id	18	4	840	-1	0	0
+L	Tree	transmute_spawner_source_id	18	4	816	-1	0	0
+L	Tree	transmute_stashed_rock_mesh	4	8	824	-1	0	0
+L	Tree	transmute_stashed_rock_tint_color_a.x	1	4	832	-1	0	0
+L	Tree	transmute_stashed_rock_tint_color_a.y	1	4	836	-1	0	0
+L	Tree	transmute_stashed_rock_tint_color_a.z	1	4	840	-1	0	0
+L	Tree	transmute_stashed_rock_tint_color_a.w	1	4	844	-1	0	0
+L	Tree	transmute_stashed_rock_tint_color_b.x	1	4	848	-1	0	0
+L	Tree	transmute_stashed_rock_tint_color_b.y	1	4	852	-1	0	0
+L	Tree	transmute_stashed_rock_tint_color_b.z	1	4	856	-1	0	0
+L	Tree	transmute_stashed_rock_tint_color_b.w	1	4	860	-1	0	0
+L	Tree	default_transmute_tint_color_a.x	1	4	864	-1	0	0
+L	Tree	default_transmute_tint_color_a.y	1	4	868	-1	0	0
+L	Tree	default_transmute_tint_color_a.z	1	4	872	-1	0	0
+L	Tree	default_transmute_tint_color_a.w	1	4	876	-1	0	0
+L	Tree	default_transmute_tint_color_b.x	1	4	880	-1	0	0
+L	Tree	default_transmute_tint_color_b.y	1	4	884	-1	0	0
+L	Tree	default_transmute_tint_color_b.z	1	4	888	-1	0	0
+L	Tree	default_transmute_tint_color_b.w	1	4	892	-1	0	0
+L	Tree	roots_tint_color_a0.x	1	4	896	-1	0	0
+L	Tree	roots_tint_color_a0.y	1	4	900	-1	0	0
+L	Tree	roots_tint_color_a0.z	1	4	904	-1	0	0
+L	Tree	roots_tint_color_a0.w	1	4	908	-1	0	0
+L	Tree	roots_tint_color_a1.x	1	4	912	-1	0	0
+L	Tree	roots_tint_color_a1.y	1	4	916	-1	0	0
+L	Tree	roots_tint_color_a1.z	1	4	920	-1	0	0
+L	Tree	roots_tint_color_a1.w	1	4	924	-1	0	0
+L	Tree	roots_tint_color_b0.x	1	4	928	-1	0	0
+L	Tree	roots_tint_color_b0.y	1	4	932	-1	0	0
+L	Tree	roots_tint_color_b0.z	1	4	936	-1	0	0
+L	Tree	roots_tint_color_b0.w	1	4	940	-1	0	0
+L	Tree	roots_tint_color_b1.x	1	4	944	-1	0	0
+L	Tree	roots_tint_color_b1.y	1	4	948	-1	0	0
+L	Tree	roots_tint_color_b1.z	1	4	952	-1	0	0
+L	Tree	roots_tint_color_b1.w	1	4	956	-1	0	0
+L	Turbulence	alpha	1	4	816	-1	0	0
+L	Turbulence	lifetime	1	4	820	-1	0	0
+L	Turbulence	dying	2	1	824	-1	0	0
+L	Turbulence	kind	11	1	825	-1	0	0
+L	Turbulence	particle_group_id	18	4	828	-1	0	0
+L	Turbulence	splashes	8	512	832	7	64	8
+L	View_Giver	map_overview_id	18	4	816	-1	0	0
+L	View_Giver	map_overview_id_2	18	4	820	-1	0	0
+L	View_Giver	viewpoint_name	3	16	824	-1	0	0
+L	View_Giver	activation_order	0	1	840	-1	0	0
+L	View_Giver	enablement_proc	11	1	841	-1	0	0
+L	View_Giver	enablement_proc_id	18	4	844	-1	0	0
+L	View_Giver	only_disable_if_this_giver_is_taken	18	4	848	-1	0	0
+L	View_Giver	activation_proc	11	1	852	-1	0	0
+L	View_Giver	activation_proc_id	18	4	856	-1	0	0
+L	View_Giver	disable_default_view_if_enabled	2	1	860	-1	0	0
+L	View_Giver	disable_default_view_if_taken	2	1	861	-1	0	0
+L	View_Giver	disable_default_view_if_not_in_prelude	2	1	862	-1	0	0
+L	Voice_Log	name	3	16	816	-1	0	0
+L	Voice_Log	sync_offset	1	4	832	-1	0	0
+L	Voice_Log	played	2	1	836	-1	0	0
+L	Voice_Log	design_illustrations_only	2	1	837	-1	0	0
+L	Voice_Log	author	11	1	838	-1	0	0
+L	Voice_Log	time_last_activated	1	8	840	-1	0	0
+L	Voice_Log	light_color_playing.x	1	4	848	-1	0	0
+L	Voice_Log	light_color_playing.y	1	4	852	-1	0	0
+L	Voice_Log	light_color_playing.z	1	4	856	-1	0	0
+L	Voice_Log	light_color_unplayed.x	1	4	860	-1	0	0
+L	Voice_Log	light_color_unplayed.y	1	4	864	-1	0	0
+L	Voice_Log	light_color_unplayed.z	1	4	868	-1	0	0
+L	Voice_Log	light_color.x	1	4	872	-1	0	0
+L	Voice_Log	light_color.y	1	4	876	-1	0	0
+L	Voice_Log	light_color.z	1	4	880	-1	0	0
+L	Voice_Log	light_color.w	1	4	884	-1	0	0
+L	Wall_Set	wall_data.corner.x	0	4	816	-1	0	0
+L	Wall_Set	wall_data.corner.y	0	4	820	-1	0	0
+L	Wall_Set	wall_data.corner.z	0	4	824	-1	0	0
+L	Wall_Set	wall_data.dimensions.x	0	4	828	-1	0	0
+L	Wall_Set	wall_data.dimensions.y	0	4	832	-1	0	0
+L	Wall_Set	wall_data.dimensions.z	0	4	836	-1	0	0
+L	Wall_Set	wall_data.bits.slots	8	16	840	0	8	-1
+L	Wall_Set	wall_data.bits.count	0	8	856	-1	0	0
+L	Wall_Set	audio_region	3	16	880	-1	0	0
+L	Wall_Set	kind	11	1	896	-1	0	0
+L	Wall_Set	ocean_hole_id	18	4	900	-1	0	0
+L	Wardrobe	skill_flags	11	4	816	-1	0	0
+L	Wardrobe	inventory_flags	11	4	820	-1	0	0
+L	Wardrobe	usage_bark	3	16	824	-1	0	0
+L	Wardrobe	XXX_currently_unused_usage_bark_played	2	1	840	-1	0	0
+L	Wardrobe	XXX_deprecated_retain_pushing	2	1	841	-1	0	0
+L	Wind	ambient_speed	1	4	816	-1	0	0
+L	Wind	xxx_deprecated_utility.x	1	4	820	-1	0	0
+L	Wind	xxx_deprecated_utility.y	1	4	824	-1	0	0
+L	Wind	xxx_deprecated_utility.z	1	4	828	-1	0	0
+L	Wind	xxx_deprecated_utility.w	1	4	832	-1	0	0
+L	Wind	enable_gusts	2	1	836	-1	0	0
+L	Wind	gust_speed.low	1	4	840	-1	0	0
+L	Wind	gust_speed.high	1	4	844	-1	0	0
+L	Wind	gust_speed.control	11	8	848	-1	0	0
+L	Wind	gust_frequency.low	1	4	856	-1	0	0
+L	Wind	gust_frequency.high	1	4	860	-1	0	0
+L	Wind	gust_frequency.control	11	8	864	-1	0	0
+L	Wind	gust_duration.low	1	4	872	-1	0	0
+L	Wind	gust_duration.high	1	4	876	-1	0	0
+L	Wind	gust_duration.control	11	8	880	-1	0	0
+L	Wind	gust_direction_change_theta.low	1	4	888	-1	0	0
+L	Wind	gust_direction_change_theta.high	1	4	892	-1	0	0
+L	Wind	gust_direction_change_theta.control	11	8	896	-1	0	0
+L	Wind	gust_change_rate	1	4	904	-1	0	0
+L	Wind	strength_noise	2	1	908	-1	0	0
+L	Wind	str_noise_frequency	1	4	912	-1	0	0
+L	Wind	str_noise_weight	1	4	916	-1	0	0
+L	Wind	wave_frequency	1	4	920	-1	0	0
+L	Wind	wave_speed_mult_range.low	1	4	928	-1	0	0
+L	Wind	wave_speed_mult_range.high	1	4	932	-1	0	0
+L	Wind	wave_speed_mult_range.control	11	8	936	-1	0	0
+L	Wind	flutter_uv_offset.x	1	4	944	-1	0	0
+L	Wind	flutter_uv_offset.y	1	4	948	-1	0	0
+L	Wind	widget_spin	1	4	952	-1	0	0
+L	Wind	widget_rotation	1	4	956	-1	0	0
+L	Wind	current_orientation.x	1	4	960	-1	0	0
+L	Wind	current_orientation.y	1	4	964	-1	0	0
+L	Wind	current_orientation.z	1	4	968	-1	0	0
+L	Wind	current_orientation.w	1	4	972	-1	0	0
+L	Wind	current_speed	1	4	976	-1	0	0
+L	Wind	target_speed	1	4	980	-1	0	0
+L	Wind	target_orientation.x	1	4	984	-1	0	0
+L	Wind	target_orientation.y	1	4	988	-1	0	0
+L	Wind	target_orientation.z	1	4	992	-1	0	0
+L	Wind	target_orientation.w	1	4	996	-1	0	0
+L	Wind	current_t	1	4	1000	-1	0	0
+L	Wind	target_t	1	4	1004	-1	0	0
+L	Wind	remaining_gust_duration	1	4	1008	-1	0	0
+L	Wind	first_gust	2	1	1012	-1	0	0
+L	Wind	editor_debug_gust_on	2	1	1013	-1	0	0
+S	Activator	120
+D	Activator	undo	scale.x	1
+D	Activator	undo	scale.y	1
+D	Activator	undo	scale.z	1
+D	Activator	undo	orientation.w	1
+D	Activator	undo	XXX_Deprecated_bounding_radius	1
+D	Activator	undo	tint_color_a.x	1
+D	Activator	undo	tint_color_a.y	1
+D	Activator	undo	tint_color_a.z	1
+D	Activator	undo	tint_color_b.x	1
+D	Activator	undo	tint_color_b.y	1
+D	Activator	undo	tint_color_b.z	1
+D	Activator	own	color_undiscovered.x	0.0270000007
+D	Activator	own	color_undiscovered.y	0.0340000018
+D	Activator	own	color_undiscovered.z	0.0460000001
+D	Activator	own	color_undiscovered.w	1
+D	Activator	own	color_discovered.x	0.0270000007
+D	Activator	own	color_discovered.y	0.0340000018
+D	Activator	own	color_discovered.z	0.0460000001
+D	Activator	own	color_discovered.w	1
+D	Activator	own	time_since_activated	-1
+S	Animating	168
+D	Animating	undo	scale.x	1
+D	Animating	undo	scale.y	1
+D	Animating	undo	scale.z	1
+D	Animating	undo	orientation.w	1
+D	Animating	undo	XXX_Deprecated_bounding_radius	1
+D	Animating	undo	tint_color_a.x	1
+D	Animating	undo	tint_color_a.y	1
+D	Animating	undo	tint_color_a.z	1
+D	Animating	undo	tint_color_b.x	1
+D	Animating	undo	tint_color_b.y	1
+D	Animating	undo	tint_color_b.z	1
+D	Animating	own	action_delay_min	5
+D	Animating	own	action_delay_max	10
+D	Animating	own	action_blend_out_duration	0.200000003
+D	Animating	own	action_delay	-1
+D	Animating	own	animation_state.time_to_next_fidget	-1
+S	Annihilator	8
+D	Annihilator	undo	scale.x	1
+D	Annihilator	undo	scale.y	1
+D	Annihilator	undo	scale.z	1
+D	Annihilator	undo	orientation.w	1
+D	Annihilator	undo	entity_flags	557056
+D	Annihilator	undo	XXX_Deprecated_bounding_radius	1
+D	Annihilator	undo	tint_color_a.x	1
+D	Annihilator	undo	tint_color_a.y	1
+D	Annihilator	undo	tint_color_a.z	1
+D	Annihilator	undo	tint_color_b.x	1
+D	Annihilator	undo	tint_color_b.y	1
+D	Annihilator	undo	tint_color_b.z	1
+D	Annihilator	own	expand_bounds	4
+D	Annihilator	own	fade_entity_distance	-1
+S	Area_Pin	32
+D	Area_Pin	undo	scale.x	1
+D	Area_Pin	undo	scale.y	1
+D	Area_Pin	undo	scale.z	1
+D	Area_Pin	undo	orientation.w	1
+D	Area_Pin	undo	entity_flags	524288
+D	Area_Pin	undo	XXX_Deprecated_bounding_radius	1
+D	Area_Pin	undo	tint_color_a.x	1
+D	Area_Pin	undo	tint_color_a.y	1
+D	Area_Pin	undo	tint_color_a.z	1
+D	Area_Pin	undo	tint_color_b.x	1
+D	Area_Pin	undo	tint_color_b.y	1
+D	Area_Pin	undo	tint_color_b.z	1
+S	Arrow	8
+D	Arrow	undo	scale.x	1
+D	Arrow	undo	scale.y	1
+D	Arrow	undo	scale.z	1
+D	Arrow	undo	orientation.w	1
+D	Arrow	undo	XXX_Deprecated_bounding_radius	1
+D	Arrow	undo	tint_color_a.x	1
+D	Arrow	undo	tint_color_a.y	1
+D	Arrow	undo	tint_color_a.z	1
+D	Arrow	undo	tint_color_b.x	1
+D	Arrow	undo	tint_color_b.y	1
+D	Arrow	undo	tint_color_b.z	1
+D	Arrow	own	direction	1
+S	Artifact	32
+D	Artifact	undo	scale.x	1
+D	Artifact	undo	scale.y	1
+D	Artifact	undo	scale.z	1
+D	Artifact	undo	orientation.w	1
+D	Artifact	undo	XXX_Deprecated_bounding_radius	1
+D	Artifact	undo	tint_color_a.x	1
+D	Artifact	undo	tint_color_a.y	1
+D	Artifact	undo	tint_color_a.z	1
+D	Artifact	undo	tint_color_b.x	1
+D	Artifact	undo	tint_color_b.y	1
+D	Artifact	undo	tint_color_b.z	1
+S	Audio_Marker	104
+D	Audio_Marker	undo	scale.x	1
+D	Audio_Marker	undo	scale.y	1
+D	Audio_Marker	undo	scale.z	1
+D	Audio_Marker	undo	orientation.w	1
+D	Audio_Marker	undo	entity_flags	34816
+D	Audio_Marker	undo	XXX_Deprecated_bounding_radius	1
+D	Audio_Marker	undo	tint_color_a.x	1
+D	Audio_Marker	undo	tint_color_a.y	1
+D	Audio_Marker	undo	tint_color_a.z	1
+D	Audio_Marker	undo	tint_color_b.x	1
+D	Audio_Marker	undo	tint_color_b.y	1
+D	Audio_Marker	undo	tint_color_b.z	1
+D	Audio_Marker	own	props.box_extents.x	0.5
+D	Audio_Marker	own	props.box_extents.y	0.5
+D	Audio_Marker	own	props.box_extents.z	0.5
+D	Audio_Marker	own	props.frame_thickness	0.25
+D	Audio_Marker	own	props.inner_length	-1
+S	Baby_Dragon	136
+D	Baby_Dragon	undo	scale.x	1
+D	Baby_Dragon	undo	scale.y	1
+D	Baby_Dragon	undo	scale.z	1
+D	Baby_Dragon	undo	orientation.w	1
+D	Baby_Dragon	undo	XXX_Deprecated_bounding_radius	1
+D	Baby_Dragon	undo	tint_color_a.x	1
+D	Baby_Dragon	undo	tint_color_a.y	1
+D	Baby_Dragon	undo	tint_color_a.z	1
+D	Baby_Dragon	undo	tint_color_b.x	1
+D	Baby_Dragon	undo	tint_color_b.y	1
+D	Baby_Dragon	undo	tint_color_b.z	1
+D	Baby_Dragon	own	staying	1
+D	Baby_Dragon	own	reverse_timer	-1
+D	Baby_Dragon	own	speech_timer	-1
+D	Baby_Dragon	own	baby_dragon_state	3
+D	Baby_Dragon	own	wander_spot_index	4294967295
+D	Baby_Dragon	own	random_state.low	1
+D	Baby_Dragon	own	random_state.high	42
+D	Baby_Dragon	own	animation_state.time_to_next_fidget	-1
+S	Boat	40
+D	Boat	undo	scale.x	1
+D	Boat	undo	scale.y	1
+D	Boat	undo	scale.z	1
+D	Boat	undo	orientation.w	1
+D	Boat	undo	entity_flags	524288
+D	Boat	undo	XXX_Deprecated_bounding_radius	1
+D	Boat	undo	tint_color_a.x	1
+D	Boat	undo	tint_color_a.y	1
+D	Boat	undo	tint_color_a.z	1
+D	Boat	undo	tint_color_b.x	1
+D	Boat	undo	tint_color_b.y	1
+D	Boat	undo	tint_color_b.z	1
+S	Camera_Control	256
+D	Camera_Control	undo	scale.x	1
+D	Camera_Control	undo	scale.y	1
+D	Camera_Control	undo	scale.z	1
+D	Camera_Control	undo	orientation.w	1
+D	Camera_Control	undo	entity_flags	524320
+D	Camera_Control	undo	XXX_Deprecated_bounding_radius	1
+D	Camera_Control	undo	tint_color_a.x	1
+D	Camera_Control	undo	tint_color_a.y	1
+D	Camera_Control	undo	tint_color_a.z	1
+D	Camera_Control	undo	tint_color_b.x	1
+D	Camera_Control	undo	tint_color_b.y	1
+D	Camera_Control	undo	tint_color_b.z	1
+D	Camera_Control	own	bloom_intensity	0.00999999978
+D	Camera_Control	own	bloom_radius_scale	1
+D	Camera_Control	own	bloom_spread	0.800000012
+D	Camera_Control	own	fov_vertical	35
+D	Camera_Control	own	z_near	0.200000003
+D	Camera_Control	own	z_far	200
+D	Camera_Control	own	margin	0.100000001
+D	Camera_Control	own	up_distance	19
+D	Camera_Control	own	south_distance	12
+D	Camera_Control	own	room_pan_rate	0.349999994
+D	Camera_Control	own	fov_expansion	1
+D	Camera_Control	own	exposure_in_stops	3
+D	Camera_Control	own	scene_luminance_range_min	-10
+D	Camera_Control	own	scene_luminance_range_max	20
+D	Camera_Control	own	auto_exposure_tau	4
+D	Camera_Control	own	auto_exposure_low_percent	10
+D	Camera_Control	own	auto_exposure_high_percent	90
+D	Camera_Control	own	auto_exposure_min_luminance	-1
+D	Camera_Control	own	auto_exposure_max_luminance	13
+D	Camera_Control	own	white_point	-1
+D	Camera_Control	own	scotopic_vision_color.x	0.444000006
+D	Camera_Control	own	scotopic_vision_color.y	0.568000019
+D	Camera_Control	own	scotopic_vision_color.z	0.691999972
+D	Camera_Control	own	scotopic_vision_max_luminance	2.5
+D	Camera_Control	own	color_filter.x	1
+D	Camera_Control	own	color_filter.y	1
+D	Camera_Control	own	color_filter.z	1
+D	Camera_Control	own	saturation	1
+D	Camera_Control	own	contrast	1
+S	Camera_Marker	240
+D	Camera_Marker	undo	scale.x	1
+D	Camera_Marker	undo	scale.y	1
+D	Camera_Marker	undo	scale.z	1
+D	Camera_Marker	undo	orientation.w	1
+D	Camera_Marker	undo	entity_flags	34816
+D	Camera_Marker	undo	XXX_Deprecated_bounding_radius	1
+D	Camera_Marker	undo	tint_color_a.x	1
+D	Camera_Marker	undo	tint_color_a.y	1
+D	Camera_Marker	undo	tint_color_a.z	1
+D	Camera_Marker	undo	tint_color_b.x	1
+D	Camera_Marker	undo	tint_color_b.y	1
+D	Camera_Marker	undo	tint_color_b.z	1
+D	Camera_Marker	own	XXX_deprecated_overhead_map_margin	4
+D	Camera_Marker	own	bloom_intensity	0.00999999978
+D	Camera_Marker	own	bloom_radius_scale	1
+D	Camera_Marker	own	bloom_spread	0.800000012
+D	Camera_Marker	own	exposure_in_stops	3
+D	Camera_Marker	own	scene_luminance_range_min	-10
+D	Camera_Marker	own	scene_luminance_range_max	20
+D	Camera_Marker	own	auto_exposure_tau	4
+D	Camera_Marker	own	auto_exposure_low_percent	10
+D	Camera_Marker	own	auto_exposure_high_percent	90
+D	Camera_Marker	own	auto_exposure_min_luminance	-1
+D	Camera_Marker	own	auto_exposure_max_luminance	13
+D	Camera_Marker	own	white_point	-1
+D	Camera_Marker	own	scotopic_vision_color.x	0.444000006
+D	Camera_Marker	own	scotopic_vision_color.y	0.568000019
+D	Camera_Marker	own	scotopic_vision_color.z	0.691999972
+D	Camera_Marker	own	scotopic_vision_max_luminance	2.5
+D	Camera_Marker	own	color_filter.x	1
+D	Camera_Marker	own	color_filter.y	1
+D	Camera_Marker	own	color_filter.z	1
+D	Camera_Marker	own	saturation	1
+D	Camera_Marker	own	contrast	1
+D	Camera_Marker	own	props.box_extents.x	0.5
+D	Camera_Marker	own	props.box_extents.y	0.5
+D	Camera_Marker	own	props.box_extents.z	0.5
+D	Camera_Marker	own	props.frame_thickness	0.25
+D	Camera_Marker	own	props.inner_length	-1
+S	Checkpoint	184
+D	Checkpoint	undo	scale.x	1
+D	Checkpoint	undo	scale.y	1
+D	Checkpoint	undo	scale.z	1
+D	Checkpoint	undo	orientation.w	1
+D	Checkpoint	undo	entity_flags	524320
+D	Checkpoint	undo	XXX_Deprecated_bounding_radius	1
+D	Checkpoint	undo	tint_color_a.x	1
+D	Checkpoint	undo	tint_color_a.y	1
+D	Checkpoint	undo	tint_color_a.z	1
+D	Checkpoint	undo	tint_color_b.x	1
+D	Checkpoint	undo	tint_color_b.y	1
+D	Checkpoint	undo	tint_color_b.z	1
+S	Combiner_Display	0
+D	Combiner_Display	undo	scale.x	1
+D	Combiner_Display	undo	scale.y	1
+D	Combiner_Display	undo	scale.z	1
+D	Combiner_Display	undo	orientation.w	1
+D	Combiner_Display	undo	XXX_Deprecated_bounding_radius	1
+D	Combiner_Display	undo	tint_color_a.x	1
+D	Combiner_Display	undo	tint_color_a.y	1
+D	Combiner_Display	undo	tint_color_a.z	1
+D	Combiner_Display	undo	tint_color_b.x	1
+D	Combiner_Display	undo	tint_color_b.y	1
+D	Combiner_Display	undo	tint_color_b.z	1
+S	Decal	40
+D	Decal	undo	scale.x	1
+D	Decal	undo	scale.y	1
+D	Decal	undo	scale.z	0.25
+D	Decal	undo	orientation.w	1
+D	Decal	undo	XXX_Deprecated_bounding_radius	1
+D	Decal	undo	tint_color_a.x	1
+D	Decal	undo	tint_color_a.y	1
+D	Decal	undo	tint_color_a.z	1
+D	Decal	undo	tint_color_b.x	1
+D	Decal	undo	tint_color_b.y	1
+D	Decal	undo	tint_color_b.z	1
+D	Decal	own	opacity	1
+D	Decal	own	emissive	1
+D	Decal	own	attributes.atlas_width	1
+D	Decal	own	attributes.atlas_height	1
+S	Door	112
+D	Door	undo	scale.x	1
+D	Door	undo	scale.y	1
+D	Door	undo	scale.z	1
+D	Door	undo	orientation.w	1
+D	Door	undo	XXX_Deprecated_bounding_radius	1
+D	Door	undo	tint_color_a.x	1
+D	Door	undo	tint_color_a.y	1
+D	Door	undo	tint_color_a.z	1
+D	Door	undo	tint_color_b.x	1
+D	Door	undo	tint_color_b.y	1
+D	Door	undo	tint_color_b.z	1
+S	Egg	16
+D	Egg	undo	scale.x	1
+D	Egg	undo	scale.y	1
+D	Egg	undo	scale.z	1
+D	Egg	undo	orientation.w	1
+D	Egg	undo	XXX_Deprecated_bounding_radius	1
+D	Egg	undo	tint_color_a.x	1
+D	Egg	undo	tint_color_a.y	1
+D	Egg	undo	tint_color_a.z	1
+D	Egg	undo	tint_color_b.x	1
+D	Egg	undo	tint_color_b.y	1
+D	Egg	undo	tint_color_b.z	1
+S	Elevator_Platform	16
+D	Elevator_Platform	undo	scale.x	1
+D	Elevator_Platform	undo	scale.y	1
+D	Elevator_Platform	undo	scale.z	1
+D	Elevator_Platform	undo	orientation.w	1
+D	Elevator_Platform	undo	XXX_Deprecated_bounding_radius	1
+D	Elevator_Platform	undo	tint_color_a.x	1
+D	Elevator_Platform	undo	tint_color_a.y	1
+D	Elevator_Platform	undo	tint_color_a.z	1
+D	Elevator_Platform	undo	tint_color_b.x	1
+D	Elevator_Platform	undo	tint_color_b.y	1
+D	Elevator_Platform	undo	tint_color_b.z	1
+D	Elevator_Platform	own	seconds_per_square	0.119999997
+S	Entity_Issued_Sound	152
+D	Entity_Issued_Sound	undo	scale.x	1
+D	Entity_Issued_Sound	undo	scale.y	1
+D	Entity_Issued_Sound	undo	scale.z	1
+D	Entity_Issued_Sound	undo	orientation.w	1
+D	Entity_Issued_Sound	undo	XXX_Deprecated_bounding_radius	1
+D	Entity_Issued_Sound	undo	tint_color_a.x	1
+D	Entity_Issued_Sound	undo	tint_color_a.y	1
+D	Entity_Issued_Sound	undo	tint_color_a.z	1
+D	Entity_Issued_Sound	undo	tint_color_b.x	1
+D	Entity_Issued_Sound	undo	tint_color_b.y	1
+D	Entity_Issued_Sound	undo	tint_color_b.z	1
+D	Entity_Issued_Sound	own	volume_scale	1
+D	Entity_Issued_Sound	own	rate_scale	1
+D	Entity_Issued_Sound	own	inner_radius	10
+D	Entity_Issued_Sound	own	outer_radius	500
+D	Entity_Issued_Sound	own	my_lifetime	1
+D	Entity_Issued_Sound	own	subtitles_clip_duration	-1
+D	Entity_Issued_Sound	own	time_to_which_events_have_been_handled	-1
+S	Fence	16
+D	Fence	undo	scale.x	1
+D	Fence	undo	scale.y	1
+D	Fence	undo	scale.z	1
+D	Fence	undo	orientation.w	1
+D	Fence	undo	XXX_Deprecated_bounding_radius	1
+D	Fence	undo	tint_color_a.x	1
+D	Fence	undo	tint_color_a.y	1
+D	Fence	undo	tint_color_a.z	1
+D	Fence	undo	tint_color_b.x	1
+D	Fence	undo	tint_color_b.y	1
+D	Fence	undo	tint_color_b.z	1
+D	Fence	own	blocking	1
+D	Fence	own	blocks_flat_things_above	1
+S	Flat_Decoration	0
+D	Flat_Decoration	undo	scale.x	1
+D	Flat_Decoration	undo	scale.y	1
+D	Flat_Decoration	undo	scale.z	1
+D	Flat_Decoration	undo	orientation.w	1
+D	Flat_Decoration	undo	entity_flags	524288
+D	Flat_Decoration	undo	XXX_Deprecated_bounding_radius	1
+D	Flat_Decoration	undo	tint_color_a.x	1
+D	Flat_Decoration	undo	tint_color_a.y	1
+D	Flat_Decoration	undo	tint_color_a.z	1
+D	Flat_Decoration	undo	tint_color_b.x	1
+D	Flat_Decoration	undo	tint_color_b.y	1
+D	Flat_Decoration	undo	tint_color_b.z	1
+S	Flow_Updater	32
+D	Flow_Updater	undo	scale.x	1
+D	Flow_Updater	undo	scale.y	1
+D	Flow_Updater	undo	scale.z	1
+D	Flow_Updater	undo	orientation.w	1
+D	Flow_Updater	undo	XXX_Deprecated_bounding_radius	1
+D	Flow_Updater	undo	tint_color_a.x	1
+D	Flow_Updater	undo	tint_color_a.y	1
+D	Flow_Updater	undo	tint_color_a.z	1
+D	Flow_Updater	undo	tint_color_b.x	1
+D	Flow_Updater	undo	tint_color_b.y	1
+D	Flow_Updater	undo	tint_color_b.z	1
+D	Flow_Updater	own	first_move	1
+S	Fog	104
+D	Fog	undo	scale.x	1
+D	Fog	undo	scale.y	1
+D	Fog	undo	scale.z	1
+D	Fog	undo	orientation.w	1
+D	Fog	undo	XXX_Deprecated_bounding_radius	1
+D	Fog	undo	tint_color_a.x	1
+D	Fog	undo	tint_color_a.y	1
+D	Fog	undo	tint_color_a.z	1
+D	Fog	undo	tint_color_b.x	1
+D	Fog	undo	tint_color_b.y	1
+D	Fog	undo	tint_color_b.z	1
+D	Fog	own	depth_fog_falloff	0.899999976
+D	Fog	own	depth_fog_start_distance	10
+D	Fog	own	depth_fog_max_at_distance	30
+D	Fog	own	depth_fog_max_camera_z	15
+D	Fog	own	height_fog_falloff	0.899999976
+D	Fog	own	height_fog_end_height	1
+D	Fog	own	height_fog_albedo.x	1
+D	Fog	own	height_fog_albedo.y	1
+D	Fog	own	height_fog_albedo.z	1
+D	Fog	own	height_fog_albedo_scale	1
+D	Fog	own	xxx_deprecated_global_noise_scale_factor	2
+D	Fog	own	fog_max_distance	20
+D	Fog	own	fog_min_distance	0.200000003
+D	Fog	own	global_noise_median	0.649999976
+D	Fog	own	global_noise_amplitude	0.349999994
+D	Fog	own	primary_scale	0.5
+D	Fog	own	secondary_scale	1
+D	Fog	own	intensity	1.29999995
+D	Fog	own	primary_speed	1
+D	Fog	own	secondary_speed	1
+S	Fog_Of_War	272
+D	Fog_Of_War	undo	scale.x	1
+D	Fog_Of_War	undo	scale.y	1
+D	Fog_Of_War	undo	scale.z	1
+D	Fog_Of_War	undo	orientation.w	1
+D	Fog_Of_War	undo	entity_flags	524320
+D	Fog_Of_War	undo	XXX_Deprecated_bounding_radius	1
+D	Fog_Of_War	undo	tint_color_a.x	1
+D	Fog_Of_War	undo	tint_color_a.y	1
+D	Fog_Of_War	undo	tint_color_a.z	1
+D	Fog_Of_War	undo	tint_color_b.x	1
+D	Fog_Of_War	undo	tint_color_b.y	1
+D	Fog_Of_War	undo	tint_color_b.z	1
+D	Fog_Of_War	own	albedo.x	1
+D	Fog_Of_War	own	albedo.y	1
+D	Fog_Of_War	own	albedo.z	1
+D	Fog_Of_War	own	extinction	8
+D	Fog_Of_War	own	phase_parameter	0.400000006
+D	Fog_Of_War	own	edge_falloff_type	2
+D	Fog_Of_War	own	edge_falloff_thickness	3
+D	Fog_Of_War	own	turbulence_scale	1
+D	Fog_Of_War	own	overhead_turbulence_scale	1
+D	Fog_Of_War	own	singlescatter_amount	1
+D	Fog_Of_War	own	multiscatter_amount	1
+D	Fog_Of_War	own	gradient_albedo.x	1
+D	Fog_Of_War	own	gradient_albedo.y	1
+D	Fog_Of_War	own	gradient_albedo.z	1
+D	Fog_Of_War	own	always_draw_overhang_in_overhead_map_view	1
+D	Fog_Of_War	own	props.box_extents.x	0.5
+D	Fog_Of_War	own	props.box_extents.y	0.5
+D	Fog_Of_War	own	props.box_extents.z	0.5
+D	Fog_Of_War	own	props.frame_thickness	0.25
+D	Fog_Of_War	own	props.inner_length	-1
+D	Fog_Of_War	own	ascent	-1
+D	Fog_Of_War	own	descent	-1
+D	Fog_Of_War	own	overhead_ascent	-1
+D	Fog_Of_War	own	overhead_flatness_midpoint	-1
+D	Fog_Of_War	own	xxx_deprecated_primary_scale	0.00350000011
+D	Fog_Of_War	own	xxx_deprecated_secondary_scale	0.0149999997
+D	Fog_Of_War	own	xxx_deprecated_intensity	1.29999995
+D	Fog_Of_War	own	xxx_deprecated_primary_speed	1.5
+D	Fog_Of_War	own	xxx_deprecated_secondary_speed	1.5
+S	Fog_Of_War_Clear	24
+D	Fog_Of_War_Clear	undo	scale.x	1
+D	Fog_Of_War_Clear	undo	scale.y	1
+D	Fog_Of_War_Clear	undo	scale.z	1
+D	Fog_Of_War_Clear	undo	orientation.w	1
+D	Fog_Of_War_Clear	undo	entity_flags	524288
+D	Fog_Of_War_Clear	undo	XXX_Deprecated_bounding_radius	1
+D	Fog_Of_War_Clear	undo	tint_color_a.x	1
+D	Fog_Of_War_Clear	undo	tint_color_a.y	1
+D	Fog_Of_War_Clear	undo	tint_color_a.z	1
+D	Fog_Of_War_Clear	undo	tint_color_b.x	1
+D	Fog_Of_War_Clear	undo	tint_color_b.y	1
+D	Fog_Of_War_Clear	undo	tint_color_b.z	1
+D	Fog_Of_War_Clear	own	cleared_on_load	1
+D	Fog_Of_War_Clear	own	xxx_deprecated_manual_clear_time	-1
+D	Fog_Of_War_Clear	own	manual_clear_duration	0.5
+D	Fog_Of_War_Clear	own	manually_cleared_t	-1
+S	Fog_Of_War_Z	16
+D	Fog_Of_War_Z	undo	scale.x	1
+D	Fog_Of_War_Z	undo	scale.y	1
+D	Fog_Of_War_Z	undo	scale.z	1
+D	Fog_Of_War_Z	undo	orientation.w	1
+D	Fog_Of_War_Z	undo	XXX_Deprecated_bounding_radius	1
+D	Fog_Of_War_Z	undo	tint_color_a.x	1
+D	Fog_Of_War_Z	undo	tint_color_a.y	1
+D	Fog_Of_War_Z	undo	tint_color_a.z	1
+D	Fog_Of_War_Z	undo	tint_color_b.x	1
+D	Fog_Of_War_Z	undo	tint_color_b.y	1
+D	Fog_Of_War_Z	undo	tint_color_b.z	1
+D	Fog_Of_War_Z	own	ascent	-1
+D	Fog_Of_War_Z	own	descent	-1
+D	Fog_Of_War_Z	own	horizontal_expansion	-1
+S	Fog_Volume	88
+D	Fog_Volume	undo	scale.x	1
+D	Fog_Volume	undo	scale.y	1
+D	Fog_Volume	undo	scale.z	1
+D	Fog_Volume	undo	orientation.w	1
+D	Fog_Volume	undo	entity_flags	32768
+D	Fog_Volume	undo	XXX_Deprecated_bounding_radius	1
+D	Fog_Volume	undo	tint_color_a.x	1
+D	Fog_Volume	undo	tint_color_a.y	1
+D	Fog_Volume	undo	tint_color_a.z	1
+D	Fog_Volume	undo	tint_color_b.x	1
+D	Fog_Volume	undo	tint_color_b.y	1
+D	Fog_Volume	undo	tint_color_b.z	1
+D	Fog_Volume	own	edge_falloff_thickness	1
+D	Fog_Volume	own	albedo.x	1
+D	Fog_Volume	own	albedo.y	1
+D	Fog_Volume	own	albedo.z	1
+D	Fog_Volume	own	albedo_scale	1
+D	Fog_Volume	own	extinction	0.899999976
+D	Fog_Volume	own	emissive_lux	10000
+D	Fog_Volume	own	fade_overhang_offset_z	-1
+D	Fog_Volume	own	props.box_extents.x	0.5
+D	Fog_Volume	own	props.box_extents.y	0.5
+D	Fog_Volume	own	props.box_extents.z	0.5
+D	Fog_Volume	own	props.frame_thickness	0.25
+D	Fog_Volume	own	props.inner_length	-1
+S	Freezer	64
+D	Freezer	undo	scale.x	1
+D	Freezer	undo	scale.y	1
+D	Freezer	undo	scale.z	1
+D	Freezer	undo	orientation.w	1
+D	Freezer	undo	XXX_Deprecated_bounding_radius	1
+D	Freezer	undo	XXX_deprecated_use_tint_color_a	1
+D	Freezer	undo	tint_color_a.x	1
+D	Freezer	undo	tint_color_a.y	1
+D	Freezer	undo	tint_color_a.z	1
+D	Freezer	undo	tint_color_b.x	1
+D	Freezer	undo	tint_color_b.y	1
+D	Freezer	undo	tint_color_b.z	1
+D	Freezer	own	color_frozen.y	1
+D	Freezer	own	color_frozen.z	0.956499994
+D	Freezer	own	color_frozen.w	1
+D	Freezer	own	color_unfrozen.x	1
+D	Freezer	own	color_unfrozen.y	0.308400005
+D	Freezer	own	color_unfrozen.w	1
+D	Freezer	own	partial_solve_count	4294967295
+S	Friendly_Dragon	272
+D	Friendly_Dragon	undo	scale.x	1
+D	Friendly_Dragon	undo	scale.y	1
+D	Friendly_Dragon	undo	scale.z	1
+D	Friendly_Dragon	undo	orientation.w	1
+D	Friendly_Dragon	undo	XXX_Deprecated_bounding_radius	1
+D	Friendly_Dragon	undo	tint_color_a.x	1
+D	Friendly_Dragon	undo	tint_color_a.y	1
+D	Friendly_Dragon	undo	tint_color_a.z	1
+D	Friendly_Dragon	undo	tint_color_b.x	1
+D	Friendly_Dragon	undo	tint_color_b.y	1
+D	Friendly_Dragon	undo	tint_color_b.z	1
+D	Friendly_Dragon	own	action_type	6
+D	Friendly_Dragon	own	beam_color	7
+D	Friendly_Dragon	own	contextual_bark_index	255
+D	Friendly_Dragon	own	animation_state.time_to_next_fidget	-1
+D	Friendly_Dragon	own	beam_a.nudged_orientation.w	1
+S	Gate	184
+D	Gate	undo	scale.x	1
+D	Gate	undo	scale.y	1
+D	Gate	undo	scale.z	1
+D	Gate	undo	orientation.w	1
+D	Gate	undo	XXX_Deprecated_bounding_radius	1
+D	Gate	undo	tint_color_a.x	1
+D	Gate	undo	tint_color_a.y	1
+D	Gate	undo	tint_color_a.z	1
+D	Gate	undo	tint_color_b.x	1
+D	Gate	undo	tint_color_b.y	1
+D	Gate	undo	tint_color_b.z	1
+D	Gate	own	force_field_color.x	0.100000001
+D	Gate	own	force_field_color.y	0.800000012
+D	Gate	own	force_field_color.z	0.699999988
+D	Gate	own	force_field_color.w	0.699999988
+D	Gate	own	force_field_brightness	2
+D	Gate	own	height	1
+D	Gate	own	room_index	4294967295
+S	Gem	184
+D	Gem	undo	scale.x	1
+D	Gem	undo	scale.y	1
+D	Gem	undo	scale.z	1
+D	Gem	undo	orientation.w	1
+D	Gem	undo	XXX_Deprecated_bounding_radius	1
+D	Gem	undo	tint_color_a.x	1
+D	Gem	undo	tint_color_a.y	1
+D	Gem	undo	tint_color_a.z	1
+D	Gem	undo	tint_color_b.x	1
+D	Gem	undo	tint_color_b.y	1
+D	Gem	undo	tint_color_b.z	1
+D	Gem	own	sink_depth	0.579999983
+D	Gem	own	inventory_index	4294967295
+D	Gem	own	going_into_inventory_t	-1
+D	Gem	own	going_out_of_inventory_t	-1
+D	Gem	own	gii_start_orientation.w	1
+D	Gem	own	goi_start_orientation.w	1
+S	Gem_Slot	16
+D	Gem_Slot	undo	scale.x	1
+D	Gem_Slot	undo	scale.y	1
+D	Gem_Slot	undo	scale.z	1
+D	Gem_Slot	undo	orientation.w	1
+D	Gem_Slot	undo	XXX_Deprecated_bounding_radius	1
+D	Gem_Slot	undo	tint_color_a.x	1
+D	Gem_Slot	undo	tint_color_a.y	1
+D	Gem_Slot	undo	tint_color_a.z	1
+D	Gem_Slot	undo	tint_color_b.x	1
+D	Gem_Slot	undo	tint_color_b.y	1
+D	Gem_Slot	undo	tint_color_b.z	1
+S	Global_Effects_Settings	272
+D	Global_Effects_Settings	undo	scale.x	1
+D	Global_Effects_Settings	undo	scale.y	1
+D	Global_Effects_Settings	undo	scale.z	1
+D	Global_Effects_Settings	undo	orientation.w	1
+D	Global_Effects_Settings	undo	XXX_Deprecated_bounding_radius	1
+D	Global_Effects_Settings	undo	tint_color_a.x	1
+D	Global_Effects_Settings	undo	tint_color_a.y	1
+D	Global_Effects_Settings	undo	tint_color_a.z	1
+D	Global_Effects_Settings	undo	tint_color_b.x	1
+D	Global_Effects_Settings	undo	tint_color_b.y	1
+D	Global_Effects_Settings	undo	tint_color_b.z	1
+D	Global_Effects_Settings	own	transmute_guy_lifetime	0.330000013
+D	Global_Effects_Settings	own	transmute_from_guy_lifetime	1
+D	Global_Effects_Settings	own	transmute_guy_size_curve.max	1
+D	Global_Effects_Settings	own	transmute_guy_emissive_curve.min	-8
+D	Global_Effects_Settings	own	transmute_guy_emissive_curve.max	20
+D	Global_Effects_Settings	own	transmute_from_guy_size_curve.max	1
+D	Global_Effects_Settings	own	transmute_from_guy_emissive_curve.min	-8
+D	Global_Effects_Settings	own	transmute_from_guy_emissive_curve.max	20
+D	Global_Effects_Settings	own	transmute_guy_rock_out_lifetime	0.330000013
+D	Global_Effects_Settings	own	transmute_guy_rock_out_size_curve.max	1
+D	Global_Effects_Settings	own	transmute_guy_rock_out_emissive_curve.min	-8
+D	Global_Effects_Settings	own	transmute_guy_rock_out_emissive_curve.max	20
+D	Global_Effects_Settings	own	transmute_outgoing_lifetime	0.330000013
+D	Global_Effects_Settings	own	transmute_incoming_lifetime	1
+D	Global_Effects_Settings	own	transmute_outgoing_size_curve.max	1
+D	Global_Effects_Settings	own	transmute_outgoing_emissive_curve.min	-8
+D	Global_Effects_Settings	own	transmute_outgoing_emissive_curve.max	20
+S	Glyph_Radical	16
+D	Glyph_Radical	undo	scale.x	1
+D	Glyph_Radical	undo	scale.y	1
+D	Glyph_Radical	undo	scale.z	1
+D	Glyph_Radical	undo	orientation.w	1
+D	Glyph_Radical	undo	XXX_Deprecated_bounding_radius	1
+D	Glyph_Radical	undo	tint_color_a.x	1
+D	Glyph_Radical	undo	tint_color_a.y	1
+D	Glyph_Radical	undo	tint_color_a.z	1
+D	Glyph_Radical	undo	tint_color_b.x	1
+D	Glyph_Radical	undo	tint_color_b.y	1
+D	Glyph_Radical	undo	tint_color_b.z	1
+D	Glyph_Radical	own	extents.x	128
+D	Glyph_Radical	own	extents.y	128
+S	Group	192
+D	Group	undo	scale.x	1
+D	Group	undo	scale.y	1
+D	Group	undo	scale.z	1
+D	Group	undo	orientation.w	1
+D	Group	undo	entity_flags	524320
+D	Group	undo	XXX_Deprecated_bounding_radius	1
+D	Group	undo	tint_color_a.x	1
+D	Group	undo	tint_color_a.y	1
+D	Group	undo	tint_color_a.z	1
+D	Group	undo	tint_color_b.x	1
+D	Group	undo	tint_color_b.y	1
+D	Group	undo	tint_color_b.z	1
+D	Group	own	transform_group	1
+D	Group	own	particle_rest_time	0.5
+D	Group	own	show_in_editor	1
+S	Guy	272
+D	Guy	undo	scale.x	1
+D	Guy	undo	scale.y	1
+D	Guy	undo	scale.z	1
+D	Guy	undo	orientation.w	1
+D	Guy	undo	XXX_Deprecated_bounding_radius	1
+D	Guy	undo	tint_color_a.x	1
+D	Guy	undo	tint_color_a.y	1
+D	Guy	undo	tint_color_a.z	1
+D	Guy	undo	tint_color_b.x	1
+D	Guy	undo	tint_color_b.y	1
+D	Guy	undo	tint_color_b.z	1
+D	Guy	own	turn_order	4294967295
+D	Guy	own	silhouette_intensity	-1
+D	Guy	own	initial_bark_delay	1.5
+D	Guy	own	initial_bark_countdown	-1
+S	Hedron	272
+D	Hedron	undo	scale.x	1
+D	Hedron	undo	scale.y	1
+D	Hedron	undo	scale.z	1
+D	Hedron	undo	orientation.w	1
+D	Hedron	undo	XXX_Deprecated_bounding_radius	1
+D	Hedron	undo	tint_color_a.x	1
+D	Hedron	undo	tint_color_a.y	1
+D	Hedron	undo	tint_color_a.z	1
+D	Hedron	undo	tint_color_b.x	1
+D	Hedron	undo	tint_color_b.y	1
+D	Hedron	undo	tint_color_b.z	1
+D	Hedron	own	time_until_unlock	-1
+D	Hedron	own	time_until_switches_signal_unlock	-1
+S	Impeller	8
+D	Impeller	undo	scale.x	1
+D	Impeller	undo	scale.y	1
+D	Impeller	undo	scale.z	1
+D	Impeller	undo	orientation.w	1
+D	Impeller	undo	XXX_Deprecated_bounding_radius	1
+D	Impeller	undo	tint_color_a.x	1
+D	Impeller	undo	tint_color_a.y	1
+D	Impeller	undo	tint_color_a.z	1
+D	Impeller	undo	tint_color_b.x	1
+D	Impeller	undo	tint_color_b.y	1
+D	Impeller	undo	tint_color_b.z	1
+S	Inanimate	56
+D	Inanimate	undo	scale.x	1
+D	Inanimate	undo	scale.y	1
+D	Inanimate	undo	scale.z	1
+D	Inanimate	undo	orientation.w	1
+D	Inanimate	undo	XXX_Deprecated_bounding_radius	1
+D	Inanimate	undo	tint_color_a.x	1
+D	Inanimate	undo	tint_color_a.y	1
+D	Inanimate	undo	tint_color_a.z	1
+D	Inanimate	undo	tint_color_b.x	1
+D	Inanimate	undo	tint_color_b.y	1
+D	Inanimate	undo	tint_color_b.z	1
+D	Inanimate	own	visible_in_reflection	1
+S	Judge	40
+D	Judge	undo	scale.x	1
+D	Judge	undo	scale.y	1
+D	Judge	undo	scale.z	1
+D	Judge	undo	orientation.w	1
+D	Judge	undo	entity_flags	524288
+D	Judge	undo	XXX_Deprecated_bounding_radius	1
+D	Judge	undo	tint_color_a.x	1
+D	Judge	undo	tint_color_a.y	1
+D	Judge	undo	tint_color_a.z	1
+D	Judge	undo	tint_color_b.x	1
+D	Judge	undo	tint_color_b.y	1
+D	Judge	undo	tint_color_b.z	1
+D	Judge	own	timer	-1
+S	Level_Connector	8
+D	Level_Connector	undo	scale.x	1
+D	Level_Connector	undo	scale.y	1
+D	Level_Connector	undo	scale.z	1
+D	Level_Connector	undo	orientation.w	1
+D	Level_Connector	undo	XXX_Deprecated_bounding_radius	1
+D	Level_Connector	undo	tint_color_a.x	1
+D	Level_Connector	undo	tint_color_a.y	1
+D	Level_Connector	undo	tint_color_a.z	1
+D	Level_Connector	undo	tint_color_b.x	1
+D	Level_Connector	undo	tint_color_b.y	1
+D	Level_Connector	undo	tint_color_b.z	1
+S	Level_Entry	192
+D	Level_Entry	undo	scale.x	1
+D	Level_Entry	undo	scale.y	1
+D	Level_Entry	undo	scale.z	1
+D	Level_Entry	undo	orientation.w	1
+D	Level_Entry	undo	XXX_Deprecated_bounding_radius	1
+D	Level_Entry	undo	tint_color_a.x	1
+D	Level_Entry	undo	tint_color_a.y	1
+D	Level_Entry	undo	tint_color_a.z	1
+D	Level_Entry	undo	tint_color_b.x	1
+D	Level_Entry	undo	tint_color_b.y	1
+D	Level_Entry	undo	tint_color_b.z	1
+D	Level_Entry	own	size	1
+S	Level_State	40
+D	Level_State	undo	scale.x	1
+D	Level_State	undo	scale.y	1
+D	Level_State	undo	scale.z	1
+D	Level_State	undo	orientation.w	1
+D	Level_State	undo	entity_flags	524320
+D	Level_State	undo	XXX_Deprecated_bounding_radius	1
+D	Level_State	undo	tint_color_a.x	1
+D	Level_State	undo	tint_color_a.y	1
+D	Level_State	undo	tint_color_a.z	1
+D	Level_State	undo	tint_color_b.x	1
+D	Level_State	undo	tint_color_b.y	1
+D	Level_State	undo	tint_color_b.z	1
+S	Light_Probe	40
+D	Light_Probe	undo	scale.x	1
+D	Light_Probe	undo	scale.y	1
+D	Light_Probe	undo	scale.z	1
+D	Light_Probe	undo	orientation.w	1
+D	Light_Probe	undo	entity_flags	32
+D	Light_Probe	undo	XXX_Deprecated_bounding_radius	1
+D	Light_Probe	undo	tint_color_a.x	1
+D	Light_Probe	undo	tint_color_a.y	1
+D	Light_Probe	undo	tint_color_a.z	1
+D	Light_Probe	undo	tint_color_b.x	1
+D	Light_Probe	undo	tint_color_b.y	1
+D	Light_Probe	undo	tint_color_b.z	1
+D	Light_Probe	own	radius	1
+S	Lily	40
+D	Lily	undo	scale.x	1
+D	Lily	undo	scale.y	1
+D	Lily	undo	scale.z	1
+D	Lily	undo	orientation.w	1
+D	Lily	undo	XXX_Deprecated_bounding_radius	1
+D	Lily	undo	tint_color_a.x	1
+D	Lily	undo	tint_color_a.y	1
+D	Lily	undo	tint_color_a.z	1
+D	Lily	undo	tint_color_b.x	1
+D	Lily	undo	tint_color_b.y	1
+D	Lily	undo	tint_color_b.z	1
+D	Lily	own	kickoff_delay_start_time	-1
+S	Marker	80
+D	Marker	undo	scale.x	1
+D	Marker	undo	scale.y	1
+D	Marker	undo	scale.z	1
+D	Marker	undo	orientation.w	1
+D	Marker	undo	entity_flags	557056
+D	Marker	undo	XXX_Deprecated_bounding_radius	1
+D	Marker	undo	tint_color_a.x	1
+D	Marker	undo	tint_color_a.y	1
+D	Marker	undo	tint_color_a.z	1
+D	Marker	undo	tint_color_b.x	1
+D	Marker	undo	tint_color_b.y	1
+D	Marker	undo	tint_color_b.z	1
+D	Marker	own	is_point_marker	1
+D	Marker	own	props.frame_thickness	0.25
+D	Marker	own	props.inner_length	-1
+S	Mirror	272
+D	Mirror	undo	scale.x	1
+D	Mirror	undo	scale.y	1
+D	Mirror	undo	scale.z	1
+D	Mirror	undo	orientation.w	1
+D	Mirror	undo	XXX_Deprecated_bounding_radius	1
+D	Mirror	undo	tint_color_a.x	1
+D	Mirror	undo	tint_color_a.y	1
+D	Mirror	undo	tint_color_a.z	1
+D	Mirror	undo	tint_color_b.x	1
+D	Mirror	undo	tint_color_b.y	1
+D	Mirror	undo	tint_color_b.z	1
+D	Mirror	own	is_magic	1
+S	Monster	272
+D	Monster	undo	scale.x	1
+D	Monster	undo	scale.y	1
+D	Monster	undo	scale.z	1
+D	Monster	undo	orientation.w	1
+D	Monster	undo	XXX_Deprecated_bounding_radius	1
+D	Monster	undo	tint_color_a.x	1
+D	Monster	undo	tint_color_a.y	1
+D	Monster	undo	tint_color_a.z	1
+D	Monster	undo	tint_color_b.x	1
+D	Monster	undo	tint_color_b.y	1
+D	Monster	undo	tint_color_b.z	1
+D	Monster	own	kill_timer	4294967295
+D	Monster	own	default_transmute_tint_color.x	1
+D	Monster	own	default_transmute_tint_color.y	1
+D	Monster	own	default_transmute_tint_color.z	1
+S	Note	40
+D	Note	undo	scale.x	1
+D	Note	undo	scale.y	1
+D	Note	undo	scale.z	1
+D	Note	undo	orientation.w	1
+D	Note	undo	XXX_Deprecated_bounding_radius	1
+D	Note	undo	tint_color_a.x	1
+D	Note	undo	tint_color_a.y	1
+D	Note	undo	tint_color_a.z	1
+D	Note	undo	tint_color_b.x	1
+D	Note	undo	tint_color_b.y	1
+D	Note	undo	tint_color_b.z	1
+S	Npc	88
+D	Npc	undo	scale.x	1
+D	Npc	undo	scale.y	1
+D	Npc	undo	scale.z	1
+D	Npc	undo	orientation.w	1
+D	Npc	undo	entity_flags	524288
+D	Npc	undo	XXX_Deprecated_bounding_radius	1
+D	Npc	undo	tint_color_a.x	1
+D	Npc	undo	tint_color_a.y	1
+D	Npc	undo	tint_color_a.z	1
+D	Npc	undo	tint_color_b.x	1
+D	Npc	undo	tint_color_b.y	1
+D	Npc	undo	tint_color_b.z	1
+D	Npc	own	animation_state.time_to_next_fidget	-1
+S	Ocean_Map	272
+D	Ocean_Map	undo	scale.x	1
+D	Ocean_Map	undo	scale.y	1
+D	Ocean_Map	undo	scale.z	1
+D	Ocean_Map	undo	orientation.w	1
+D	Ocean_Map	undo	entity_flags	32800
+D	Ocean_Map	undo	XXX_Deprecated_bounding_radius	1
+D	Ocean_Map	undo	tint_color_a.x	1
+D	Ocean_Map	undo	tint_color_a.y	1
+D	Ocean_Map	undo	tint_color_a.z	1
+D	Ocean_Map	undo	tint_color_b.x	1
+D	Ocean_Map	undo	tint_color_b.y	1
+D	Ocean_Map	undo	tint_color_b.z	1
+D	Ocean_Map	own	sink	-1
+D	Ocean_Map	own	planar_reflection	0.0299999993
+D	Ocean_Map	own	refract_strength	0.25
+D	Ocean_Map	own	murkiness	1
+D	Ocean_Map	own	deep_color.x	0.0122999996
+D	Ocean_Map	own	deep_color.y	0.0142000001
+D	Ocean_Map	own	deep_color.z	0.0511999987
+D	Ocean_Map	own	deep_color_nits	0.5
+D	Ocean_Map	own	grid_height_scale	1
+D	Ocean_Map	own	grid_foam_scale	0.200000003
+D	Ocean_Map	own	grid_foam_step_function.x	0.200000003
+D	Ocean_Map	own	grid_foam_step_function.y	1
+D	Ocean_Map	own	edge_fps	20
+D	Ocean_Map	own	ripples_fps	20
+D	Ocean_Map	own	gridlines_fps	10
+D	Ocean_Map	own	size.low	0.5
+D	Ocean_Map	own	size.high	0.800000012
+D	Ocean_Map	own	growth_rate.low	0.100000001
+D	Ocean_Map	own	growth_rate.high	0.5
+D	Ocean_Map	own	lifetime.low	1.5
+D	Ocean_Map	own	lifetime.high	2
+D	Ocean_Map	own	fade_in_seconds.low	0.400000006
+D	Ocean_Map	own	fade_in_seconds.high	0.5
+D	Ocean_Map	own	fade_out_seconds.low	-1
+D	Ocean_Map	own	fade_out_seconds.high	-1
+D	Ocean_Map	own	speed_scale.low	0.899999976
+D	Ocean_Map	own	speed_scale.high	1.10000002
+D	Ocean_Map	own	particles_size.low	0.800000012
+D	Ocean_Map	own	particles_size.high	1
+S	Outline_Override	72
+D	Outline_Override	undo	scale.x	1
+D	Outline_Override	undo	scale.y	1
+D	Outline_Override	undo	scale.z	1
+D	Outline_Override	undo	orientation.w	1
+D	Outline_Override	undo	XXX_Deprecated_bounding_radius	1
+D	Outline_Override	undo	tint_color_a.x	1
+D	Outline_Override	undo	tint_color_a.y	1
+D	Outline_Override	undo	tint_color_a.z	1
+D	Outline_Override	undo	tint_color_b.x	1
+D	Outline_Override	undo	tint_color_b.y	1
+D	Outline_Override	undo	tint_color_b.z	1
+D	Outline_Override	own	override_color.x	1
+D	Outline_Override	own	override_color.y	1
+D	Outline_Override	own	override_color.z	1
+S	Overworld_Unlock	24
+D	Overworld_Unlock	undo	scale.x	1
+D	Overworld_Unlock	undo	scale.y	1
+D	Overworld_Unlock	undo	scale.z	1
+D	Overworld_Unlock	undo	orientation.w	1
+D	Overworld_Unlock	undo	entity_flags	524320
+D	Overworld_Unlock	undo	XXX_Deprecated_bounding_radius	1
+D	Overworld_Unlock	undo	tint_color_a.x	1
+D	Overworld_Unlock	undo	tint_color_a.y	1
+D	Overworld_Unlock	undo	tint_color_a.z	1
+D	Overworld_Unlock	undo	tint_color_b.x	1
+D	Overworld_Unlock	undo	tint_color_b.y	1
+D	Overworld_Unlock	undo	tint_color_b.z	1
+S	Particle_Force	96
+D	Particle_Force	undo	scale.x	1
+D	Particle_Force	undo	scale.y	1
+D	Particle_Force	undo	scale.z	1
+D	Particle_Force	undo	orientation.w	1
+D	Particle_Force	undo	XXX_Deprecated_bounding_radius	1
+D	Particle_Force	undo	tint_color_a.x	1
+D	Particle_Force	undo	tint_color_a.y	1
+D	Particle_Force	undo	tint_color_a.z	1
+D	Particle_Force	undo	tint_color_b.x	1
+D	Particle_Force	undo	tint_color_b.y	1
+D	Particle_Force	undo	tint_color_b.z	1
+D	Particle_Force	own	radius	0.100000001
+D	Particle_Force	own	force.low	1
+D	Particle_Force	own	force.high	1
+D	Particle_Force	own	property1.low	0.100000001
+D	Particle_Force	own	property1.high	0.100000001
+S	Particle_Source	272
+D	Particle_Source	undo	scale.x	1
+D	Particle_Source	undo	scale.y	1
+D	Particle_Source	undo	scale.z	1
+D	Particle_Source	undo	orientation.w	1
+D	Particle_Source	undo	entity_flags	524288
+D	Particle_Source	undo	XXX_Deprecated_bounding_radius	1
+D	Particle_Source	undo	tint_color_a.x	1
+D	Particle_Source	undo	tint_color_a.y	1
+D	Particle_Source	undo	tint_color_a.z	1
+D	Particle_Source	undo	tint_color_b.x	1
+D	Particle_Source	undo	tint_color_b.y	1
+D	Particle_Source	undo	tint_color_b.z	1
+D	Particle_Source	own	fadein_period	0.100000001
+D	Particle_Source	own	fadeout_period	0.100000001
+D	Particle_Source	own	particles_per_second	150
+D	Particle_Source	own	emitter_lifetime	-1
+D	Particle_Source	own	time_passage_rate	1
+D	Particle_Source	own	speed.high	0.100000001
+D	Particle_Source	own	speed_over_time_graph.max	1
+D	Particle_Source	own	size.low	0.00999999978
+D	Particle_Source	own	size.high	0.0500000007
+D	Particle_Source	own	lifetime.low	0.400000006
+D	Particle_Source	own	lifetime.high	1
+D	Particle_Source	own	theta.high	1
+D	Particle_Source	own	spin_or_stretch.low	-1
+D	Particle_Source	own	spin_or_stretch.high	1
+D	Particle_Source	own	scale_x_over_time_graph.max	10
+D	Particle_Source	own	scale_y_over_time_graph.max	10
+S	Per_Screen_Audio	88
+D	Per_Screen_Audio	undo	scale.x	1
+D	Per_Screen_Audio	undo	scale.y	1
+D	Per_Screen_Audio	undo	scale.z	1
+D	Per_Screen_Audio	undo	orientation.w	1
+D	Per_Screen_Audio	undo	entity_flags	526336
+D	Per_Screen_Audio	undo	XXX_Deprecated_bounding_radius	1
+D	Per_Screen_Audio	undo	tint_color_a.x	1
+D	Per_Screen_Audio	undo	tint_color_a.y	1
+D	Per_Screen_Audio	undo	tint_color_a.z	1
+D	Per_Screen_Audio	undo	tint_color_b.x	1
+D	Per_Screen_Audio	undo	tint_color_b.y	1
+D	Per_Screen_Audio	undo	tint_color_b.z	1
+S	Playtest_Note	48
+D	Playtest_Note	undo	scale.x	1
+D	Playtest_Note	undo	scale.y	1
+D	Playtest_Note	undo	scale.z	1
+D	Playtest_Note	undo	orientation.w	1
+D	Playtest_Note	undo	XXX_Deprecated_bounding_radius	1
+D	Playtest_Note	undo	tint_color_a.x	1
+D	Playtest_Note	undo	tint_color_a.y	1
+D	Playtest_Note	undo	tint_color_a.z	1
+D	Playtest_Note	undo	tint_color_b.x	1
+D	Playtest_Note	undo	tint_color_b.y	1
+D	Playtest_Note	undo	tint_color_b.z	1
+S	Point_Light	128
+D	Point_Light	undo	scale.x	1
+D	Point_Light	undo	scale.y	1
+D	Point_Light	undo	scale.z	1
+D	Point_Light	undo	orientation.w	1
+D	Point_Light	undo	XXX_Deprecated_bounding_radius	1
+D	Point_Light	undo	tint_color_a.x	1
+D	Point_Light	undo	tint_color_a.y	1
+D	Point_Light	undo	tint_color_a.z	1
+D	Point_Light	undo	tint_color_a.w	1
+D	Point_Light	undo	tint_color_b.x	1
+D	Point_Light	undo	tint_color_b.y	1
+D	Point_Light	undo	tint_color_b.z	1
+D	Point_Light	own	brightness_units	1
+D	Point_Light	own	brightness	12
+D	Point_Light	own	volumetric_scattering_intensity	1
+D	Point_Light	own	shadow_softness	0.25
+D	Point_Light	own	contact_hardening_shadows	1
+D	Point_Light	own	outer_radius	2
+D	Point_Light	own	inner_angle	22
+D	Point_Light	own	outer_angle	45
+D	Point_Light	own	volumetric_shadow_map_index	18446744073709551615
+D	Point_Light	own	near_plane	0.00999999978
+D	Point_Light	own	far_plane	16
+D	Point_Light	own	fade_in_start	-1.7976931348623157e+308
+D	Point_Light	own	fade_out_start	1.7976931348623157e+308
+S	Procedurally_Animating	248
+D	Procedurally_Animating	undo	scale.x	1
+D	Procedurally_Animating	undo	scale.y	1
+D	Procedurally_Animating	undo	scale.z	1
+D	Procedurally_Animating	undo	orientation.w	1
+D	Procedurally_Animating	undo	XXX_Deprecated_bounding_radius	1
+D	Procedurally_Animating	undo	tint_color_a.x	1
+D	Procedurally_Animating	undo	tint_color_a.y	1
+D	Procedurally_Animating	undo	tint_color_a.z	1
+D	Procedurally_Animating	undo	tint_color_b.x	1
+D	Procedurally_Animating	undo	tint_color_b.y	1
+D	Procedurally_Animating	undo	tint_color_b.z	1
+S	Promesst_Light	272
+D	Promesst_Light	undo	scale.x	1
+D	Promesst_Light	undo	scale.y	1
+D	Promesst_Light	undo	scale.z	1
+D	Promesst_Light	undo	orientation.w	1
+D	Promesst_Light	undo	XXX_Deprecated_bounding_radius	1
+D	Promesst_Light	undo	tint_color_a.x	1
+D	Promesst_Light	undo	tint_color_a.y	1
+D	Promesst_Light	undo	tint_color_a.z	1
+D	Promesst_Light	undo	tint_color_b.x	1
+D	Promesst_Light	undo	tint_color_b.y	1
+D	Promesst_Light	undo	tint_color_b.z	1
+D	Promesst_Light	own	additive_intensity_factor	-1
+D	Promesst_Light	own	backing_intensity_factor	-1
+D	Promesst_Light	own	very_z_visibility_factor	-1
+D	Promesst_Light	own	fade_out_depth	-1
+D	Promesst_Light	own	fade_in_depth	-1
+D	Promesst_Light	own	beam.nudged_orientation.w	1
+D	Promesst_Light	own	beam.inside_terrain_base_color_factor_override	-1
+D	Promesst_Light	own	beam.inside_terrain_ring_density_factor_override	-1
+S	Ripples	272
+D	Ripples	undo	scale.x	1
+D	Ripples	undo	scale.y	1
+D	Ripples	undo	scale.z	1
+D	Ripples	undo	orientation.w	1
+D	Ripples	undo	entity_flags	557088
+D	Ripples	undo	XXX_Deprecated_bounding_radius	1
+D	Ripples	undo	tint_color_a.x	1
+D	Ripples	undo	tint_color_a.y	1
+D	Ripples	undo	tint_color_a.z	1
+D	Ripples	undo	tint_color_b.x	1
+D	Ripples	undo	tint_color_b.y	1
+D	Ripples	undo	tint_color_b.z	1
+D	Ripples	own	height	1
+D	Ripples	own	num_sprites	8
+D	Ripples	own	size.low	0.699999988
+D	Ripples	own	size.high	1.5
+D	Ripples	own	growth_rate.low	0.100000001
+D	Ripples	own	growth_rate.high	0.5
+D	Ripples	own	lifetime.low	0.699999988
+D	Ripples	own	lifetime.high	1.5
+D	Ripples	own	fade_in_seconds.low	0.100000001
+D	Ripples	own	fade_in_seconds.high	0.200000003
+D	Ripples	own	fade_out_seconds.low	-1
+D	Ripples	own	fade_out_seconds.high	-1
+D	Ripples	own	motion_arc.low	-30
+D	Ripples	own	motion_arc.high	30
+D	Ripples	own	props.box_extents.x	0.5
+D	Ripples	own	props.box_extents.y	0.5
+D	Ripples	own	props.box_extents.z	0.5
+D	Ripples	own	props.frame_thickness	0.25
+D	Ripples	own	props.inner_length	-1
+R	Ripples	own	214	80
+R	Ripples	own	215	3f
+S	Rock	272
+D	Rock	undo	scale.x	1
+D	Rock	undo	scale.y	1
+D	Rock	undo	scale.z	1
+D	Rock	undo	orientation.w	1
+D	Rock	undo	XXX_Deprecated_bounding_radius	1
+D	Rock	undo	tint_color_a.x	1
+D	Rock	undo	tint_color_a.y	1
+D	Rock	undo	tint_color_a.z	1
+D	Rock	undo	tint_color_b.x	1
+D	Rock	undo	tint_color_b.y	1
+D	Rock	undo	tint_color_b.z	1
+D	Rock	own	move_theta	-1
+S	Roots	0
+D	Roots	undo	scale.x	1
+D	Roots	undo	scale.y	1
+D	Roots	undo	scale.z	1
+D	Roots	undo	orientation.w	1
+D	Roots	undo	XXX_Deprecated_bounding_radius	1
+D	Roots	undo	tint_color_a.x	1
+D	Roots	undo	tint_color_a.y	1
+D	Roots	undo	tint_color_a.z	1
+D	Roots	undo	tint_color_b.x	1
+D	Roots	undo	tint_color_b.y	1
+D	Roots	undo	tint_color_b.z	1
+S	Rover	272
+D	Rover	undo	scale.x	1
+D	Rover	undo	scale.y	1
+D	Rover	undo	scale.z	1
+D	Rover	undo	orientation.w	1
+D	Rover	undo	XXX_Deprecated_bounding_radius	1
+D	Rover	undo	tint_color_a.x	1
+D	Rover	undo	tint_color_a.y	1
+D	Rover	undo	tint_color_a.z	1
+D	Rover	undo	tint_color_b.x	1
+D	Rover	undo	tint_color_b.y	1
+D	Rover	undo	tint_color_b.z	1
+D	Rover	own	forward	1
+S	Rubble	8
+D	Rubble	undo	scale.x	1
+D	Rubble	undo	scale.y	1
+D	Rubble	undo	scale.z	1
+D	Rubble	undo	orientation.w	1
+D	Rubble	undo	XXX_Deprecated_bounding_radius	1
+D	Rubble	undo	tint_color_a.x	1
+D	Rubble	undo	tint_color_a.y	1
+D	Rubble	undo	tint_color_a.z	1
+D	Rubble	undo	tint_color_b.x	1
+D	Rubble	undo	tint_color_b.y	1
+D	Rubble	undo	tint_color_b.z	1
+S	Settings	272
+D	Settings	undo	scale.x	1
+D	Settings	undo	scale.y	1
+D	Settings	undo	scale.z	1
+D	Settings	undo	orientation.w	1
+D	Settings	undo	entity_flags	32
+D	Settings	undo	XXX_Deprecated_bounding_radius	1
+D	Settings	undo	tint_color_a.x	1
+D	Settings	undo	tint_color_a.y	1
+D	Settings	undo	tint_color_a.z	1
+D	Settings	undo	tint_color_b.x	1
+D	Settings	undo	tint_color_b.y	1
+D	Settings	undo	tint_color_b.z	1
+D	Settings	own	time_per_rover_update	0.600000024
+D	Settings	own	time_per_lily_update	0.400000006
+D	Settings	own	time_per_skip	0.119999997
+D	Settings	own	lily_kickoff_time	-1
+D	Settings	own	falling_rate	1
+D	Settings	own	stationary_endpoint_fall_duration	-1
+D	Settings	own	menu_title_color.x	1
+D	Settings	own	menu_title_color.y	0.850000024
+D	Settings	own	menu_title_color.z	0.49000001
+D	Settings	own	menu_title_color.w	0.5
+D	Settings	own	menu_item_color.x	0.0500000007
+D	Settings	own	menu_item_color.y	0.0700000003
+D	Settings	own	menu_item_color.z	0.0900000036
+D	Settings	own	menu_item_color.w	1
+D	Settings	own	squares_per_screen_x	6
+D	Settings	own	squares_per_screen_y	6
+D	Settings	own	underground_z0	-10
+D	Settings	own	underground_barrier	-5
+D	Settings	own	skyground_z0	10
+D	Settings	own	skyground_barrier	5
+D	Settings	own	intro_distance_override	-1
+D	Settings	own	intro_time_override	-1
+D	Settings	own	intro_fov_override	-1
+D	Settings	own	outro_distance_override	-1
+D	Settings	own	outro_time_override	-1
+S	Shadow_Decal	8
+D	Shadow_Decal	undo	scale.x	1
+D	Shadow_Decal	undo	scale.y	1
+D	Shadow_Decal	undo	scale.z	1
+D	Shadow_Decal	undo	orientation.w	1
+D	Shadow_Decal	undo	entity_flags	524288
+D	Shadow_Decal	undo	XXX_Deprecated_bounding_radius	1
+D	Shadow_Decal	undo	tint_color_a.x	1
+D	Shadow_Decal	undo	tint_color_a.y	1
+D	Shadow_Decal	undo	tint_color_a.z	1
+D	Shadow_Decal	undo	tint_color_b.x	1
+D	Shadow_Decal	undo	tint_color_b.y	1
+D	Shadow_Decal	undo	tint_color_b.z	1
+S	Sign	160
+D	Sign	undo	scale.x	1
+D	Sign	undo	scale.y	1
+D	Sign	undo	scale.z	1
+D	Sign	undo	orientation.w	1
+D	Sign	undo	entity_flags	524288
+D	Sign	undo	XXX_Deprecated_bounding_radius	1
+D	Sign	undo	tint_color_a.x	1
+D	Sign	undo	tint_color_a.y	1
+D	Sign	undo	tint_color_a.z	1
+D	Sign	undo	tint_color_b.x	1
+D	Sign	undo	tint_color_b.y	1
+D	Sign	undo	tint_color_b.z	1
+D	Sign	own	image_y_scale	0.899999976
+D	Sign	own	line_stride_factor	1
+D	Sign	own	y1	0.699999988
+D	Sign	own	y2	0.5
+D	Sign	own	text_y	-1
+S	Sky	8
+D	Sky	undo	scale.x	1
+D	Sky	undo	scale.y	1
+D	Sky	undo	scale.z	1
+D	Sky	undo	orientation.w	1
+D	Sky	undo	entity_flags	32
+D	Sky	undo	XXX_Deprecated_bounding_radius	1
+D	Sky	undo	XXX_deprecated_use_tint_color_a	1
+D	Sky	undo	tint_color_a.x	1
+D	Sky	undo	tint_color_a.y	1
+D	Sky	undo	tint_color_a.z	1
+D	Sky	undo	tint_color_b.x	1
+D	Sky	undo	tint_color_b.y	1
+D	Sky	undo	tint_color_b.z	1
+D	Sky	own	brightness_units	1
+D	Sky	own	brightness	5000
+S	Spawner	64
+D	Spawner	undo	scale.x	1
+D	Spawner	undo	scale.y	1
+D	Spawner	undo	scale.z	1
+D	Spawner	undo	orientation.w	1
+D	Spawner	undo	XXX_Deprecated_bounding_radius	1
+D	Spawner	undo	tint_color_a.x	1
+D	Spawner	undo	tint_color_a.y	1
+D	Spawner	undo	tint_color_a.z	1
+D	Spawner	undo	tint_color_b.x	1
+D	Spawner	undo	tint_color_b.y	1
+D	Spawner	undo	tint_color_b.z	1
+D	Spawner	own	mirage_brightness	1
+D	Spawner	own	mirage_intensity	1
+S	Stairs	8
+D	Stairs	undo	scale.x	1
+D	Stairs	undo	scale.y	1
+D	Stairs	undo	scale.z	1
+D	Stairs	undo	orientation.w	1
+D	Stairs	undo	XXX_Deprecated_bounding_radius	1
+D	Stairs	undo	tint_color_a.x	1
+D	Stairs	undo	tint_color_a.y	1
+D	Stairs	undo	tint_color_a.z	1
+D	Stairs	undo	tint_color_b.x	1
+D	Stairs	undo	tint_color_b.y	1
+D	Stairs	undo	tint_color_b.z	1
+S	Statue	104
+D	Statue	undo	scale.x	1
+D	Statue	undo	scale.y	1
+D	Statue	undo	scale.z	1
+D	Statue	undo	orientation.w	1
+D	Statue	undo	entity_flags	524288
+D	Statue	undo	XXX_Deprecated_bounding_radius	1
+D	Statue	undo	tint_color_a.x	1
+D	Statue	undo	tint_color_a.y	1
+D	Statue	undo	tint_color_a.z	1
+D	Statue	undo	tint_color_b.x	1
+D	Statue	undo	tint_color_b.y	1
+D	Statue	undo	tint_color_b.z	1
+D	Statue	own	animation_state.time_to_next_fidget	-1
+S	Sun	32
+D	Sun	undo	scale.x	1
+D	Sun	undo	scale.y	1
+D	Sun	undo	scale.z	1
+D	Sun	undo	orientation.w	1
+D	Sun	undo	XXX_Deprecated_bounding_radius	1
+D	Sun	undo	tint_color_a.x	1
+D	Sun	undo	tint_color_a.y	1
+D	Sun	undo	tint_color_a.z	1
+D	Sun	undo	tint_color_b.x	1
+D	Sun	undo	tint_color_b.y	1
+D	Sun	undo	tint_color_b.z	1
+D	Sun	own	sun_color.x	1
+D	Sun	own	sun_color.y	1
+D	Sun	own	sun_color.z	0.899999976
+D	Sun	own	sun_brightness_units	1
+D	Sun	own	sun_brightness	110000
+D	Sun	own	sun_volumetric_scattering_intensity	1
+S	Switch	16
+D	Switch	undo	scale.x	1
+D	Switch	undo	scale.y	1
+D	Switch	undo	scale.z	1
+D	Switch	undo	orientation.w	1
+D	Switch	undo	XXX_Deprecated_bounding_radius	1
+D	Switch	undo	tint_color_a.x	1
+D	Switch	undo	tint_color_a.y	1
+D	Switch	undo	tint_color_a.z	1
+D	Switch	undo	tint_color_b.x	1
+D	Switch	undo	tint_color_b.y	1
+D	Switch	undo	tint_color_b.z	1
+S	Teleporter	72
+D	Teleporter	undo	scale.x	1
+D	Teleporter	undo	scale.y	1
+D	Teleporter	undo	scale.z	1
+D	Teleporter	undo	orientation.w	1
+D	Teleporter	undo	XXX_Deprecated_bounding_radius	1
+D	Teleporter	undo	tint_color_a.x	1
+D	Teleporter	undo	tint_color_a.y	1
+D	Teleporter	undo	tint_color_a.z	1
+D	Teleporter	undo	tint_color_b.x	1
+D	Teleporter	undo	tint_color_b.y	1
+D	Teleporter	undo	tint_color_b.z	1
+D	Teleporter	own	enabled_t_target	1
+D	Teleporter	own	color_undiscovered.x	0.699999988
+D	Teleporter	own	color_undiscovered.y	0.699999988
+D	Teleporter	own	color_undiscovered.z	0.100000001
+D	Teleporter	own	color_undiscovered.w	10
+D	Teleporter	own	color_discovered.x	0.899999976
+D	Teleporter	own	color_discovered.y	0.699999988
+D	Teleporter	own	color_discovered.z	0.200000003
+D	Teleporter	own	color_discovered.w	30
+S	Temporary_Splash	32
+D	Temporary_Splash	undo	scale.x	1
+D	Temporary_Splash	undo	scale.y	1
+D	Temporary_Splash	undo	scale.z	1
+D	Temporary_Splash	undo	orientation.w	1
+D	Temporary_Splash	undo	entity_flags	524320
+D	Temporary_Splash	undo	XXX_Deprecated_bounding_radius	1
+D	Temporary_Splash	undo	tint_color_a.x	1
+D	Temporary_Splash	undo	tint_color_a.y	1
+D	Temporary_Splash	undo	tint_color_a.z	1
+D	Temporary_Splash	undo	tint_color_b.x	1
+D	Temporary_Splash	undo	tint_color_b.y	1
+D	Temporary_Splash	undo	tint_color_b.z	1
+D	Temporary_Splash	own	magnitude	1
+D	Temporary_Splash	own	thickness_scale	1
+D	Temporary_Splash	own	duration	4
+S	Tower	56
+D	Tower	undo	scale.x	1
+D	Tower	undo	scale.y	1
+D	Tower	undo	scale.z	1
+D	Tower	undo	orientation.w	1
+D	Tower	undo	entity_flags	524288
+D	Tower	undo	XXX_Deprecated_bounding_radius	1
+D	Tower	undo	tint_color_a.x	1
+D	Tower	undo	tint_color_a.y	1
+D	Tower	undo	tint_color_a.z	1
+D	Tower	undo	tint_color_b.x	1
+D	Tower	undo	tint_color_b.y	1
+D	Tower	undo	tint_color_b.z	1
+D	Tower	own	levels_required	5
+S	Translucent_Shadow	0
+D	Translucent_Shadow	undo	scale.x	1
+D	Translucent_Shadow	undo	scale.y	1
+D	Translucent_Shadow	undo	scale.z	1
+D	Translucent_Shadow	undo	orientation.w	1
+D	Translucent_Shadow	undo	entity_flags	524288
+D	Translucent_Shadow	undo	XXX_Deprecated_bounding_radius	1
+D	Translucent_Shadow	undo	tint_color_a.x	1
+D	Translucent_Shadow	undo	tint_color_a.y	1
+D	Translucent_Shadow	undo	tint_color_a.z	1
+D	Translucent_Shadow	undo	tint_color_b.x	1
+D	Translucent_Shadow	undo	tint_color_b.y	1
+D	Translucent_Shadow	undo	tint_color_b.z	1
+S	Treasure	8
+D	Treasure	undo	scale.x	1
+D	Treasure	undo	scale.y	1
+D	Treasure	undo	scale.z	1
+D	Treasure	undo	orientation.w	1
+D	Treasure	undo	entity_flags	524288
+D	Treasure	undo	XXX_Deprecated_bounding_radius	1
+D	Treasure	undo	tint_color_a.x	1
+D	Treasure	undo	tint_color_a.y	1
+D	Treasure	undo	tint_color_a.z	1
+D	Treasure	undo	tint_color_b.x	1
+D	Treasure	undo	tint_color_b.y	1
+D	Treasure	undo	tint_color_b.z	1
+S	Treasure_Display	32
+D	Treasure_Display	undo	scale.x	1
+D	Treasure_Display	undo	scale.y	1
+D	Treasure_Display	undo	scale.z	1
+D	Treasure_Display	undo	orientation.w	1
+D	Treasure_Display	undo	entity_flags	524288
+D	Treasure_Display	undo	XXX_Deprecated_bounding_radius	1
+D	Treasure_Display	undo	tint_color_a.x	1
+D	Treasure_Display	undo	tint_color_a.y	1
+D	Treasure_Display	undo	tint_color_a.z	1
+D	Treasure_Display	undo	tint_color_b.x	1
+D	Treasure_Display	undo	tint_color_b.y	1
+D	Treasure_Display	undo	tint_color_b.z	1
+S	Tree	144
+D	Tree	undo	scale.x	1
+D	Tree	undo	scale.y	1
+D	Tree	undo	scale.z	1
+D	Tree	undo	orientation.w	1
+D	Tree	undo	XXX_Deprecated_bounding_radius	1
+D	Tree	undo	tint_color_a.x	1
+D	Tree	undo	tint_color_a.y	1
+D	Tree	undo	tint_color_a.z	1
+D	Tree	undo	tint_color_b.x	1
+D	Tree	undo	tint_color_b.y	1
+D	Tree	undo	tint_color_b.z	1
+D	Tree	own	default_transmute_tint_color_a.x	1
+D	Tree	own	default_transmute_tint_color_a.y	1
+D	Tree	own	default_transmute_tint_color_a.z	1
+D	Tree	own	default_transmute_tint_color_b.x	1
+D	Tree	own	default_transmute_tint_color_b.y	1
+D	Tree	own	default_transmute_tint_color_b.z	1
+D	Tree	own	roots_tint_color_a0.x	0.192000002
+D	Tree	own	roots_tint_color_a0.y	0.115000002
+D	Tree	own	roots_tint_color_a0.z	0.100000001
+D	Tree	own	roots_tint_color_a1.x	0.25
+D	Tree	own	roots_tint_color_a1.y	0.200000003
+D	Tree	own	roots_tint_color_a1.z	0.150000006
+D	Tree	own	roots_tint_color_b0.x	0.699999988
+D	Tree	own	roots_tint_color_b0.y	0.699999988
+D	Tree	own	roots_tint_color_b0.z	0.699999988
+D	Tree	own	roots_tint_color_b1.x	1
+D	Tree	own	roots_tint_color_b1.y	1
+D	Tree	own	roots_tint_color_b1.z	1
+S	Turbulence	272
+D	Turbulence	undo	scale.x	1
+D	Turbulence	undo	scale.y	1
+D	Turbulence	undo	scale.z	1
+D	Turbulence	undo	orientation.w	1
+D	Turbulence	undo	entity_flags	524320
+D	Turbulence	undo	XXX_Deprecated_bounding_radius	1
+D	Turbulence	undo	tint_color_a.x	1
+D	Turbulence	undo	tint_color_a.y	1
+D	Turbulence	undo	tint_color_a.z	1
+D	Turbulence	undo	tint_color_b.x	1
+D	Turbulence	undo	tint_color_b.y	1
+D	Turbulence	undo	tint_color_b.z	1
+D	Turbulence	own	lifetime	-1
+R	Turbulence	own	70	80
+R	Turbulence	own	71	3f
+R	Turbulence	own	134	80
+R	Turbulence	own	135	3f
+R	Turbulence	own	198	80
+R	Turbulence	own	199	3f
+R	Turbulence	own	262	80
+R	Turbulence	own	263	3f
+S	View_Giver	48
+D	View_Giver	undo	scale.x	1
+D	View_Giver	undo	scale.y	1
+D	View_Giver	undo	scale.z	1
+D	View_Giver	undo	orientation.w	1
+D	View_Giver	undo	entity_flags	524288
+D	View_Giver	undo	XXX_Deprecated_bounding_radius	1
+D	View_Giver	undo	tint_color_a.x	1
+D	View_Giver	undo	tint_color_a.y	1
+D	View_Giver	undo	tint_color_a.z	1
+D	View_Giver	undo	tint_color_b.x	1
+D	View_Giver	undo	tint_color_b.y	1
+D	View_Giver	undo	tint_color_b.z	1
+S	Voice_Log	72
+D	Voice_Log	undo	scale.x	1
+D	Voice_Log	undo	scale.y	1
+D	Voice_Log	undo	scale.z	1
+D	Voice_Log	undo	orientation.w	1
+D	Voice_Log	undo	XXX_Deprecated_bounding_radius	1
+D	Voice_Log	undo	tint_color_a.x	1
+D	Voice_Log	undo	tint_color_a.y	1
+D	Voice_Log	undo	tint_color_a.z	1
+D	Voice_Log	undo	tint_color_b.x	1
+D	Voice_Log	undo	tint_color_b.y	1
+D	Voice_Log	undo	tint_color_b.z	1
+D	Voice_Log	own	light_color_playing.x	1
+D	Voice_Log	own	light_color_playing.y	0.100000001
+D	Voice_Log	own	light_color_playing.z	0.699999988
+D	Voice_Log	own	light_color_unplayed.x	1
+D	Voice_Log	own	light_color_unplayed.y	0.5
+D	Voice_Log	own	light_color_unplayed.z	0.100000001
+S	Wall	0
+D	Wall	undo	scale.x	1
+D	Wall	undo	scale.y	1
+D	Wall	undo	scale.z	1
+D	Wall	undo	orientation.w	1
+D	Wall	undo	XXX_Deprecated_bounding_radius	1
+D	Wall	undo	tint_color_a.x	1
+D	Wall	undo	tint_color_a.y	1
+D	Wall	undo	tint_color_a.z	1
+D	Wall	undo	tint_color_b.x	1
+D	Wall	undo	tint_color_b.y	1
+D	Wall	undo	tint_color_b.z	1
+S	Wall_Set	88
+D	Wall_Set	undo	scale.x	1
+D	Wall_Set	undo	scale.y	1
+D	Wall_Set	undo	scale.z	1
+D	Wall_Set	undo	orientation.w	1
+D	Wall_Set	undo	entity_flags	32768
+D	Wall_Set	undo	XXX_Deprecated_bounding_radius	1
+D	Wall_Set	undo	tint_color_a.x	1
+D	Wall_Set	undo	tint_color_a.y	1
+D	Wall_Set	undo	tint_color_a.z	1
+D	Wall_Set	undo	tint_color_b.x	1
+D	Wall_Set	undo	tint_color_b.y	1
+D	Wall_Set	undo	tint_color_b.z	1
+S	Wardrobe	32
+D	Wardrobe	undo	scale.x	1
+D	Wardrobe	undo	scale.y	1
+D	Wardrobe	undo	scale.z	1
+D	Wardrobe	undo	orientation.w	1
+D	Wardrobe	undo	XXX_Deprecated_bounding_radius	1
+D	Wardrobe	undo	tint_color_a.x	1
+D	Wardrobe	undo	tint_color_a.y	1
+D	Wardrobe	undo	tint_color_a.z	1
+D	Wardrobe	undo	tint_color_b.x	1
+D	Wardrobe	undo	tint_color_b.y	1
+D	Wardrobe	undo	tint_color_b.z	1
+S	Wind	200
+D	Wind	undo	scale.x	1
+D	Wind	undo	scale.y	1
+D	Wind	undo	scale.z	1
+D	Wind	undo	orientation.w	1
+D	Wind	undo	entity_flags	32
+D	Wind	undo	XXX_Deprecated_bounding_radius	1
+D	Wind	undo	tint_color_a.x	1
+D	Wind	undo	tint_color_a.y	1
+D	Wind	undo	tint_color_a.z	1
+D	Wind	undo	tint_color_b.x	1
+D	Wind	undo	tint_color_b.y	1
+D	Wind	undo	tint_color_b.z	1
+D	Wind	own	gust_speed.low	0.200000003
+D	Wind	own	gust_speed.high	0.400000006
+D	Wind	own	gust_frequency.low	5
+D	Wind	own	gust_frequency.high	10
+D	Wind	own	gust_duration.low	1
+D	Wind	own	gust_duration.high	2
+D	Wind	own	gust_change_rate	1
+D	Wind	own	str_noise_weight	0.5
+D	Wind	own	wave_frequency	0.200000003
+D	Wind	own	wave_speed_mult_range.low	1
+D	Wind	own	wave_speed_mult_range.high	1
+D	Wind	own	current_orientation.w	1
+D	Wind	own	target_orientation.w	1
+D	Wind	own	current_t	1
+D	Wind	own	target_t	1
+D	Wind	own	first_gust	1
+S	Wrapping_Mask	0
+D	Wrapping_Mask	undo	scale.x	1
+D	Wrapping_Mask	undo	scale.y	1
+D	Wrapping_Mask	undo	scale.z	1
+D	Wrapping_Mask	undo	orientation.w	1
+D	Wrapping_Mask	undo	XXX_Deprecated_bounding_radius	1
+D	Wrapping_Mask	undo	tint_color_a.x	1
+D	Wrapping_Mask	undo	tint_color_a.y	1
+D	Wrapping_Mask	undo	tint_color_a.z	1
+D	Wrapping_Mask	undo	tint_color_b.x	1
+D	Wrapping_Mask	undo	tint_color_b.y	1
+D	Wrapping_Mask	undo	tint_color_b.z	1
