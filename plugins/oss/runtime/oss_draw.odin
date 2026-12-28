@@ -108,6 +108,10 @@ mesh_decode_uv1 :: proc(folder,name:string) -> (m:mg.Mesh,groups:[]string,uv1:[]
     pos:=make([]mg.Vec3,V,context.temp_allocator)
     col:=make([]mg.Vec4,V,context.temp_allocator)
     uvs:=make([]mg.Vec2,V,context.temp_allocator)
+    gp:=make([][3]f32,V,context.temp_allocator)
+    for i in 0..<V {o:=56+s*i;gp[i]={transmute(f32)port.le32(b,o),transmute(f32)port.le32(b,o+4),transmute(f32)port.le32(b,o+8)}}
+    rawn:[][3]f32
+    if info.skinned {rawn=skin_pose_mesh(folder,name,b,info,gp)}
     at:=56+s*V
     uv1=make([]mg.Vec2,V,context.temp_allocator)
     for i in 0..<V {
@@ -118,9 +122,7 @@ mesh_decode_uv1 :: proc(folder,name:string) -> (m:mg.Mesh,groups:[]string,uv1:[]
     nrm:=make([]mg.Vec3,V,context.temp_allocator)
     ca:=56+(s+20)*V
     for i in 0..<V {
-        o:=56+s*i
-        p:=[3]f32{transmute(f32)port.le32(b,o),transmute(f32)port.le32(b,o+4),transmute(f32)port.le32(b,o+8)}
-        pos[i]=to_mirai(p)
+        pos[i]=to_mirai(gp[i])
         c:=ca+4*i
         col[i]={f32(b[c])/255,f32(b[c+1])/255,f32(b[c+2])/255,1}
     }
@@ -143,6 +145,7 @@ mesh_decode_uv1 :: proc(folder,name:string) -> (m:mg.Mesh,groups:[]string,uv1:[]
             if l:=linalg.length(n);l>0.5 {nrm[i]=to_mirai(n/l)}
         }
     }
+    if rawn!=nil {for i in 0..<V {nrm[i]=to_mirai(rawn[i])}}
     G:=int(info.groups)
     mats:=make([]u32,T/3,context.temp_allocator)
     for g in 0..<G {

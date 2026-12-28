@@ -1541,3 +1541,22 @@ instalacion_buscar :: proc(t:^testing.T) {
     if folder:=os.get_env("OSS_GAME",context.temp_allocator);folder!="" {testing.expect(t,install_valid(folder))}
 }
 
+
+@(test)
+pose_personajes :: proc(t:^testing.T) {
+    folder:=os.get_env("OSS_GAME",context.temp_allocator)
+    if folder=="" {return}
+    m,_,ok:=mesh_decode(folder,"thief")
+    if !ok {testing.fail(t);return}
+    lo,hi:=m.positions[0],m.positions[0]
+    for p in m.positions {lo=linalg.min(lo,p);hi=linalg.max(hi,p)}
+    fmt.printfln("thief posado: min %v max %v",lo,hi)
+    testing.expectf(t,abs(hi.y-1.416)<0.02 && abs(lo.y+0.02)<0.02,"alto %v..%v",lo.y,hi.y)
+    for name in ([]string{"bard","castaway","cleric","druid","moonman","queen","thief_alt","trader","warrior","wizard","soko1_goblin","soko1_dragon","CHAR_Dragon_Adult_A","CHAR_Dragon_Baby_A","ambientBird"}) {
+        d,dok:=skin_anim(folder,name)
+        testing.expectf(t,dok,"%s sin animacion de reposo",name)
+        if !dok {continue}
+        _,pok:=port.anim_pose(d,0)
+        testing.expectf(t,pok,"%s: pose",name)
+    }
+}
