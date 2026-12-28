@@ -18,14 +18,11 @@ A folder is accepted when it holds `data/levels.package` and `sinking_star.exe`.
 
 ### A folder picker
 
-Mirai has native dialogs (`platform/dialog.odin`, `SDL_ShowOpenFolderDialog`), but only the editor opens them: a game
-has no API to request one. Until it does, the demo searches for the install itself (Steam and GOG cover standard
-installs). When nothing is found it reports the `oss_game` problem with the path it tried, and the folder can be set in
-`OSS_Game.folder`.
-
-Missing engine piece for a picker: a game-side request for `platform.dialog_show(.Open_Folder)` with its result in a
-later frame (what the editor already does). With it, the demo would open the picker when the search fails and store
-the answer in `OSS_Game.folder`.
+When nothing is found, the demo opens Mirai's native folder dialog (`platform.dialog_show(.Open_Folder)`, the one
+the editor uses; a game step gets it through `^host.App`, see `plugins/oss/runtime/oss_folder_dialog.odin`). The
+answer arrives in a later frame; a folder that passes the check above is stored in `OSS_Game.folder` (machine
+storage, kept between runs) and the level loads on the next step. A wrong folder opens the dialog again; Cancel
+closes it until the next run.
 
 ## Reading in place vs. copying and converting
 

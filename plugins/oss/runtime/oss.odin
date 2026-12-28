@@ -85,6 +85,7 @@ Puzzle :: struct {
 @(storage,life="world_host")
 OSS_Cache :: struct {
     folder:   string,
+    missing:  bool,
     data:     []u8,
     pkg:      port.Package,
     tt:       port.Type_Table,
@@ -375,9 +376,11 @@ oss_levels :: proc(
         if name=="" {continue}
         folder:=game_folder(game,app)
         if !game_open(cache,folder) {
-            core.report(problems,e,"oss_game","no se encontro data/levels.package en %q: pone la carpeta del juego en OSS_Game.folder o un junction en el proyecto",folder)
+            core.report(problems,e,"oss_game","no se encontro data/levels.package en %q: elegi la carpeta de instalacion del juego en el dialogo, o pone un junction en el proyecto",folder)
+            cache.missing=true
             continue
         }
+        cache.missing=false
         p:=puzzle_load(cache,load)
         if p==nil {
             core.report(problems,e,"oss_level","no hay un nivel %q en levels.package",load)
